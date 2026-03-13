@@ -1,26 +1,34 @@
 ---
-// Aquí va tu TypeScript (por ahora vacío)
+// src/pages/index.astro
+import Layout from '../layout/layout.astro';
 ---
 
-<html lang="es">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<title>Arbotal - Poda en Madrid</title>
-	</head>
-	<body class="bg-slate-50">
-		<main class="flex flex-col items-center justify-center min-h-screen">
-			<h1 class="text-5xl font-extrabold text-green-600 mb-4">
-				Arbotal
+<Layout title="Arbotal - Expertos en Poda en Madrid">
+	
+	<main>
+		<section id="inicio" class="min-h-[80vh] flex flex-col items-center justify-center text-center px-4">
+			<h1 class="text-5xl md:text-6xl font-extrabold text-slate-900 mb-6">
+				Cuidamos de tus árboles en <span class="text-green-600">Madrid</span>
 			</h1>
-			<p class="text-gray-600 text-xl italic">
-				Próximamente la mejor web de poda de Madrid
+			<p class="text-xl text-slate-600 mb-8 max-w-2xl mx-auto">
+				Especialistas en poda de altura, tala controlada y mantenimiento de zonas verdes. Seguridad y profesionalidad garantizada.
 			</p>
-			
-			<button class="mt-8 px-6 py-3 bg-green-700 text-white font-bold rounded-full hover:bg-green-800 transition-colors shadow-lg">
-				Pedir presupuesto
-			</button>
-		</main>
-	</body>
-</html>
+			<div class="flex gap-4">
+				<a href="#contacto" class="bg-green-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-green-700 transition">
+					Pedir Presupuesto
+				</a>
+				<a href="#servicios" class="bg-white text-green-700 border-2 border-green-600 px-8 py-3 rounded-lg font-bold hover:bg-slate-50 transition">
+					Nuestros Servicios
+				</a>
+			</div>
+		</section>
+
+		<section id="servicios" class="min-h-screen bg-white py-20 px-4">
+			<div class="max-w-6xl mx-auto">
+				<h2 class="text-4xl font-bold text-center mb-10">¿Qué hacemos?</h2>
+				</div>
+		</section>
+
+	</main>
+
+</Layout>

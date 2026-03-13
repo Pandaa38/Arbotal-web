@@ -1,0 +1,84 @@
+---
+// src/components/Header.astro
+---
+
+<header class="header-container bg-gradient-to-b from-black/80 to-transparent">
+  
+  <a href="/" class="text-3xl font-extrabold text-white tracking-tight">
+    Arbotal
+  </a>
+
+  <nav class="nav-menu">
+    
+    <a href="#inicio" class="nav-link">
+      Inicio
+    </a>
+    
+    <a href="#servicios" class="nav-link">
+      Servicios
+    </a>
+    
+    <a href="#galeria" class="nav-link">
+      Galería
+    </a>
+
+    <a href="#nosotros" class="nav-link">
+      Sobre nosotros
+    </a>
+
+    <a href="#contacto" class="btn-contacto">
+      HABLEMOS
+    </a>
+    
+  </nav>
+
+</header>
+
+<style>
+
+  .header-container {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 50;
+
+    padding: 1.5rem 2.5rem; 
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .nav-menu {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 2rem; 
+  }
+
+  .nav-link {
+    color: rgba(255, 255, 255, 0.9); 
+    font-weight: 500;                
+    transition: color 0.15s ease-in-out;
+  }
+
+  .nav-link:hover {
+    color: #f59e0b;
+  }
+
+  .btn-contacto {
+    background-color: #C56C39;
+    color: white;
+    padding: 0.625rem 2rem; 
+    border-radius: 9999px; 
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    margin-left: 1rem;
+    
+  }
+  
+  .btn-contacto:hover {
+    background-color: rgba(0, 0, 0, 0.9);
+  }
+
+</style>
