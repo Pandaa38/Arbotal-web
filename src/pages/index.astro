@@ -1,34 +1,47 @@
 ---
 // src/pages/index.astro
 import Layout from '../layouts/layout.astro';
+import fondoInicio from '../assets/proximamente.webp';
 ---
 
 <Layout title="Arbotal - Expertos en Poda en Madrid">
-	
-	<main>
-		<section id="inicio" class="min-h-[80vh] flex flex-col items-center justify-center text-center px-4">
-			<h1 class="text-5xl md:text-6xl font-extrabold text-slate-900 mb-6">
-				Cuidamos de tus árboles en <span class="text-green-600">Madrid</span>
-			</h1>
-			<p class="text-xl text-slate-600 mb-8 max-w-2xl mx-auto">
-				Especialistas en poda de altura, tala controlada y mantenimiento de zonas verdes. Seguridad y profesionalidad garantizada.
-			</p>
-			<div class="flex gap-4">
-				<a href="#contacto" class="bg-green-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-green-700 transition">
-					Pedir Presupuesto
-				</a>
-				<a href="#servicios" class="bg-white text-green-700 border-2 border-green-600 px-8 py-3 rounded-lg font-bold hover:bg-slate-50 transition">
-					Nuestros Servicios
-				</a>
-			</div>
-		</section>
+    <main>
+        <section id="inicio" class="relative min-h-screen flex flex-col items-center justify-center text-center px-4 bg-cover bg-center bg-no-repeat" 
+		style={`background-image: url('${fondoInicio.src}');`}>
+            
+            <div class="absolute inset-0 bg-white/80 z-0"></div>
 
-		<section id="servicios" class="min-h-screen bg-white py-20 px-4">
-			<div class="max-w-6xl mx-auto">
-				<h2 class="text-4xl font-bold text-center mb-10">¿Qué hacemos?</h2>
-				</div>
-		</section>
+            <div class="relative z-10 flex flex-col items-center">
+                <h1 class="text-5xl md:text-6xl font-extrabold text-slate-900 mb-6">
+                    Cuidamos de tus árboles en <span class="text-green-600">Madrid</span>
+                </h1>
+                
+                <p class="text-xl text-slate-800 mb-8 max-w-2xl mx-auto font-medium">
+                    Especialistas en poda de altura, tala controlada y mantenimiento de zonas verdes. Seguridad y profesionalidad garantizada.
+                </p>
+                
+                <div class="flex gap-4 justify-center">
+                    <a href="#contacto" class="bg-green-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-green-700 transition shadow-lg hover:shadow-xl">
+                        Pedir Presupuesto
+                    </a>
+                    <a href="/servicios" class="bg-white text-green-700 border-2 border-green-600 px-8 py-3 rounded-lg font-bold hover:bg-slate-50 transition shadow-lg hover:shadow-xl">
+                        Nuestros Servicios
+                    </a>
+                </div>
+            </div>
 
-	</main>
+            <a href="#servicios" class="absolute bottom-10 animate-bounce text-slate-800 hover:text-green-600 transition z-10 flex flex-col items-center" aria-label="Bajar a servicios">
+                <span class="text-sm font-semibold mb-2">Saber más</span>
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                </svg>
+            </a>
+        </section>
 
+        <section id="servicios" class="min-h-screen bg-slate-50 py-20 px-4">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-4xl font-bold text-center mb-10 text-slate-900">¿Qué hacemos?</h2>
+            </div>
+        </section>
+    </main>
 </Layout>

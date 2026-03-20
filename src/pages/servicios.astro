@@ -3,8 +3,10 @@ import { Image } from 'astro:assets';
 
 
 import Layout from '../layouts/layout.astro';
-import servicioTala from '../assets/precios-tala.webp';
-import servicioPoda from '../assets/precios-poda.webp';
+import precioTala from '../assets/precios-tala.webp';
+import precioPoda from '../assets/precios-poda.webp';
+
+import proximamente from '../assets/proximamente.webp';
 ---
 
 <Layout title="Nuestros Servicios - Arbotal">
@@ -16,41 +18,53 @@ import servicioPoda from '../assets/precios-poda.webp';
       en cada proyecto que emprendemos.
     </p>
     <h2>Servicios que ofrecemos:</h2>
-    {/* Imagen apeo libre y controlado */}
-    <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
-      <div>
-        <Image
-          src={servicioTala}
-          alt="Servicio de tala"
-          class="h-64 w-full rounded-lg object-cover bg-slate-200"
-        />
-        <p class="mt-2 text-base text-slate-700">Tala</p>
+
+    <div class="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2">
+      
+      <div class="bg-white rounded-2xl shadow-md border border-slate-100 overflow-hidden flex flex-col">
+        <div class="bg-slate-50 p-4 border-t border-slate-100">
+          <p class="text-center text-lg font-semibold text-slate-800">Tarifas de Tala</p>
+        </div>
+        <div class="p-6 flex-grow">
+          <Image
+            src={precioTala}
+            alt="Tarifas de tala"
+            class="w-full h-auto"
+          />
+        </div>
       </div>
-      <div>
-        <Image
-          src={servicioPoda}
-          alt="Servicio de poda"
-          class="h-64 w-full rounded-lg object-cover bg-slate-200"
-        />
-        <p class="mt-2 text-base text-slate-700">Poda</p>
+
+      <div class="bg-white rounded-2xl shadow-md border border-slate-100 overflow-hidden flex flex-col">
+        <div class="bg-slate-50 p-4 border-t border-slate-100 mt-auto">
+          <p class="text-center text-lg font-semibold text-slate-800">Tarifas de Poda</p>
+        </div>
+        <div class="p-6 flex-grow">
+          <Image
+            src={precioPoda}
+            alt="Tarifas de poda"
+            class="w-full h-auto"
+          />
+        </div>
       </div>
+
     </div>
+
     <p class="mt-6 text-lg text-slate-700">
       Siempre diferenciando si el servicio es de apeo controlado o tala libre, 
       para garantizar la seguridad y eficiencia en cada proyecto.
     </p>
     <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
       <div>
-        <img
-          src=""
+        <Image
+          src={proximamente}
           alt="Servicio de apeo controlado"
           class="h-64 w-full rounded-lg object-cover bg-slate-200"
         />
         <p class="mt-2 text-base text-slate-700">Apeo controlado</p>
       </div>
       <div>
-        <img
-          src=""
+        <Image
+          src={proximamente}
           alt="Servicio de tala libre"
           class="h-64 w-full rounded-lg object-cover bg-slate-200"
         />
