@@ -1,10 +1,87 @@
 ---
+import { Image } from 'astro:assets';
+
+
 import Layout from '../layouts/layout.astro';
+import servicioTala from '../assets/precios-tala.webp';
+import servicioPoda from '../assets/precios-poda.webp';
 ---
 
 <Layout title="Nuestros Servicios - Arbotal">
-  <main class="min-h-screen pt-32 px-10">
+  <main class="min-h-screen pt-32 px-10 pb-24">
     <h1 class="text-4xl font-bold text-slate-900">Nuestros Servicios</h1>
-    <p class="mt-4 text-slate-600">Página en construcción...</p>
+    <p class="mt-4 text-lg text-slate-700">
+      En Arbotal, ofrecemos una amplia gama de servicios para satisfacer las necesidades de nuestros clientes.
+      Nuestro equipo de expertos está dedicado a proporcionar soluciones personalizadas y de alta calidad 
+      en cada proyecto que emprendemos.
+    </p>
+    <h2>Servicios que ofrecemos:</h2>
+    {/* Imagen apeo libre y controlado */}
+    <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+      <div>
+        <Image
+          src={servicioTala}
+          alt="Servicio de tala"
+          class="h-64 w-full rounded-lg object-cover bg-slate-200"
+        />
+        <p class="mt-2 text-base text-slate-700">Tala</p>
+      </div>
+      <div>
+        <Image
+          src={servicioPoda}
+          alt="Servicio de poda"
+          class="h-64 w-full rounded-lg object-cover bg-slate-200"
+        />
+        <p class="mt-2 text-base text-slate-700">Poda</p>
+      </div>
+    </div>
+    <p class="mt-6 text-lg text-slate-700">
+      Siempre diferenciando si el servicio es de apeo controlado o tala libre, 
+      para garantizar la seguridad y eficiencia en cada proyecto.
+    </p>
+    <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+      <div>
+        <img
+          src=""
+          alt="Servicio de apeo controlado"
+          class="h-64 w-full rounded-lg object-cover bg-slate-200"
+        />
+        <p class="mt-2 text-base text-slate-700">Apeo controlado</p>
+      </div>
+      <div>
+        <img
+          src=""
+          alt="Servicio de tala libre"
+          class="h-64 w-full rounded-lg object-cover bg-slate-200"
+        />
+        <p class="mt-2 text-base text-slate-700">Tala libre</p>
+      </div>
+    </div>
+    {/*
+    <p class="mt-6 text-lg text-slate-700">
+      Ofrecemos servicios de apeo controlado y tala libre.
+    </p>
+    */}
+
+    <h2>¿Preguntas frecuentes?</h2>
+    <ul class="mt-4 list-disc space-y-4 pl-6 text-lg text-slate-700">
+      <li>
+        <strong>¿Cuál elegir?</strong>
+        <p class="mt-1 ml-4">Si necesitas precisión y seguridad en zonas sensibles, elige apeo controlado; para espacios abiertos, tala libre.</p>
+      </li>
+      <li>
+        <strong>¿Cuánto tarda el servicio?</strong>
+        <p class="mt-1 ml-4">Depende del tamaño del árbol y el acceso al área; te damos un tiempo estimado antes de empezar.</p>
+      </li>
+      <li>
+        <strong>¿Retiran los restos de poda o tala?</strong>
+        <p class="mt-1 ml-4">Sí, podemos incluir retirada y limpieza completa al finalizar el trabajo.</p>
+      </li>
+      <li>
+        <strong>¿Ofrecen presupuesto previo?</strong>
+        <p class="mt-1 ml-4">Sí, realizamos una evaluación previa y enviamos un presupuesto sin compromiso.</p>
+      </li>
+    </ul>
+    
   </main>
 </Layout>

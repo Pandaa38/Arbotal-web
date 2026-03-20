@@ -1,1 +1,17 @@
 @import "tailwindcss";
+
+/* src/styles/global.css */
+
+h1 {
+  font-size: 2.25rem; /* text-4xl */
+  font-weight: 700;    /* font-bold */
+  color: #0f172a;     /* text-slate-900 */
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 1.5rem;   /* text-2xl */
+  font-weight: 600;    /* font-semibold */
+  color: #0f172a;     /* text-slate-900 */
+  margin-top: 2rem;    /* mt-8 */
+}
