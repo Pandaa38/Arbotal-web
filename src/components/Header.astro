@@ -20,7 +20,12 @@ const currentPath = Astro.url.pathname;
 
   <!-- Botón de Hamburguesa -->
   <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menú">
-    ☰
+    <svg class="hamburger-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+    </svg>
+    <svg class="close-icon hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+    </svg>
   </button>
 
   <nav id="nav-menu" class="nav-menu">
@@ -69,9 +74,21 @@ const currentPath = Astro.url.pathname;
     background: transparent;
     border: none;
     color: white;
-    font-size: 2rem;
     cursor: pointer;
     z-index: 60; /* Por encima del menú abierto */
+    position: relative; /* ensure it stays clickable */
+    width: 40px;
+    height: 40px;
+    padding: 0;
+  }
+
+  .menu-toggle svg {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .hidden {
+    display: none;
   }
 
   /* =========================================
@@ -192,16 +209,15 @@ const currentPath = Astro.url.pathname;
   // Lógica para abrir/cerrar el menú al hacer clic en el botón de hamburguesa
   const menuToggle = document.getElementById('menu-toggle');
   const navMenu = document.getElementById('nav-menu');
+  const hamburgerIcon = document.querySelector('.hamburger-icon');
+  const closeIcon = document.querySelector('.close-icon');
 
   menuToggle?.addEventListener('click', () => {
     // Alterna la clase 'open' en el menú
     navMenu?.classList.toggle('open');
     
-    // Cambia el icono de hamburguesa (☰) a una equis (✕) si está abierto
-    if (navMenu?.classList.contains('open')) {
-      menuToggle.textContent = '✕';
-    } else {
-      menuToggle.textContent = '☰';
-    }
+    // Cambia el icono de hamburguesa a equis
+    hamburgerIcon?.classList.toggle('hidden');
+    closeIcon?.classList.toggle('hidden');
   });
 </script>
