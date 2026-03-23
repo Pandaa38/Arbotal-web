@@ -1,86 +1,126 @@
 ---
-// src/components/Header.astro
+import { Image } from "astro:assets";
+import logo from "../assets/arbotal-logo.webp";
+
+// Obtenemos la ruta actual (ej: "/", "/servicios", "/galeria")
+const currentPath = Astro.url.pathname;
 ---
 
 <header class="header-container">
   
   <a href="/" class="logo">
+    <Image 
+      src={logo}
+      alt="Logo de Arbotal" 
+      width={40} 
+      height={40} 
+      class="inline-block mr-2"
+    />
     Arbotal
   </a>
 
   <nav class="nav-menu">
+    <a href="/" class={`nav-link ${currentPath === '/' ? 'active' : ''}`}>Inicio</a>
     
-    <a href="/" class="nav-link">Inicio</a>
-
-    <a href="/servicios" class="nav-link">Servicios</a>
-
-    <a href="/galeria" class="nav-link">Galería</a>
-
-    <a href="/nosotros" class="nav-link">Sobre nosotros</a>
+    <a href="/servicios" class={`nav-link ${currentPath.startsWith('/servicios') ? 'active' : ''}`}>Servicios</a>
+    
+    <a href="/galeria" class={`nav-link ${currentPath.startsWith('/galeria') ? 'active' : ''}`}>Galería</a>
+    
+    <a href="/nosotros" class={`nav-link ${currentPath.startsWith('/nosotros') ? 'active' : ''}`}>Sobre nosotros</a>
     
     <a href="/contacto" class="btn-contacto">CONTÁCTANOS</a>
-    
   </nav>
 
 </header>
 
 <style>
-
+  /* =========================================
+     ESTRUCTURA DE LADO A LADO
+     ========================================= */
   .header-container {
     position: absolute;
     top: 0;
     width: 100%;
     z-index: 50;
-
-    padding: 1.5rem 2.5rem; 
-
+    padding: 1.5rem 4rem; 
     display: flex;
     justify-content: space-between;
     align-items: center;
-
-    /* Gradiente lineal (bg-gradient-to-b from-black/80 to-transparent) */
     background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent);
   }
 
   .logo {
-    font-size: 1.875rem; /* text-3xl */
-    font-weight: 800;    /* font-extrabold */
-    color: white;        /* text-white */
-    letter-spacing: -0.025em; /* tracking-tight */
+    font-size: 1.875rem; 
+    font-weight: 800;    
+    color: white;        
+    letter-spacing: -0.025em; 
     text-decoration: none;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
   }
 
   .nav-menu {
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: 2rem; 
+    gap: 2.5rem; 
   }
 
+  /* =========================================
+     ENLACES Y ESTADO "ACTIVO"
+     ========================================= */
   .nav-link {
+    position: relative; 
     color: rgba(255, 255, 255, 0.9); 
     font-weight: 500;                
-    transition: color 0.15s ease-in-out;
     text-decoration: none;
+    padding-bottom: 0.35rem; 
+    transition: color 0.3s ease;
   }
 
-  .nav-link:hover {
-    color: #f59e0b;
+  .nav-link:hover,
+  .nav-link.active {
+    color: white; /* El texto se vuelve blanco brillante al pasar el ratón o si estás en esa página */
   }
 
+  /* La línea verde invisible por defecto */
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background-color: #C56C39; /* Tu verde natural */
+    transition: width 0.3s ease-in-out; 
+  }
+
+  /* La línea crece al pasar el ratón O si la página es la "activa" */
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    width: 100%;
+  }
+
+  /* =========================================
+     BOTÓN: TU NARANJA ORIGINAL (Mejorado)
+     ========================================= */
   .btn-contacto {
-    background-color: #C56C39;
+    background-color: #C56C39; /* El naranja que querías */
     color: white;
     padding: 0.625rem 2rem; 
     border-radius: 9999px; 
     font-weight: bold;
-    transition: background-color 0.3s ease;
+    transition: all 0.3s ease;
     margin-left: 1rem;
     text-decoration: none;
+    border: 2px solid #C56C39; /* Borde del mismo color para que sea sólido */
   }
   
   .btn-contacto:hover {
-    background-color: rgba(0, 0, 0, 0.9);
+    background-color: #A65B2F; /* Un naranja más oscuro para el hover */
+    border-color: #A65B2F;
+    transform: translateY(-2px); /* Pequeño salto hacia arriba al hacer hover */
+    box-shadow: 0 4px 15px rgba(197, 108, 57, 0.4); /* Resplandor naranja */
   }
-
 </style>
