@@ -1,201 +1,207 @@
 ---
-import Layout from '../layouts/layout.astro';
+import { Image } from "astro:assets";
+import logo from "../assets/arbotal-logo.webp";
 
-const web3formsKey = import.meta.env.WEB3FORMS_KEY;
-const telefonoContacto = import.meta.env.TELEFONO_CONTACTO;
-const telefonoVisual = import.meta.env.TELEFONO_VISUAL;
-const correoContacto = import.meta.env.CORREO_CONTACTO;
+const currentPath = Astro.url.pathname;
 ---
 
-<Layout title="Contacto - Arbotal">
-  <main class="page-wrapper">
-    
-    <h1>Hablemos de tus árboles</h1>
-    <p class="text-body mt-4 max-w-2xl">
-      ¿Necesitas un presupuesto para poda o tala en la 
-      <strong>Comunidad de Madrid</strong> o en tu <strong>municipio</strong>? <br>
-      Rellena el formulario, escríbenos por WhatsApp o llámanos directamente. 
-      Te responderemos lo antes posible.
-    </p>
+<header class="header-container">
+  
+  <a href="/" class="logo">
+    <Image 
+      src={logo}
+      alt="Logo de Arbotal" 
+      width={40} 
+      height={40} 
+      class="inline-block mr-2"
+    />
+    Arbotal
+  </a>
 
-    <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20">
-      
-      <div class="contact-info">
-        <h2>Información directa</h2>
-        
-        <div class="info-card">
-          <strong>Teléfono y WhatsApp</strong>
-          <p>{telefonoVisual}</p> <a href={`https://wa.me/${telefonoContacto}?text=Hola,%20Arbotal.%20Me%20gustaría%20pedir%20un%20presupuesto...`} target="_blank" class="wa-btn">
-            Escríbenos por WhatsApp
-          </a>
-        </div>
+  <!-- Botón de Hamburguesa -->
+  <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menú">
+    ☰
+  </button>
 
-        <div class="info-card">
-          <strong>Correo Electrónico</strong>
-          <p>{correoContacto}</p> </div>
+  <nav id="nav-menu" class="nav-menu">
+    <a href="/" class={`nav-link ${currentPath === '/' ? 'active' : ''}`}>Inicio</a>
+    <a href="/servicios" class={`nav-link ${currentPath.startsWith('/servicios') ? 'active' : ''}`}>Servicios</a>
+    <a href="/galeria" class={`nav-link ${currentPath.startsWith('/galeria') ? 'active' : ''}`}>Galería</a>
+    <a href="/nosotros" class={`nav-link ${currentPath.startsWith('/nosotros') ? 'active' : ''}`}>Sobre nosotros</a>
+    <a href="/contacto" class="btn-contacto">CONTÁCTANOS</a>
+  </nav>
 
-        <div class="info-card">
-          <strong>Horario de atención</strong>
-          <p>Lunes a Viernes: 08:00 - 19:00</p>
-        </div>
-      </div>
-
-      <div class="form-container">
-        <h2 class="!mt-0">Envíanos un mensaje</h2>
-        
-        <form action="https://api.web3forms.com/submit" method="POST" enctype="multipart/form-data" class="contact-form">
-          
-          <input type="hidden" name="access_key" value={web3formsKey}>
-          <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
-
-          <div class="form-group">
-            <label for="nombre" class="form-label">Nombre completo *</label>
-            <input type="text" id="nombre" name="nombre" class="form-input" required placeholder="Ej: Juan Pérez">
-          </div>
-
-          <div class="form-group">
-            <label for="telefono" class="form-label">Teléfono móvil *</label>
-            <input type="tel" id="telefono" name="telefono" class="form-input" required placeholder="Ej: 600 000 000">
-          </div>
-
-          <div class="form-group">
-            <label for="email" class="form-label">Correo electrónico *</label>
-            <input type="email" id="email" name="email" class="form-input" required placeholder="Ej: juan@correo.com">
-          </div>
-
-          <div class="form-group">
-            <label for="mensaje" class="form-label">¿En qué podemos ayudarte? *</label>
-            <textarea id="mensaje" name="mensaje" rows="4" class="form-input" required placeholder="Describe el trabajo (ej. Poda de un pino de 15m...)"></textarea>
-          </div>
-
-          <div class="form-group">
-            <label for="adjunto" class="form-label">Adjuntar foto del árbol (Opcional)</label>
-            <input type="file" id="adjunto" name="adjunto" accept="image/png, image/jpeg, image/webp" class="form-file">
-            <p class="text-xs text-slate-500 mt-1">Sube una foto clara del árbol para agilizar el presupuesto (Máx. 5MB).</p>
-          </div>
-
-          <button type="submit" class="submit-btn">
-            SOLICITAR PRESUPUESTO
-          </button>
-        </form>
-      </div>
-
-    </div>
-  </main>
-</Layout>
+</header>
 
 <style>
   /* =========================================
-     TARJETAS DE INFORMACIÓN (Izquierda)
+     ESTRUCTURA BASE 
      ========================================= */
-  .info-card {
-    background-color: white;
-    padding: 1.5rem;
-    border-radius: 1rem;
-    border: 1px solid #e2e8f0;
-    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
-    margin-top: 1.5rem;
+  .header-container {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 50;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent);
+    padding: 1rem 1.25rem;
   }
 
-  
-  .info-card strong {
-    display: block;
-    color: #0f172a;
-    font-size: 1.125rem;
-    margin-bottom: 0.25rem;
-  }
-
-  .info-card p {
-    color: #475569; /* text-slate-600 */
-    font-size: 1rem;
-  }
-
-  /* El botón de WhatsApp usa su color de marca oficial */
-  .wa-btn {
-    display: inline-block;
-    background-color: #25D366; 
-    color: white;
-    font-weight: 700;
-    padding: 0.75rem 1.5rem;
-    border-radius: 9999px;
+  .logo {
+    font-size: 1.875rem; 
+    font-weight: 800;    
+    color: white;        
+    letter-spacing: -0.025em; 
     text-decoration: none;
-    transition: background-color 0.3s ease, transform 0.3s ease;
-    margin-top: 1rem;
-  }
-
-  .wa-btn:hover {
-    background-color: #1ea952;
-    transform: translateY(-2px);
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    z-index: 60; /* Para que quede por encima del menú móvil */
   }
 
   /* =========================================
-     FORMULARIO (Derecha)
+     BOTÓN HAMBURGUESA (Solo Móvil)
      ========================================= */
-  .form-container {
-    background-color: white;
-    padding: 2.5rem 2rem;
-    border-radius: 1.5rem;
-    border: 1px solid #e2e8f0;
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-  }
-
-  .contact-form {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem; /* Espacio entre campos */
-    margin-top: 1.5rem;
-  }
-
-  .form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .form-label {
-    font-weight: 600;
-    color: #334155;
-    font-size: 0.95rem;
-  }
-
-  .form-input {
-    padding: 0.875rem 1rem;
-    border-radius: 0.5rem;
-    border: 1px solid #cbd5e1;
-    background-color: #f8fafc;
-    font-family: inherit;
-    font-size: 1rem;
-    color: #0f172a;
-    transition: all 0.3s ease;
-  }
-
-  /* Cuando el usuario hace clic en el input para escribir */
-  .form-input:focus {
-    outline: none;
-    border-color: #C56C39; /* Tu naranja Arbotal */
-    background-color: white;
-    box-shadow: 0 0 0 4px rgba(197, 108, 57, 0.15); /* Resplandor naranja */
-  }
-
-  /* Botón de envío alineado con el diseño premium de tu Header */
-  .submit-btn {
-    background-color: #C56C39;
+  .menu-toggle {
+    display: block;
+    background: transparent;
+    border: none;
     color: white;
-    padding: 1rem 2rem;
-    border-radius: 9999px;
-    font-weight: bold;
-    border: 2px solid #C56C39;
+    font-size: 2rem;
     cursor: pointer;
-    margin-top: 0.5rem;
-    transition: all 0.3s ease;
-    font-size: 1rem;
-    letter-spacing: 0.05em;
+    z-index: 60; /* Por encima del menú abierto */
   }
 
-  .submit-btn:hover {
-    background-color: #A65B2F;
+  /* =========================================
+     MENÚ DE NAVEGACIÓN
+     ========================================= */
+  .nav-menu {
+    /* Diseño móvil (oculto por defecto o fuera de pantalla) */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.95);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    transform: translateY(-100%); /* Oculto arriba */
+    transition: transform 0.3s ease-in-out;
+    z-index: 55;
+  }
+
+  /* Clase que añade JS para mostrar el menú en móvil */
+  .nav-menu.open {
+    transform: translateY(0);
+  }
+
+  .nav-link {
+    display: inline-block;
+    position: relative; 
+    color: rgba(255, 255, 255, 0.9); 
+    font-weight: 500;
+    font-size: 1.25rem; /* Letra un poco más grande en móvil */                
+    text-decoration: none;
+    padding-bottom: 0.35rem; 
+    transition: color 0.3s ease;
+  }
+
+  .nav-link:hover,
+  .nav-link.active {
+    color: white;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background-color: #C56C39; 
+    transition: width 0.3s ease-in-out; 
+  }
+
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    width: 100%;
+  }
+
+  .btn-contacto {
+    background-color: #C56C39; 
+    color: white;
+    border-radius: 9999px; 
+    font-weight: bold;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    border: 2px solid #C56C39; 
+    padding: 0.75rem 2rem;
+    font-size: 1.1rem;
+    margin-top: 1rem;
+  }
+
+  .btn-contacto:hover {
+    background-color: #A65B2F; 
     border-color: #A65B2F;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(197, 108, 57, 0.4);
+    transform: translateY(-2px); 
+    box-shadow: 0 4px 15px rgba(197, 108, 57, 0.4); 
+  }
+
+  /* =========================================
+     ADAPTACIÓN DE ESCRITORIO (PC)
+     ========================================= */
+  @media (min-width: 768px) {
+    .header-container {
+      padding: 1.5rem 4rem; 
+    }
+
+    .menu-toggle {
+      display: none; /* Ocultamos la hamburguesa en PC */
+    }
+
+    .nav-menu {
+      /* Restauramos el estilo original en PC */
+      position: static;
+      height: auto;
+      width: auto;
+      background-color: transparent;
+      flex-direction: row;
+      transform: none; /* Quitamos el efecto de ocultar */
+      gap: 2.5rem; 
+    }
+
+    .nav-link {
+      font-size: 1rem; /* Tamaño normal en PC */
+    }
+
+    .btn-contacto {
+      padding: 0.625rem 2rem;
+      font-size: 1rem;
+      margin-top: 0;
+      margin-left: 1rem;
+    }
   }
 </style>
+
+<script>
+  // Lógica para abrir/cerrar el menú al hacer clic en el botón de hamburguesa
+  const menuToggle = document.getElementById('menu-toggle');
+  const navMenu = document.getElementById('nav-menu');
+
+  menuToggle?.addEventListener('click', () => {
+    // Alterna la clase 'open' en el menú
+    navMenu?.classList.toggle('open');
+    
+    // Cambia el icono de hamburguesa (☰) a una equis (✕) si está abierto
+    if (navMenu?.classList.contains('open')) {
+      menuToggle.textContent = '✕';
+    } else {
+      menuToggle.textContent = '☰';
+    }
+  });
+</script>
