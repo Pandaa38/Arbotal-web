@@ -2,7 +2,6 @@
 import { Image } from "astro:assets";
 import logo from "../assets/arbotal-logo.webp";
 
-// Obtenemos la ruta actual (ej: "/", "/servicios", "/galeria")
 const currentPath = Astro.url.pathname;
 ---
 
@@ -19,15 +18,16 @@ const currentPath = Astro.url.pathname;
     Arbotal
   </a>
 
-  <nav class="nav-menu">
+  <!-- Botón de Hamburguesa -->
+  <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menú">
+    ☰
+  </button>
+
+  <nav id="nav-menu" class="nav-menu">
     <a href="/" class={`nav-link ${currentPath === '/' ? 'active' : ''}`}>Inicio</a>
-    
     <a href="/servicios" class={`nav-link ${currentPath.startsWith('/servicios') ? 'active' : ''}`}>Servicios</a>
-    
     <a href="/galeria" class={`nav-link ${currentPath.startsWith('/galeria') ? 'active' : ''}`}>Galería</a>
-    
     <a href="/nosotros" class={`nav-link ${currentPath.startsWith('/nosotros') ? 'active' : ''}`}>Sobre nosotros</a>
-    
     <a href="/contacto" class="btn-contacto">CONTÁCTANOS</a>
   </nav>
 
@@ -35,7 +35,7 @@ const currentPath = Astro.url.pathname;
 
 <style>
   /* =========================================
-     ESTRUCTURA DE LADO A LADO
+     ESTRUCTURA BASE 
      ========================================= */
   .header-container {
     position: absolute;
@@ -46,13 +46,7 @@ const currentPath = Astro.url.pathname;
     justify-content: space-between;
     align-items: center;
     background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent);
-    padding: 1rem 1.25rem; /* Padding pequeño en móvil */
-  }
-
-  @media (min-width: 768px) {
-    .header-container {
-      padding: 1.5rem 4rem; /* Padding grande en PC */
-    }
+    padding: 1rem 1.25rem;
   }
 
   .logo {
@@ -64,42 +58,64 @@ const currentPath = Astro.url.pathname;
     text-transform: uppercase;
     display: flex;
     align-items: center;
-  }
-
-  .nav-menu {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 2.5rem; 
+    z-index: 60; /* Para que quede por encima del menú móvil */
   }
 
   /* =========================================
-     ENLACES Y ESTADO "ACTIVO"
+     BOTÓN HAMBURGUESA (Solo Móvil)
      ========================================= */
-  /* Ocultamos los enlaces de texto en móvil */
-  .nav-link {
-    display: none;
+  .menu-toggle {
+    display: block;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+    z-index: 60; /* Por encima del menú abierto */
   }
 
-  /* Los volvemos a mostrar en pantallas grandes */
-  @media (min-width: 768px) {
-    .nav-link {
-      display: inline-block;
-      position: relative; 
-      color: rgba(255, 255, 255, 0.9); 
-      font-weight: 500;                
-      text-decoration: none;
-      padding-bottom: 0.35rem; 
-      transition: color 0.3s ease;
-    }
+  /* =========================================
+     MENÚ DE NAVEGACIÓN
+     ========================================= */
+  .nav-menu {
+    /* Diseño móvil (oculto por defecto o fuera de pantalla) */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.95);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    transform: translateY(-100%); /* Oculto arriba */
+    transition: transform 0.3s ease-in-out;
+    z-index: 55;
+  }
+
+  /* Clase que añade JS para mostrar el menú en móvil */
+  .nav-menu.open {
+    transform: translateY(0);
+  }
+
+  .nav-link {
+    display: inline-block;
+    position: relative; 
+    color: rgba(255, 255, 255, 0.9); 
+    font-weight: 500;
+    font-size: 1.25rem; /* Letra un poco más grande en móvil */                
+    text-decoration: none;
+    padding-bottom: 0.35rem; 
+    transition: color 0.3s ease;
   }
 
   .nav-link:hover,
   .nav-link.active {
-    color: white; /* El texto se vuelve blanco brillante al pasar el ratón o si estás en esa página */
+    color: white;
   }
 
-  /* La línea crece al pasar el ratón O si la página es la "activa" */
   .nav-link::after {
     content: '';
     position: absolute;
@@ -107,7 +123,7 @@ const currentPath = Astro.url.pathname;
     left: 0;
     width: 0%;
     height: 2px;
-    background-color: #C56C39; /* Tu naranja natural */
+    background-color: #C56C39; 
     transition: width 0.3s ease-in-out; 
   }
 
@@ -116,38 +132,76 @@ const currentPath = Astro.url.pathname;
     width: 100%;
   }
 
-  /* =========================================
-     BOTÓN: TU NARANJA ORIGINAL (Mejorado)
-     ========================================= */
-  /* Botón de contacto más compacto en móvil */
   .btn-contacto {
-    background-color: #C56C39; /* El naranja que querías */
+    background-color: #C56C39; 
     color: white;
     border-radius: 9999px; 
     font-weight: bold;
     transition: all 0.3s ease;
     text-decoration: none;
-    border: 2px solid #C56C39; /* Borde del mismo color para que sea sólido */
-    
-    /* Configuración móvil */
-    padding: 0.5rem 1rem;
-    font-size: 0.85rem;
-    margin-left: 0;
+    border: 2px solid #C56C39; 
+    padding: 0.75rem 2rem;
+    font-size: 1.1rem;
+    margin-top: 1rem;
   }
 
-  /* Configuración de escritorio para el botón */
+  .btn-contacto:hover {
+    background-color: #A65B2F; 
+    border-color: #A65B2F;
+    transform: translateY(-2px); 
+    box-shadow: 0 4px 15px rgba(197, 108, 57, 0.4); 
+  }
+
+  /* =========================================
+     ADAPTACIÓN DE ESCRITORIO (PC)
+     ========================================= */
   @media (min-width: 768px) {
+    .header-container {
+      padding: 1.5rem 4rem; 
+    }
+
+    .menu-toggle {
+      display: none; /* Ocultamos la hamburguesa en PC */
+    }
+
+    .nav-menu {
+      /* Restauramos el estilo original en PC */
+      position: static;
+      height: auto;
+      width: auto;
+      background-color: transparent;
+      flex-direction: row;
+      transform: none; /* Quitamos el efecto de ocultar */
+      gap: 2.5rem; 
+    }
+
+    .nav-link {
+      font-size: 1rem; /* Tamaño normal en PC */
+    }
+
     .btn-contacto {
       padding: 0.625rem 2rem;
       font-size: 1rem;
+      margin-top: 0;
       margin-left: 1rem;
     }
   }
-  
-  .btn-contacto:hover {
-    background-color: #A65B2F; /* Un naranja más oscuro para el hover */
-    border-color: #A65B2F;
-    transform: translateY(-2px); /* Pequeño salto hacia arriba al hacer hover */
-    box-shadow: 0 4px 15px rgba(197, 108, 57, 0.4); /* Resplandor naranja */
-  }
 </style>
+
+<script>
+  // Lógica para abrir/cerrar el menú al hacer clic en el botón de hamburguesa
+  const menuToggle = document.getElementById('menu-toggle');
+  const navMenu = document.getElementById('nav-menu');
+
+  menuToggle?.addEventListener('click', () => {
+    // Alterna la clase 'open' en el menú
+    navMenu?.classList.toggle('open');
+    
+    // Cambia el icono de hamburguesa (☰) a una equis (✕) si está abierto
+    if (navMenu?.classList.contains('open')) {
+      menuToggle.textContent = '✕';
+    } else {
+      menuToggle.textContent = '☰';
+    }
+  });
+</script>
