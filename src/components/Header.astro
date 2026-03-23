@@ -42,11 +42,17 @@ const currentPath = Astro.url.pathname;
     top: 0;
     width: 100%;
     z-index: 50;
-    padding: 1.5rem 4rem; 
     display: flex;
     justify-content: space-between;
     align-items: center;
     background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent);
+    padding: 1rem 1.25rem; /* Padding pequeño en móvil */
+  }
+
+  @media (min-width: 768px) {
+    .header-container {
+      padding: 1.5rem 4rem; /* Padding grande en PC */
+    }
   }
 
   .logo {
@@ -70,13 +76,22 @@ const currentPath = Astro.url.pathname;
   /* =========================================
      ENLACES Y ESTADO "ACTIVO"
      ========================================= */
+  /* Ocultamos los enlaces de texto en móvil */
   .nav-link {
-    position: relative; 
-    color: rgba(255, 255, 255, 0.9); 
-    font-weight: 500;                
-    text-decoration: none;
-    padding-bottom: 0.35rem; 
-    transition: color 0.3s ease;
+    display: none;
+  }
+
+  /* Los volvemos a mostrar en pantallas grandes */
+  @media (min-width: 768px) {
+    .nav-link {
+      display: inline-block;
+      position: relative; 
+      color: rgba(255, 255, 255, 0.9); 
+      font-weight: 500;                
+      text-decoration: none;
+      padding-bottom: 0.35rem; 
+      transition: color 0.3s ease;
+    }
   }
 
   .nav-link:hover,
@@ -84,7 +99,7 @@ const currentPath = Astro.url.pathname;
     color: white; /* El texto se vuelve blanco brillante al pasar el ratón o si estás en esa página */
   }
 
-  /* La línea verde invisible por defecto */
+  /* La línea crece al pasar el ratón O si la página es la "activa" */
   .nav-link::after {
     content: '';
     position: absolute;
@@ -92,11 +107,10 @@ const currentPath = Astro.url.pathname;
     left: 0;
     width: 0%;
     height: 2px;
-    background-color: #C56C39; /* Tu verde natural */
+    background-color: #C56C39; /* Tu naranja natural */
     transition: width 0.3s ease-in-out; 
   }
 
-  /* La línea crece al pasar el ratón O si la página es la "activa" */
   .nav-link:hover::after,
   .nav-link.active::after {
     width: 100%;
@@ -105,16 +119,29 @@ const currentPath = Astro.url.pathname;
   /* =========================================
      BOTÓN: TU NARANJA ORIGINAL (Mejorado)
      ========================================= */
+  /* Botón de contacto más compacto en móvil */
   .btn-contacto {
     background-color: #C56C39; /* El naranja que querías */
     color: white;
-    padding: 0.625rem 2rem; 
     border-radius: 9999px; 
     font-weight: bold;
     transition: all 0.3s ease;
-    margin-left: 1rem;
     text-decoration: none;
     border: 2px solid #C56C39; /* Borde del mismo color para que sea sólido */
+    
+    /* Configuración móvil */
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+    margin-left: 0;
+  }
+
+  /* Configuración de escritorio para el botón */
+  @media (min-width: 768px) {
+    .btn-contacto {
+      padding: 0.625rem 2rem;
+      font-size: 1rem;
+      margin-left: 1rem;
+    }
   }
   
   .btn-contacto:hover {

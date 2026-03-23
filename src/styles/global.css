@@ -8,6 +8,8 @@ body {
   background-color: #f8fafc; /* bg-slate-50 */
   color: #0f172a; /* text-slate-900 */
   font-family: system-ui, -apple-system, sans-serif;
+  overflow-x: hidden; 
+  width: 100%;
 }
 
 h1 {
@@ -39,10 +41,17 @@ h2 {
   min-height: 100vh;
   padding-top: 8rem;
   padding-bottom: 6rem;
-  padding-left: 2.5rem;
-  padding-right: 2.5rem;
+  padding-left: 1.25rem; /* Más pequeño en móvil */
+  padding-right: 1.25rem;
   max-width: 1200px;
   margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .page-wrapper {
+    padding-left: 2.5rem; /* Vuelve a tu tamaño original en PC */
+    padding-right: 2.5rem;
+  }
 }
 
 .section-wrapper {
