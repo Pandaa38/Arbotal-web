@@ -6,31 +6,32 @@ import fondoInicio from '../assets/proximamente.webp';
 
 <Layout title="Arbotal - Expertos en Poda en Madrid">
     <main>
-        <section id="inicio" class="relative min-h-screen flex flex-col items-center justify-center text-center px-4 bg-cover bg-center bg-no-repeat" 
+        <section id="inicio" class="hero-section text-center px-4" 
 		style={`background-image: url('${fondoInicio.src}');`}>
             
-            <div class="absolute inset-0 bg-white/80 z-0"></div>
+            <div class="hero-overlay"></div>
 
-            <div class="relative z-10 flex flex-col items-center">
-                <h1 class="text-5xl md:text-6xl font-extrabold text-slate-900 mb-6">
+            <div class="hero-content flex flex-col items-center">
+                <h1 class="hero-title mb-6">
                     Cuidamos de tus árboles en <span class="text-green-600">Madrid</span>
                 </h1>
                 
-                <p class="text-xl text-slate-800 mb-8 max-w-2xl mx-auto font-medium">
-                    Especialistas en poda de altura, tala controlada y mantenimiento de zonas verdes. Seguridad y profesionalidad garantizada.
+                <p class="hero-subtitle mb-8 max-w-2xl mx-auto font-medium">
+                    Especialistas en poda de altura y tala controlada. <br>
+                    Seguridad y profesionalidad garantizada.
                 </p>
                 
-                <div class="flex gap-4 justify-center">
-                    <a href="#contacto" class="bg-green-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-green-700 transition shadow-lg hover:shadow-xl">
+                <div class="hero-buttons flex justify-center">
+                    <a href="#contacto" class="btn btn-primary">
                         Pedir Presupuesto
                     </a>
-                    <a href="/servicios" class="bg-white text-green-700 border-2 border-green-600 px-8 py-3 rounded-lg font-bold hover:bg-slate-50 transition shadow-lg hover:shadow-xl">
+                    <a href="/servicios" class="btn btn-secondary">
                         Nuestros Servicios
                     </a>
                 </div>
             </div>
 
-            <a href="#servicios" class="absolute bottom-10 animate-bounce text-slate-800 hover:text-green-600 transition z-10 flex flex-col items-center" aria-label="Bajar a servicios">
+            <a href="#servicios" class="scroll-down-btn flex flex-col items-center" aria-label="Bajar a servicios">
                 <span class="text-sm font-semibold mb-2">Saber más</span>
                 <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
@@ -38,10 +39,80 @@ import fondoInicio from '../assets/proximamente.webp';
             </a>
         </section>
 
-        <section id="servicios" class="min-h-screen bg-slate-50 py-20 px-4">
-            <div class="max-w-6xl mx-auto">
-                <h2 class="text-4xl font-bold text-center mb-10 text-slate-900">¿Qué hacemos?</h2>
+        <section id="servicios" class="section-wrapper bg-slate-50">
+            <div class="max-w-content">
+                <h2 class="text-center mb-10">¿Qué hacemos?</h2>
             </div>
         </section>
     </main>
 </Layout>
+
+<style>
+    .hero-section {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    .hero-overlay {
+        position: absolute;
+        inset: 0;
+        background-color: rgba(255, 255, 255, 0.8);
+        z-index: 0;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 10;
+    }
+
+    .hero-title {
+        font-size: 3rem;
+        font-weight: 800; /* extabold */
+    }
+
+    @media (min-width: 768px) {
+        .hero-title {
+            font-size: 3.75rem; /* text-6xl md */
+        }
+    }
+
+    .hero-subtitle {
+        font-size: 1.25rem; /* text-xl */
+        color: #1e293b; /* text-slate-800 */
+    }
+
+    .hero-buttons {
+        gap: 1rem;
+    }
+
+    .scroll-down-btn {
+        position: absolute;
+        bottom: 2.5rem; /* bottom-10 */
+        z-index: 10;
+        color: #1e293b; /* text-slate-800 */
+        transition: color 0.3s;
+        animation: bounce 1s infinite;
+    }
+
+    .scroll-down-btn:hover {
+        color: #16a34a; /* hover:text-green-600 */
+    }
+
+    @keyframes bounce {
+        0%, 100% {
+            transform: translateY(-25%);
+            animation-timing-function: cubic-bezier(0.8,0,1,1);
+        }
+        50% {
+            transform: translateY(0);
+            animation-timing-function: cubic-bezier(0,0,0.2,1);
+        }
+    }
+</style>

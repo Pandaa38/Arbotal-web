@@ -1,20 +1,61 @@
 ---
 import Layout from '../layouts/layout.astro';
+import { Image } from 'astro:assets';
+
+import proximamente from '../assets/proximamente.webp';
 ---
 
 <Layout title="Nosotros - Arbotal">
-  <main class="min-h-screen pt-32 px-10">
-    <h1 class="text-4xl font-bold text-slate-900">Nosotros</h1>
-    <p class="mt-4 text-lg text-slate-700">
-      En Arbotal, somos un equipo apasionado por la naturaleza y el cuidado de los árboles. 
-      Nuestra misión es proporcionar servicios de alta calidad en tala, poda y apeo controlado, 
-      siempre con un enfoque en la seguridad y la sostenibilidad.
-    </p>
-    <h2 class="mt-6 text-2xl font-semibold text-slate-900">Nuestro equipo</h2>
-    <p class="mt-4 text-lg text-slate-700">
-      Contamos con un equipo de profesionales altamente capacitados y experimentados en el campo de la
-      arboricultura. Cada miembro de nuestro equipo comparte la misma pasión por el cuidado de los árboles
-      y se dedica a brindar un servicio excepcional a nuestros clientes.
-    </p>
+  <main class="page-wrapper">
+    <div class="nosotros-container">
+      <div class="nosotros-image">
+        <Image 
+          src={proximamente}
+          alt="Equipo de Arbotal" 
+          width={500} 
+          height={600} 
+        />
+      </div>
+      
+      <div class="nosotros-text">
+        <h1>Nosotros</h1>
+        <p class="text-body">
+          ... TEXTO
+        </p>
+        <h2>Nuestro equipo</h2>
+        <p class="text-body">
+          ... TEXTO
+        </p>
+      </div>
+    </div>
   </main>
 </Layout>
+
+<style>
+  .nosotros-container {
+    display: flex;
+    flex-wrap: wrap; /* Para que sea responsive en móviles */
+    align-items: center; /* Centra verticalmente */
+    gap: 3rem;
+  }
+
+  .nosotros-image {
+    flex: 1 1 400px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .nosotros-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px; /* Opcional: bordes redondeados */
+  }
+
+  .nosotros-text {
+    flex: 1 1 400px;
+    text-align: center; /* Centra el texto */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+</style>

@@ -1,6 +1,14 @@
 @import "tailwindcss";
 
-/* src/styles/global.css */
+/* =========================================
+   VARIABLES Y ESTILOS BASE
+   ========================================= */
+
+body {
+  background-color: #f8fafc; /* bg-slate-50 */
+  color: #0f172a; /* text-slate-900 */
+  font-family: system-ui, -apple-system, sans-serif;
+}
 
 h1 {
   font-size: 2.25rem; /* text-4xl */
@@ -9,9 +17,107 @@ h1 {
   line-height: 1.2;
 }
 
+@media (min-width: 768px) {
+  h1 {
+    font-size: 3rem; /* text-5xl md */
+  }
+}
+
 h2 {
   font-size: 1.5rem;   /* text-2xl */
   font-weight: 600;    /* font-semibold */
   color: #0f172a;     /* text-slate-900 */
   margin-top: 2rem;    /* mt-8 */
+  margin-bottom: 1rem;
+}
+
+/* =========================================
+   CONTENEDORES Y LAYOUTS COMUNES
+   ========================================= */
+
+.page-wrapper {
+  min-height: 100vh;
+  padding-top: 8rem;
+  padding-bottom: 6rem;
+  padding-left: 2.5rem;
+  padding-right: 2.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-wrapper {
+  min-height: 100vh;
+  padding: 5rem 1rem;
+}
+
+.max-w-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Grids */
+.grid-2-cols {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .grid-2-cols {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* =========================================
+   TIPOGRAFÍA ESTRUCTURAL
+   ========================================= */
+
+.text-body {
+  font-size: 1.125rem; /* text-lg */
+  color: #334155;      /* text-slate-700 */
+  line-height: 1.75;
+}
+
+.text-disclaimer {
+  font-size: 0.875rem; /* text-sm */
+  color: #64748b;      /* text-slate-500 */
+  font-style: italic;
+  margin-top: 2rem;
+}
+
+/* =========================================
+   BOTONES
+   ========================================= */
+
+.btn {
+  display: inline-block;
+  padding: 0.75rem 2rem;
+  border-radius: 0.5rem;
+  font-weight: 700;
+  text-align: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background-color: #16a34a; /* green-600 */
+  color: white;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary:hover {
+  background-color: #15803d; /* green-700 */
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.btn-secondary {
+  background-color: white;
+  color: #15803d; /* text-green-700 */
+  border: 2px solid #16a34a;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.btn-secondary:hover {
+  background-color: #f8fafc; /* bg-slate-50 */
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
 }

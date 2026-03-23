@@ -9,6 +9,7 @@
  - Presentacion mediante fotos (comienzo de pagina)
  - Estructura mediante carpetas por barra superior
 
+
 ## Ideas visuales
  - Incio con foto/video (inico con todos los votones a la vista)
  - barra superior para conocernos, tarifa, contacto
@@ -16,11 +17,11 @@
 
 
 ## Inspiraciones
-
  - Poda alta: https://podalta.com/
  - Talando: https://talandopodadearboles.madrid/
  - Arboteda: https://arboreapoda.com/ 
  - Surtrepa: https://surtrepa.com/
+
 
 ## Stack
 - [![Astro][astro-badge]][astro-url] - The web framework for content-driven websites.
