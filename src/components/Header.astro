@@ -186,6 +186,9 @@ const currentPath = Astro.url.pathname;
     .menu-toggle {
       display: none; /* Ocultamos la hamburguesa en PC */
     }
+    .menu-toggle {
+      outline: 2px solid red; /* Solo para pruebas, bórralo luego */
+    }
 
     .nav-menu {
       /* Restauramos el estilo original en PC */
@@ -215,25 +218,30 @@ const currentPath = Astro.url.pathname;
   function initMenu() {
     const menuToggle = document.getElementById('menu-toggle');
     const navMenu = document.getElementById('nav-menu');
-    const hamburgerIcon = document.querySelector('.hamburger-icon');
-    const closeIcon = document.querySelector('.close-icon');
 
-    if (!menuToggle) return;
+    // 1. Verificamos que ambos existan y que menuToggle tenga un padre
+    if (!menuToggle || !navMenu || !menuToggle.parentNode) return;
 
-    // Removemos event listeners antiguos clonando el nodo para evitar múltiples disparos si hay ViewTransitions
-    const newMenuToggle = menuToggle.cloneNode(true);
+    // 2. Clonamos y forzamos el tipo a HTMLElement para usar querySelector
+    const newMenuToggle = menuToggle.cloneNode(true) as HTMLElement;
+    
+    // Reemplazamos en el DOM
     menuToggle.parentNode.replaceChild(newMenuToggle, menuToggle);
 
+    // 3. Ahora podemos buscar los iconos sin errores
+    const hamburgerIcon = newMenuToggle.querySelector('.hamburger-icon');
+    const closeIcon = newMenuToggle.querySelector('.close-icon');
+
     newMenuToggle.addEventListener('click', () => {
-      navMenu?.classList.toggle('open');
+      navMenu.classList.toggle('open');
+      
+      // Usamos el encadenamiento opcional (?) por si acaso
       hamburgerIcon?.classList.toggle('is-hidden');
       closeIcon?.classList.toggle('is-hidden');
     });
   }
 
-  // Ejecutamos inmediatamente
+  // Inicialización
   initMenu();
-
-  // Y aseguramos que corra tras navegar si usamos transiciones en Astro
-  document.addEventListener('astro:after-swap', initMenu);
+  document.addEventListener('astro:page-load', initMenu);
 </script>
