@@ -3,15 +3,17 @@
 // Datos del cliente (Arbotal)
 export const CLIENTE = {
     nombre: 'Arbotal',
-    telefono: '34683184734',
-    telefonoVisual: '+34 683 18 47 34',
-    email: 'info@arbotal.com', // Actualiza con el correo real de Arbotal si es distinto
-    direccion: 'Calle Falsa 123, Ciudad, País', // Añade la dirección real
-    horario: 'Lunes a Viernes de 9:00 a 18:00', // Horario de atención
-    redesSociales: {
-        instagram: 'https://instagram.com/arbotal',
-        facebook: 'https://facebook.com/arbotal',
-    },
+    nombreCompleto: 'Podas y talas ARBOTAL',
+    telefono: '34696695747',
+    telefonoVisual: '+34 696 69 57 47',
+    email: 'info@arbotal.com',
+    nif: 'falsoNIF12345678',
+    direccion: 'C. de la Madera, 18, Centro, 28004 Madrid',
+    horario: 'Lunes a Viernes de 9:00 a 18:00',
+    //redesSociales: {
+    //    instagram: 'https://instagram.com/arbotal',
+    //    facebook: 'https://facebook.com/arbotal',
+    //},
     textoMensajeWhatsApp: 'Hola Arbotal, me gustaría saber más sobre sus servicios. Gracias.'
 }
 

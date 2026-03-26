@@ -5,6 +5,9 @@
 ## place id
 ChIJbXqeHVkeDIcR7odUZKKxiOY
 
+## Añadir
+ - Google analitics
+ - paginas de asuntos legales
 
 ## Fotos a pedir
  - Video o foto entrada, a eleccion de gerad

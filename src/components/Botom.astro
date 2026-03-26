@@ -2,54 +2,39 @@
 import GithubIcon from './icons/GithubIcon.astro';
 import LinkedinIcon from './icons/LinkedinIcon.astro';
 import GmailIcon from './icons/GmailIcon.astro';
+import LoveIcon from './icons/love.astro';
+
 import { CREADOR, CLIENTE } from '../config';
 
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class="bg-gray-900 text-white mt-auto py-8">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+<footer class="footer-bg">
+  <div class="footer-container">
+    <div class="footer-layout">
       
-      <!-- Sección Legal -->
-      <div class="flex flex-col items-center md:items-start space-y-2">
-        <p class="text-sm text-gray-400">
-          &copy; {currentYear} {CLIENTE.nombre}. Todos los derechos reservados.
-        </p>
-        <div class="flex gap-4 text-sm text-gray-400">
-          <a href="#" class="hover:text-white transition-colors duration-300">Política de Privacidad</a>
-          <a href="#" class="hover:text-white transition-colors duration-300">Política de Cookies</a>
+      <div class="legal-section">
+        <p>&copy; {currentYear} {CLIENTE.nombre}. Todos los derechos reservados.</p>
+        <div class="legal-links">
+          <a href="/legal/aviso-legal">Aviso Legal</a>
+          <a href="/legal/politica-privacidad">Política de Privacidad</a>
+          <a href="/legal/politica-cookies">Política de Cookies</a>
         </div>
       </div>
 
-      <!-- Sección Creador -->
-      <div class="flex flex-col items-center md:items-end space-y-4">
-        <p class="text-sm font-medium text-gray-300">Creado por {CREADOR.nombre}</p>
-        <div class="flex items-center gap-4">
-          <a 
-            href={CREADOR.github} 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            class="text-gray-400 hover:text-white transition-colors duration-300"
-            aria-label="GitHub"
-          >
-            <GithubIcon class="w-6 h-6" />
+      <div class="creator-section">
+        <p class="creator-text">
+          Creado con <LoveIcon class="w-5 h-5 inline-block mx-1" /> por {CREADOR.nombre}
+        </p>
+        <div class="social-links">
+          <a href={CREADOR.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <GithubIcon class="social-icon" />
           </a>
-          <a 
-            href={CREADOR.linkedin} 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            class="text-gray-400 hover:text-white transition-colors duration-300"
-            aria-label="LinkedIn"
-          >
-            <LinkedinIcon class="w-6 h-6" />
+          <a href={CREADOR.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <LinkedinIcon class="social-icon" />
           </a>
-          <a 
-            href={`mailto:${CREADOR.email}`} 
-            class="text-gray-400 hover:text-white transition-colors duration-300 flex items-center gap-3"
-            aria-label="Email"
-          >
-            <GmailIcon class="w-6 h-6" />
+          <a href={`mailto:${CREADOR.email}`} class="email-link" aria-label="Email">
+            <GmailIcon class="social-icon" />
             {CREADOR.email}
           </a>
         </div>
@@ -58,3 +43,101 @@ const currentYear = new Date().getFullYear();
     </div>
   </div>
 </footer>
+
+<style>
+  /* =========================================
+     CONTENEDORES PRINCIPALES
+     ========================================= */
+  .footer-bg {
+    background-color: #111827; /* Tailwind gray-900 */
+    color: #ffffff;
+    margin-top: auto;
+    padding: 2rem 0;
+  }
+
+  .footer-container {
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+
+  /* Responsive layout base (Móvil) */
+  .footer-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  /* =========================================
+     SECCIONES Y ALINEACIÓN (Desktop md)
+     ========================================= */
+  @media (min-width: 768px) {
+    .footer-container { padding: 0 2rem; }
+    .footer-layout { flex-direction: row; }
+    .legal-section { align-items: flex-start; }
+    .creator-section { align-items: flex-end; }
+  }
+
+  /* Sección Legal */
+  .legal-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem; /* 14px */
+    color: #9ca3af; /* gray-400 */
+  }
+
+  .legal-links {
+    display: flex;
+    gap: 1rem;
+  }
+
+  /* Sección Creador */
+  .creator-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .creator-text {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #d1d5db; /* gray-300 */
+  }
+
+  .social-links {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  /* =========================================
+     ENLACES E ICONOS (DRY - No repetir código)
+     ========================================= */
+  
+  /* Todos los enlaces del footer comparten este estilo y animación */
+  a {
+    color: #9ca3af; /* gray-400 */
+    transition: color 0.3s ease;
+    text-decoration: none;
+  }
+  
+  a:hover {
+    color: #ffffff;
+  }
+
+  .email-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .social-icon {
+    width: 1.5rem; /* w-6 */
+    height: 1.5rem; /* h-6 */
+  }
+</style>
