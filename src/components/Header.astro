@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import logo from "../assets/arbotal-logo.webp";
+import { CLIENTE } from "../config.ts";
 
 const currentPath = Astro.url.pathname;
 ---
@@ -10,12 +11,12 @@ const currentPath = Astro.url.pathname;
   <a href="/" class="logo">
     <Image 
       src={logo}
-      alt="Logo de Arbotal" 
+      alt={`Logo de ${CLIENTE.nombre}`} 
       width={40} 
       height={40} 
       class="inline-block mr-2"
     />
-    Arbotal
+    {CLIENTE.nombre}
   </a>
 
   <!-- Botón de Hamburguesa -->

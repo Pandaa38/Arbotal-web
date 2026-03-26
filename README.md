@@ -2,6 +2,22 @@
 
 ### Pagina actual : https://arbotal.com/
 
+## place id
+ChIJbXqeHVkeDIcR7odUZKKxiOY
+
+
+## Fotos a pedir
+ - Video o foto entrada, a eleccion de gerad
+ - foto tocon
+ - foto tala
+ - foto poda
+ - Foto gerad ropa trabajo o equipo de trabajo (comapañeros)
+ - NO SE SI ICONO SVG O FOTO
+    - Apeo controlado
+    - Libre
+- Posibilidad de eliminar columna tipo caida (con los colores queda claro <creo>)
+- Fotos galeria (no se si añadirla)
+- Me gustan svg iconos confianza, añadir otra tarjeta (habrá 4) depende si encuentro svg bueno
 
 ## Necesidades
  - SEO

@@ -1,15 +1,12 @@
 ---
 import Layout from '../layouts/layout.astro';
 import WhatsAppIcon from '../components/icons/WhatsAppIcon.astro';
+import { CLIENTE } from '../config.ts';
 
 const web3formsKey = import.meta.env.WEB3FORMS_KEY;
-const telefonoContacto = import.meta.env.TELEFONO_CONTACTO;
-const telefonoVisual = import.meta.env.TELEFONO_VISUAL;
-const correoContacto = import.meta.env.CORREO_CONTACTO;
-const textoMensajeWhatsApp = import.meta.env.TEXTO_MENSAJE_WHATSAPP;
 ---
 
-<Layout title="Contacto - Arbotal">
+<Layout title={`Contacto - ${CLIENTE.nombre}`}>
   <main class="page-wrapper">
     
     <h1>Hablemos de tus árboles</h1>
@@ -27,7 +24,7 @@ const textoMensajeWhatsApp = import.meta.env.TEXTO_MENSAJE_WHATSAPP;
         
         <div class="info-card">
           <strong>Teléfono y WhatsApp</strong>
-          <p>{telefonoVisual}</p> <a href={`https://wa.me/${telefonoContacto}?text=${textoMensajeWhatsApp}`} target="_blank" class="wa-btn">
+          <p>{CLIENTE.telefonoVisual}</p> <a href={`https://wa.me/${CLIENTE.telefono}?text=${encodeURIComponent(CLIENTE.textoMensajeWhatsApp)}`} target="_blank" class="wa-btn">
             <WhatsAppIcon class="w-6 h-6" />
             Escríbenos por WhatsApp
           </a>
@@ -35,11 +32,11 @@ const textoMensajeWhatsApp = import.meta.env.TEXTO_MENSAJE_WHATSAPP;
 
         <div class="info-card">
           <strong>Correo Electrónico</strong>
-          <p>{correoContacto}</p> </div>
+          <p>{CLIENTE.email}</p> </div>
 
         <div class="info-card">
           <strong>Horario de atención</strong>
-          <p>Lunes a Viernes: 08:00 - 19:00</p>
+          <p>{CLIENTE.horario}</p>
         </div>
       </div>
 

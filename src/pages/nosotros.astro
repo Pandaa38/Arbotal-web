@@ -1,17 +1,18 @@
 ---
 import Layout from '../layouts/layout.astro';
 import { Image } from 'astro:assets';
+import { CLIENTE } from '../config.ts';
 
 import proximamente from '../assets/proximamente.webp';
 ---
 
-<Layout title="Nosotros - Arbotal">
+<Layout title={`Nosotros - ${CLIENTE.nombre}`}>
   <main class="page-wrapper">
     <div class="nosotros-container">
       <div class="nosotros-image">
         <Image 
           src={proximamente}
-          alt="Equipo de Arbotal" 
+          alt={`Equipo de ${CLIENTE.nombre}`} 
           width={500} 
           height={600} 
         />
@@ -21,17 +22,17 @@ import proximamente from '../assets/proximamente.webp';
         <h1 class="pb-4">Soy Gerard</h1>
         <p class="text-body">
           Tras obtener mi titulo en el ciclo formativo de grado superior en gestion forestal y del medio natural junto a la tala en altura, decidi 
-          debido a la experiencia adquirida, emprender mi propio camino y fundar <strong>ARBOTAL</strong>.
+          debido a la experiencia adquirida, emprender mi propio camino y fundar <strong>{CLIENTE.nombre}</strong>.
         </p>
         <h2>Nuestro equipo</h2>
         <p class="text-body">
-          En <strong>ARBOTAL</strong> somos especialistas en poda de árboles en altura y tala controlada, 
+          En <strong>{CLIENTE.nombre}</strong> somos especialistas en poda de árboles en altura y tala controlada, 
           ofreciendo un servicio profesional y seguro para particulares, comunidades, 
           empresas y ayuntamientos en toda España, con especial foco en la Comunidad de Madrid y alrededores.
         </p>
         <h2>Nuestra filosofía</h2>
         <p class="text-body">
-          Con <strong>ARBOTAL</strong>, cada árbol se trata con respeto, cada intervención se realiza con seguridad y cada cliente recibe un servicio <strong>profesional, 
+          Con <strong>{CLIENTE.nombre}</strong>, cada árbol se trata con respeto, cada intervención se realiza con seguridad y cada cliente recibe un servicio <strong>profesional, 
           rápido </strong> y <strong>eficiente</strong>, convirtiéndonos en la opción de confianza para la poda y tala de altura en la Comunidad de Madrid y toda España.
         </p>
       </div>

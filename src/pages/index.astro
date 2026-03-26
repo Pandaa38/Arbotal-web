@@ -2,16 +2,65 @@
 import { Image } from 'astro:assets';
 
 import Layout from '../layouts/layout.astro';
+import { CLIENTE } from '../config.ts';
 import fondoInicio from '../assets/proximamente.webp';
 import WhatsAppIcon from '../components/icons/WhatsAppIcon.astro';
+import SecurityIcon from '../components/icons/security.astro';
+import EcoIcon from '../components/icons/eco.astro';
+import TimeIcon from '../components/icons/time.astro';
+import GoogleIcon from '../components/icons/GoogleIcon.astro';
 
 import proximamente from '../assets/proximamente.webp';
 
-const telefonoContacto = import.meta.env.TELEFONO_CONTACTO;
-const textoMensajeWhatsApp = import.meta.env.TEXTO_MENSAJE_WHATSAPP;
+// 1. Variables de entorno de Google
+const API_KEY = import.meta.env.GOOGLE_API_KEY;
+const PLACE_ID = import.meta.env.MAPS_ID; // Usamos la variable que has creado
+
+// 2. Fetch de reseñas de Google
+let reviews = [];
+try {
+    const url = `https://maps.googleapis.com/maps/api/place/details/json?place_id=${PLACE_ID}&fields=reviews&language=es&key=${API_KEY}`;
+    
+    if (API_KEY && PLACE_ID) {
+        const response = await fetch(url);
+        const data = await response.json();
+
+        if (data.result && data.result.reviews) {
+            // Cogemos las 3 mejores reseñas (de 4 o 5 estrellas)
+            reviews = data.result.reviews.filter((r: any) => r.rating >= 4).slice(0, 5);
+        }
+    }
+} catch (error) {
+    console.error("Error cargando reseñas de Google:", error);
+}
+
+// 3. Fallback estático
+const reseñasPorDefecto = [
+    {
+        author_name: "Carlos M.",
+        rating: 5,
+        text: "Rápidos, eficientes y muy limpios. Talaron tres pinos complicados sin dañar nada. Totalmente recomendables.",
+        profile_photo_url: "https://ui-avatars.com/api/?name=Carlos+M&background=dbeafe&color=1e40af"
+    },
+    {
+        author_name: "Laura G.",
+        rating: 5,
+        text: "Presupuesto muy competitivo. Podearon los árboles de mi comunidad y dejaron todo impecable. Ya tenemos jardineros de confianza.",
+        profile_photo_url: "https://ui-avatars.com/api/?name=Laura+G&background=dcfce7&color=166534"
+    },
+    {
+        author_name: "Antonio R.",
+        rating: 5,
+        text: "Especialistas de verdad. Se nota que saben lo que hacen. Muy seguros trabajando en altura y rápidos recogiendo.",
+        profile_photo_url: "https://ui-avatars.com/api/?name=Antonio+R&background=fee2e2&color=991b1b"
+    }
+];
+
+// Si Google falla o aún no detecta las variables, usa las de defecto
+const reseñasMostrar = reviews.length > 0 ? reviews : reseñasPorDefecto;
 ---
 
-<Layout title="Arbotal - Expertos en Poda en Madrid">
+<Layout title={`${CLIENTE.nombre} - Expertos en Poda en Madrid`}>
     <main>
         <section id="inicio" class="hero-section text-center px-4" style={`background-image: url('${fondoInicio.src}');`}>
             <div class="hero-overlay"></div>
@@ -32,7 +81,7 @@ const textoMensajeWhatsApp = import.meta.env.TEXTO_MENSAJE_WHATSAPP;
                 </div>
             </div>
 
-            <a href="#servicios" class="scroll-down-btn flex flex-col items-center" aria-label="Bajar a servicios">
+            <a href="#confianza" class="scroll-down-btn flex flex-col items-center" aria-label="Bajar a servicios">
                 <span class="text-sm font-semibold mb-2">Saber más</span>
                 <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
@@ -42,21 +91,27 @@ const textoMensajeWhatsApp = import.meta.env.TEXTO_MENSAJE_WHATSAPP;
 
         <section id="confianza" class="section-wrapper bg-white flex flex-col justify-center border-b border-slate-100">
             <div class="max-w-content text-center w-full">
-                <h2 class="section-title mb-16">¿Por qué confiar en Arbotal?</h2>
+                <h2 class="section-title mb-16">¿Por qué confiar en {CLIENTE.nombre}?</h2>
                 
                 <div class="grid-3-cols">
                     <div class="card-feature">
-                        <span class="text-6xl mb-6 block">🛡️</span>
+                        <div class="flex justify-center mb-6 text-green-700">
+                            <SecurityIcon class="w-16 h-16" />
+                        </div>
                         <h3 class="font-bold text-xl mb-4">Máxima Seguridad</h3>
                         <p class="text-slate-600">Trabajamos bajo estrictas normativas y contamos con seguro de responsabilidad civil para tu mayor tranquilidad.</p>
                     </div>
                     <div class="card-feature">
-                        <span class="text-6xl mb-6 block">🧗‍♂️</span>
-                        <h3 class="font-bold text-xl mb-4">Especialistas en Trepa</h3>
-                        <p class="text-slate-600">Accedemos a espacios donde las grúas no llegan, garantizando un trabajo preciso y respetando el entorno del árbol.</p>
+                        <div class="flex justify-center mb-6 text-green-700">
+                            <EcoIcon class="w-16 h-16" />
+                        </div>
+                        <h3 class="font-bold text-xl mb-4">Respeto por la Naturaleza</h3>
+                        <p class="text-slate-600">Priorizamos el cuidado del medio natural, garantizando intervenciones responsables y respetuosas con tu entorno verde.</p>
                     </div>
                     <div class="card-feature">
-                        <span class="text-6xl mb-6 block">⏱️</span>
+                        <div class="flex justify-center mb-6 text-green-700">
+                            <TimeIcon class="w-16 h-16" />
+                        </div>
                         <h3 class="font-bold text-xl mb-4">Rapidez y Limpieza</h3>
                         <p class="text-slate-600">Al terminar, recogemos todos los restos vegetales dejando tu parcela completamente limpia y lista para usar.</p>
                     </div>
@@ -93,7 +148,7 @@ const textoMensajeWhatsApp = import.meta.env.TEXTO_MENSAJE_WHATSAPP;
                     </div>
                     
                     <div class="card-service">
-                        <div class="card-service-img-wrap">
+                        <div class="card-service-img-wrap flex items-center justify-center bg-white">
                             <Image src={proximamente} alt="Destoconado y Limpieza" class="card-service-img" />
                         </div>
                         <div class="p-6 text-center flex-grow flex flex-col">
@@ -112,37 +167,44 @@ const textoMensajeWhatsApp = import.meta.env.TEXTO_MENSAJE_WHATSAPP;
         </section>
 
         <section id="testimonios" class="section-wrapper bg-white flex flex-col justify-center border-y border-slate-100">
-            <div class="max-w-content w-full text-center">
-                <h2 class="section-title mb-6">Lo que dicen de nosotros</h2>
-                <p class="text-body mb-16">Nuestros clientes avalan la calidad y limpieza de nuestros trabajos.</p>
+            <div class="max-w-content w-full text-center relative px-4">
                 
-                <div class="grid-3-cols">
-                    <div class="card-testimonial">
-                        <div class="flex items-center mb-4 text-yellow-400 text-xl font-bold">★★★★★</div>
-                        <p class="text-slate-700 italic mb-6">"Rápidos, eficientes y muy limpios. Talaron tres pinos complicados sin dañar nada. Totalmente recomendables."</p>
-                        <p class="font-bold flex items-center gap-3">
-                            <span class="w-10 h-10 bg-blue-100 text-blue-800 rounded-full flex items-center justify-center font-bold text-lg">C</span>
-                            Carlos M.
-                        </p>
-                    </div>
+                <div class="flex items-center justify-center gap-3 mb-6">
+                    <h2 class="section-title mb-0">Lo que dicen de nosotros</h2>
+                    <GoogleIcon class="w-8 h-8" />
+                </div>
+                <p class="text-body mb-12">Nuestros clientes avalan la calidad y limpieza de nuestros trabajos en Google.</p>
+                
+                <div class="relative group">
                     
-                    <div class="card-testimonial">
-                        <div class="flex items-center mb-4 text-yellow-400 text-xl font-bold">★★★★★</div>
-                        <p class="text-slate-700 italic mb-6">"Presupuesto muy competitivo. Podearon los árboles de mi comunidad y dejaron todo impecable. Ya tenemos jardineros de confianza."</p>
-                        <p class="font-bold flex items-center gap-3">
-                            <span class="w-10 h-10 bg-green-100 text-green-800 rounded-full flex items-center justify-center font-bold text-lg">L</span>
-                            Laura G.
-                        </p>
+                    <button id="btn-prev-review" class="absolute -left-4 md:-left-6 top-1/2 -translate-y-1/2 z-10 bg-white border border-slate-200 shadow-lg rounded-full p-3 text-slate-600 hover:text-green-600 hover:scale-110 transition-all opacity-0 group-hover:opacity-100 hidden md:flex cursor-pointer" aria-label="Anterior reseña">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                    </button>
+
+                    <div id="reviews-slider" class="flex flex-nowrap overflow-x-auto gap-6 pb-8 pt-4 snap-x snap-mandatory scroll-smooth hide-scrollbar">
+                        {reseñasMostrar.map((reseña: any) => (
+                            <div class="card-testimonial w-[300px] md:w-[350px] shrink-0 snap-center">
+                                <div class="flex items-center mb-4 text-yellow-400 text-xl font-bold">
+                                    {'★'.repeat(reseña.rating)}{'☆'.repeat(5 - reseña.rating)}
+                                </div>
+                                <p class="text-slate-700 italic mb-6 line-clamp-4 overflow-hidden text-ellipsis">"{reseña.text}"</p>
+                                <p class="font-bold flex items-center gap-3">
+                                    <img 
+                                        src={reseña.profile_photo_url} 
+                                        alt={`Foto de ${reseña.author_name}`} 
+                                        class="w-10 h-10 rounded-full bg-slate-100" 
+                                        loading="lazy"
+                                        referrerpolicy="no-referrer"
+                                    />
+                                    {reseña.author_name}
+                                </p>
+                            </div>
+                        ))}
                     </div>
 
-                    <div class="card-testimonial">
-                        <div class="flex items-center mb-4 text-yellow-400 text-xl font-bold">★★★★★</div>
-                        <p class="text-slate-700 italic mb-6">"Especialistas de verdad. Se nota que saben lo que hacen. Muy seguros trabajando en altura y rápidos recogiendo."</p>
-                        <p class="font-bold flex items-center gap-3">
-                            <span class="w-10 h-10 bg-red-100 text-red-800 rounded-full flex items-center justify-center font-bold text-lg">A</span>
-                            Antonio R.
-                        </p>
-                    </div>
+                    <button id="btn-next-review" class="absolute -right-4 md:-right-6 top-1/2 -translate-y-1/2 z-10 bg-white border border-slate-200 shadow-lg rounded-full p-3 text-slate-600 hover:text-green-600 hover:scale-110 transition-all opacity-0 group-hover:opacity-100 hidden md:flex cursor-pointer" aria-label="Siguiente reseña">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
                 </div>
             </div>
         </section>
@@ -155,7 +217,7 @@ const textoMensajeWhatsApp = import.meta.env.TEXTO_MENSAJE_WHATSAPP;
                 </p>
                 
                 <div class="flex flex-col sm:flex-row justify-center gap-4 flex-wrap">
-                    <a href={`https://wa.me/${telefonoContacto}?text=${textoMensajeWhatsApp}`} target="_blank" class="btn-contacto bg-green-600 hover:bg-green-700">
+                    <a href={`https://wa.me/${CLIENTE.telefono}?text=${encodeURIComponent(CLIENTE.textoMensajeWhatsApp)}`} target="_blank" class="btn-contacto bg-green-600 hover:bg-green-700">
                         <WhatsAppIcon class="w-5 h-5 mr-2" />
                         Escribir por WhatsApp
                     </a>
@@ -242,3 +304,25 @@ const textoMensajeWhatsApp = import.meta.env.TEXTO_MENSAJE_WHATSAPP;
         }
     }
 </style>
+
+<script>
+    // Lógica para que las flechas muevan el carrusel
+    document.addEventListener('DOMContentLoaded', () => {
+        const slider = document.getElementById('reviews-slider');
+        const btnPrev = document.getElementById('btn-prev-review');
+        const btnNext = document.getElementById('btn-next-review');
+
+        if (slider && btnPrev && btnNext) {
+            // Se desplaza el ancho de una tarjeta (350px) + el gap (24px)
+            const scrollAmount = 374; 
+
+            btnPrev.addEventListener('click', () => {
+                slider.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+            });
+
+            btnNext.addEventListener('click', () => {
+                slider.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+            });
+        }
+    });
+</script>

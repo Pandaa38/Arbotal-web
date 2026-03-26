@@ -1,8 +1,9 @@
 ---
 import Layout from '../layouts/layout.astro';
+import { CLIENTE } from '../config.ts';
 ---
 
-<Layout title="Galería - Arbotal">
+<Layout title={`Galería - ${CLIENTE.nombre}`}>
   <main class="page-wrapper">
     <h1>Galería</h1>
     <p class="text-body mt-4">Página en construcción...</p>
