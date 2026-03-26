@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/layout.astro';
+import WhatsAppIcon from '../components/icons/WhatsAppIcon.astro';
 
 const web3formsKey = import.meta.env.WEB3FORMS_KEY;
 const telefonoContacto = import.meta.env.TELEFONO_CONTACTO;
@@ -27,6 +28,7 @@ const textoMensajeWhatsApp = import.meta.env.TEXTO_MENSAJE_WHATSAPP;
         <div class="info-card">
           <strong>Teléfono y WhatsApp</strong>
           <p>{telefonoVisual}</p> <a href={`https://wa.me/${telefonoContacto}?text=${textoMensajeWhatsApp}`} target="_blank" class="wa-btn">
+            <WhatsAppIcon class="w-6 h-6" />
             Escríbenos por WhatsApp
           </a>
         </div>
@@ -113,7 +115,9 @@ const textoMensajeWhatsApp = import.meta.env.TEXTO_MENSAJE_WHATSAPP;
 
   /* El botón de WhatsApp usa su color de marca oficial */
   .wa-btn {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
     background-color: #25D366; 
     color: white;
     font-weight: 700;
