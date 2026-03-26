@@ -1,17 +1,13 @@
 ---
-// src/pages/index.astro
 import Layout from '../layouts/layout.astro';
 import fondoInicio from '../assets/proximamente.webp';
 import { Image } from 'astro:assets';
 import proximamente from '../assets/proximamente.webp';
-import WhatsAppIcon from '../components/icons/WhatsAppIcon.astro';
 ---
 
 <Layout title="Arbotal - Expertos en Poda en Madrid">
     <main>
-        <section id="inicio" class="hero-section text-center px-4" 
-		style={`background-image: url('${fondoInicio.src}');`}>
-            
+        <section id="inicio" class="hero-section text-center px-4" style={`background-image: url('${fondoInicio.src}');`}>
             <div class="hero-overlay"></div>
 
             <div class="hero-content flex flex-col items-center">
@@ -24,13 +20,9 @@ import WhatsAppIcon from '../components/icons/WhatsAppIcon.astro';
                     Seguridad y profesionalidad garantizada.
                 </p>
                 
-                <div class="hero-buttons flex justify-center">
-                    <a href="/contacto" class="btn btn-primary">
-                        Pedir Presupuesto
-                    </a>
-                    <a href="/servicios" class="btn btn-secondary">
-                        Nuestros Servicios
-                    </a>
+                <div class="flex justify-center gap-4 flex-wrap">
+                    <a href="/contacto" class="btn btn-primary">Pedir Presupuesto</a>
+                    <a href="/servicios" class="btn btn-secondary">Nuestros Servicios</a>
                 </div>
             </div>
 
@@ -42,22 +34,22 @@ import WhatsAppIcon from '../components/icons/WhatsAppIcon.astro';
             </a>
         </section>
 
-        <!-- PANTALLA 2: POR QUÉ CONFIAR (Fondo Blanco) -->
-        <section id="confianza" class="min-h-screen py-20 bg-white px-4 flex flex-col justify-center border-b border-slate-100">
-            <div class="max-w-7xl mx-auto text-center w-full">
-                <h2 class="text-4xl font-bold mb-16">¿Por qué confiar en Arbotal?</h2>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
-                    <div class="p-8 border border-slate-100 rounded-2xl shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 bg-slate-50/50">
+        <section id="confianza" class="section-wrapper bg-white flex flex-col justify-center border-b border-slate-100">
+            <div class="max-w-content text-center w-full">
+                <h2 class="section-title mb-16">¿Por qué confiar en Arbotal?</h2>
+                
+                <div class="grid-3-cols">
+                    <div class="card-feature">
                         <span class="text-6xl mb-6 block">🛡️</span>
                         <h3 class="font-bold text-xl mb-4">Máxima Seguridad</h3>
                         <p class="text-slate-600">Trabajamos bajo estrictas normativas y contamos con seguro de responsabilidad civil para tu mayor tranquilidad.</p>
                     </div>
-                    <div class="p-8 border border-slate-100 rounded-2xl shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 bg-slate-50/50">
+                    <div class="card-feature">
                         <span class="text-6xl mb-6 block">🧗‍♂️</span>
                         <h3 class="font-bold text-xl mb-4">Especialistas en Trepa</h3>
                         <p class="text-slate-600">Accedemos a espacios donde las grúas no llegan, garantizando un trabajo preciso y respetando el entorno del árbol.</p>
                     </div>
-                    <div class="p-8 border border-slate-100 rounded-2xl shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 bg-slate-50/50">
+                    <div class="card-feature">
                         <span class="text-6xl mb-6 block">⏱️</span>
                         <h3 class="font-bold text-xl mb-4">Rapidez y Limpieza</h3>
                         <p class="text-slate-600">Al terminar, recogemos todos los restos vegetales dejando tu parcela completamente limpia y lista para usar.</p>
@@ -66,66 +58,61 @@ import WhatsAppIcon from '../components/icons/WhatsAppIcon.astro';
             </div>
         </section>
 
-        <!-- PANTALLA 3: SERVICIOS (Fondo Ligero Verde) -->
-        <section id="servicios" class="min-h-screen py-20 bg-green-50 px-4 flex flex-col justify-center">
-            <div class="max-w-7xl mx-auto w-full">
-                <h2 class="text-4xl font-bold text-center mb-6">Nuestros Servicios</h2>
-                <p class="text-body text-center mb-16 max-w-2xl mx-auto text-lg text-slate-700">
+        <section id="servicios" class="section-wrapper bg-green-50 flex flex-col justify-center">
+            <div class="max-w-content w-full">
+                <h2 class="section-title text-center mb-6">Nuestros Servicios</h2>
+                <p class="text-body text-center mb-16 max-w-2xl mx-auto">
                     Especialistas en trabajos en altura garantizando la máxima seguridad para tu entorno.
                 </p>
                 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-                    <!-- Tarjeta 1 -->
-                    <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl hover:-translate-y-2 transition-all duration-300 flex flex-col group">
-                        <div class="overflow-hidden h-56 w-full">
-                            <Image src={proximamente} alt="Poda en Altura" class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <div class="grid-3-cols mb-12">
+                    <div class="card-service">
+                        <div class="card-service-img-wrap">
+                            <Image src={proximamente} alt="Poda en Altura" class="card-service-img" />
                         </div>
                         <div class="p-6 text-center flex-grow flex flex-col">
-                            <h3 class="font-bold text-xl mb-2 group-hover:text-green-700 transition-colors">Poda en Altura</h3>
+                            <h3 class="font-bold text-xl mb-2 hover:text-green-700 transition-colors cursor-pointer">Poda en Altura</h3>
                             <p class="text-slate-600 mb-6 text-sm flex-grow">Saneamiento y reducción de copa mediante técnicas de trepa.</p>
                         </div>
                     </div>
-                    <!-- Tarjeta 2 -->
-                    <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl hover:-translate-y-2 transition-all duration-300 flex flex-col group">
-                        <div class="overflow-hidden h-56 w-full">
-                            <Image src={proximamente} alt="Tala Controlada" class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    
+                    <div class="card-service">
+                        <div class="card-service-img-wrap">
+                            <Image src={proximamente} alt="Tala Controlada" class="card-service-img" />
                         </div>
                         <div class="p-6 text-center flex-grow flex flex-col">
-                            <h3 class="font-bold text-xl mb-2 group-hover:text-green-700 transition-colors">Tala Controlada</h3>
+                            <h3 class="font-bold text-xl mb-2 hover:text-green-700 transition-colors cursor-pointer">Tala Controlada</h3>
                             <p class="text-slate-600 mb-6 text-sm flex-grow">Apeo por secciones en zonas de difícil acceso o riesgo.</p>
                         </div>
                     </div>
-                    <!-- Tarjeta 3 -->
-                    <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl hover:-translate-y-2 transition-all duration-300 flex flex-col group">
-                        <div class="overflow-hidden h-56 w-full">
-                            <Image src={proximamente} alt="Destoconado y Limpieza" class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    
+                    <div class="card-service">
+                        <div class="card-service-img-wrap">
+                            <Image src={proximamente} alt="Destoconado y Limpieza" class="card-service-img" />
                         </div>
                         <div class="p-6 text-center flex-grow flex flex-col">
-                            <h3 class="font-bold text-xl mb-2 group-hover:text-green-700 transition-colors">Destoconado y Limpieza</h3>
+                            <h3 class="font-bold text-xl mb-2 hover:text-green-700 transition-colors cursor-pointer">Destoconado y Limpieza</h3>
                             <p class="text-slate-600 mb-6 text-sm flex-grow">Eliminación de la raíz tras la tala para dejar el terreno limpio.</p>
                         </div>
                     </div>
                 </div>
+                
                 <div class="text-center">
-                    <a href="/servicios" class="btn btn-primary bg-green-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-green-700 transition shadow-lg text-lg">
+                    <a href="/servicios" class="btn btn-primary btn-lg">
                         Ver Todos los Servicios
                     </a>
                 </div>
             </div>
         </section>
 
-        <!-- PANTALLA 4: TESTIMONIOS (Fondo Blanco) -->
-        <section id="testimonios" class="min-h-screen py-20 bg-white px-4 flex flex-col justify-center border-y border-slate-100">
-            <div class="max-w-7xl mx-auto w-full text-center">
-                <h2 class="text-4xl font-bold mb-6">Lo que dicen de nosotros</h2>
-                <p class="text-lg text-slate-600 mb-16">Nuestros clientes avalan la calidad y limpieza de nuestros trabajos.</p>
+        <section id="testimonios" class="section-wrapper bg-white flex flex-col justify-center border-y border-slate-100">
+            <div class="max-w-content w-full text-center">
+                <h2 class="section-title mb-6">Lo que dicen de nosotros</h2>
+                <p class="text-body mb-16">Nuestros clientes avalan la calidad y limpieza de nuestros trabajos.</p>
                 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <!-- Reseñas tipo Google -->
-                    <div class="bg-slate-50 p-8 rounded-2xl text-left border border-slate-200 hover:-translate-y-1 hover:shadow-md transition-all duration-300">
-                        <div class="flex items-center mb-4">
-                            <div class="text-yellow-400 text-xl font-bold">★★★★★</div>
-                        </div>
+                <div class="grid-3-cols">
+                    <div class="card-testimonial">
+                        <div class="flex items-center mb-4 text-yellow-400 text-xl font-bold">★★★★★</div>
                         <p class="text-slate-700 italic mb-6">"Rápidos, eficientes y muy limpios. Talaron tres pinos complicados sin dañar nada. Totalmente recomendables."</p>
                         <p class="font-bold flex items-center gap-3">
                             <span class="w-10 h-10 bg-blue-100 text-blue-800 rounded-full flex items-center justify-center font-bold text-lg">C</span>
@@ -133,10 +120,8 @@ import WhatsAppIcon from '../components/icons/WhatsAppIcon.astro';
                         </p>
                     </div>
                     
-                    <div class="bg-slate-50 p-8 rounded-2xl text-left border border-slate-200 hover:-translate-y-1 hover:shadow-md transition-all duration-300">
-                        <div class="flex items-center mb-4">
-                            <div class="text-yellow-400 text-xl font-bold">★★★★★</div>
-                        </div>
+                    <div class="card-testimonial">
+                        <div class="flex items-center mb-4 text-yellow-400 text-xl font-bold">★★★★★</div>
                         <p class="text-slate-700 italic mb-6">"Presupuesto muy competitivo. Podearon los árboles de mi comunidad y dejaron todo impecable. Ya tenemos jardineros de confianza."</p>
                         <p class="font-bold flex items-center gap-3">
                             <span class="w-10 h-10 bg-green-100 text-green-800 rounded-full flex items-center justify-center font-bold text-lg">L</span>
@@ -144,10 +129,8 @@ import WhatsAppIcon from '../components/icons/WhatsAppIcon.astro';
                         </p>
                     </div>
 
-                    <div class="bg-slate-50 p-8 rounded-2xl text-left border border-slate-200 hover:-translate-y-1 hover:shadow-md transition-all duration-300">
-                        <div class="flex items-center mb-4">
-                            <div class="text-yellow-400 text-xl font-bold">★★★★★</div>
-                        </div>
+                    <div class="card-testimonial">
+                        <div class="flex items-center mb-4 text-yellow-400 text-xl font-bold">★★★★★</div>
                         <p class="text-slate-700 italic mb-6">"Especialistas de verdad. Se nota que saben lo que hacen. Muy seguros trabajando en altura y rápidos recogiendo."</p>
                         <p class="font-bold flex items-center gap-3">
                             <span class="w-10 h-10 bg-red-100 text-red-800 rounded-full flex items-center justify-center font-bold text-lg">A</span>
@@ -158,17 +141,18 @@ import WhatsAppIcon from '../components/icons/WhatsAppIcon.astro';
             </div>
         </section>
 
-        <!-- PANTALLA 5: CONTACTO RÁPIDO Y CALCULADORA (Fondo Ligero Verde) -->
-        <section id="contacto" class="min-h-[70vh] py-20 bg-green-200 px-4 flex flex-col justify-center items-center text-center">
+        <section id="contacto" class="section-short bg-green-200 flex flex-col justify-center items-center text-center">
             <div class="max-w-3xl mx-auto">
-                <h2 class="text-4xl font-bold mb-6 text-green-900">¿Hablamos sobre tus árboles?</h2>
+                <h2 class="section-title text-green-900 mb-6">¿Hablamos sobre tus árboles?</h2>
                 <p class="text-xl mb-10 text-green-800/80">
                     Envíanos un mensaje rápido por WhatsApp para resolver tus dudas, solicita un presupuesto, o envianos un email.
                 </p>
                 
                 <div class="flex flex-col sm:flex-row justify-center gap-4 flex-wrap">
                     <a href="https://wa.me/34000000000" target="_blank" class="btn-contacto bg-green-600 hover:bg-green-700">
-                        <WhatsAppIcon class="w-6 h-6" />
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+                        </svg>
                         Escribir por WhatsApp
                     </a>
                     <a href="/contacto" class="btn-contacto bg-[#C56C39] hover:bg-[#a0562e]">
@@ -181,6 +165,7 @@ import WhatsAppIcon from '../components/icons/WhatsAppIcon.astro';
 </Layout>
 
 <style>
+    /* Estilos súper específicos de la portada que no se usan en otras páginas */
     .hero-section {
         position: relative;
         min-height: 100vh;
@@ -207,44 +192,40 @@ import WhatsAppIcon from '../components/icons/WhatsAppIcon.astro';
 
     .hero-title {
         font-size: 2.25rem;
-        font-weight: 800; /* extabold */
+        font-weight: 800; 
         line-height: 1.2;
     }
 
     @media (min-width: 768px) {
         .hero-title {
-            font-size: 3.75rem; /* text-6xl md */
+            font-size: 3.75rem; 
         }
     }
 
     .hero-subtitle {
         font-size: 1.125rem;
-        color: #1e293b; /* text-slate-800 */
+        color: #1e293b; 
         padding: 0 1rem;
         line-height: 1.5;
     }
 
     @media (min-width: 768px) {
         .hero-subtitle {
-            font-size: 1.25rem; /* text-xl */
+            font-size: 1.25rem; 
         }
-    }
-
-    .hero-buttons {
-        gap: 1rem;
     }
 
     .scroll-down-btn {
         position: absolute;
-        bottom: 2.5rem; /* bottom-10 */
+        bottom: 2.5rem;
         z-index: 10;
-        color: #1e293b; /* text-slate-800 */
+        color: #1e293b;
         transition: color 0.3s;
         animation: bounce 1s infinite;
     }
 
     .scroll-down-btn:hover {
-        color: #16a34a; /* hover:text-green-600 */
+        color: #16a34a; 
     }
 
     @keyframes bounce {
@@ -256,21 +237,5 @@ import WhatsAppIcon from '../components/icons/WhatsAppIcon.astro';
             transform: translateY(0);
             animation-timing-function: cubic-bezier(0,0,0.2,1);
         }
-    }
-
-    .btn-contacto {
-        color: white;
-        padding: 1rem 2rem; /* py-4 px-8 */
-        border-radius: 0.75rem; /* rounded-xl */
-        font-weight: 700; /* font-bold */
-        font-size: 1.125rem; /* text-lg */
-        line-height: 1.75rem;
-        transition: all 0.3s ease;
-        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* shadow-lg */
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.5rem; /* gap-2 */
-        text-decoration: none;
     }
 </style>

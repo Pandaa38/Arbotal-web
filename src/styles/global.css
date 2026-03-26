@@ -41,7 +41,7 @@ h2 {
   min-height: 100vh;
   padding-top: 8rem;
   padding-bottom: 6rem;
-  padding-left: 1.25rem; /* Más pequeño en móvil */
+  padding-left: 1.25rem; 
   padding-right: 1.25rem;
   max-width: 1200px;
   margin: 0 auto;
@@ -49,18 +49,23 @@ h2 {
 
 @media (min-width: 768px) {
   .page-wrapper {
-    padding-left: 2.5rem; /* Vuelve a tu tamaño original en PC */
+    padding-left: 2.5rem; 
     padding-right: 2.5rem;
   }
 }
 
 .section-wrapper {
   min-height: 100vh;
-  padding: 5rem 1rem;
+  padding: 5rem 1.25rem; /* py-20 px-5 */
+}
+
+.section-short {
+  min-height: 70vh;
+  padding: 5rem 1.25rem;
 }
 
 .max-w-content {
-  max-width: 1200px;
+  max-width: 1200px; /* max-w-7xl approx */
   margin: 0 auto;
 }
 
@@ -77,9 +82,28 @@ h2 {
   }
 }
 
+.grid-3-cols {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem; /* gap-8 */
+}
+
+@media (min-width: 768px) {
+  .grid-3-cols {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
 /* =========================================
    TIPOGRAFÍA ESTRUCTURAL
    ========================================= */
+
+.section-title {
+  font-size: 2.25rem; /* text-4xl */
+  font-weight: 700;   /* font-bold */
+  margin-bottom: 1.5rem; /* mb-6 */
+  color: #0f172a;
+}
 
 .text-body {
   font-size: 1.125rem; /* text-lg */
@@ -95,17 +119,87 @@ h2 {
 }
 
 /* =========================================
+   TARJETAS (CARDS)
+   ========================================= */
+
+/* Tarjetas de Por qué Confiar */
+.card-feature {
+  padding: 2rem;
+  border: 1px solid #f1f5f9; /* border-slate-100 */
+  border-radius: 1rem; /* rounded-2xl */
+  background-color: rgba(248, 250, 252, 0.5); /* bg-slate-50/50 */
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); /* shadow-sm */
+  transition: all 0.3s ease;
+}
+.card-feature:hover {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); /* shadow-lg */
+  transform: translateY(-0.25rem); /* -translate-y-1 */
+}
+
+/* Tarjetas de Servicios */
+.card-service {
+  background-color: white;
+  border-radius: 1rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); /* shadow-md */
+  overflow: hidden;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+.card-service:hover {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); /* shadow-xl */
+  transform: translateY(-0.5rem); /* -translate-y-2 */
+}
+.card-service-img-wrap {
+  overflow: hidden;
+  height: 14rem; /* h-56 */
+  width: 100%;
+}
+.card-service-img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+.card-service:hover .card-service-img {
+  transform: scale(1.05);
+}
+
+/* Tarjetas de Testimonios */
+.card-testimonial {
+  background-color: #f8fafc;
+  padding: 2rem;
+  border-radius: 1rem;
+  text-align: left;
+  border: 1px solid #e2e8f0;
+  transition: all 0.3s ease;
+}
+.card-testimonial:hover {
+  transform: translateY(-0.25rem);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); 
+}
+
+/* =========================================
    BOTONES
    ========================================= */
 
 .btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: 0.75rem 2rem;
   border-radius: 0.5rem;
   font-weight: 700;
   text-align: center;
   transition: all 0.3s ease;
   cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-lg {
+  padding: 1rem 2.5rem;
+  font-size: 1.125rem;
+  border-radius: 0.75rem;
 }
 
 .btn-primary {
@@ -113,7 +207,6 @@ h2 {
   color: white;
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
 }
-
 .btn-primary:hover {
   background-color: #15803d; /* green-700 */
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
@@ -125,8 +218,22 @@ h2 {
   border: 2px solid #16a34a;
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
 }
-
 .btn-secondary:hover {
   background-color: #f8fafc; /* bg-slate-50 */
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.btn-contacto {
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 0.75rem;
+  font-weight: 700;
+  font-size: 1.125rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-decoration: none;
 }
