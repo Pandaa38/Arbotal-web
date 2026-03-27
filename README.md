@@ -6,8 +6,20 @@
 ChIJbXqeHVkeDIcR7odUZKKxiOY
 
 ## Añadir
- - Google analitics
- - paginas de asuntos legales
+ - Google analitics (posiblemente en siguiente version despues de deploy con dominio)
+ - paginas de asuntos legales (privacidad)
+   - Aviso Legal (igual haga lo que haga)
+   - Politica Privacidad (cambia un poco si analitics)
+   - Politica cookies (cambia mucho si analitics)
+
+## Pedir a Gerad para config.ts y .env
+ - Config.ts:
+    - Nif empresa
+    - Telefono
+    - correo empresa o suyo
+    - horario atencion
+ - .env:
+    - WEB3FORMS_KEY (cero que no necesario)
 
 ## Fotos a pedir
  - Video o foto entrada, a eleccion de gerad
@@ -41,6 +53,8 @@ ChIJbXqeHVkeDIcR7odUZKKxiOY
  - Arboteda: https://arboreapoda.com/ 
  - Surtrepa: https://surtrepa.com/
 
+--- 
+---
 
 ## Stack
 - [![Astro][astro-badge]][astro-url] - The web framework for content-driven websites.

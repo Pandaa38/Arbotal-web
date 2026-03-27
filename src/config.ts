@@ -4,7 +4,7 @@
 export const CLIENTE = {
     nombre: 'Arbotal',
     nombreCompleto: 'Podas y talas ARBOTAL',
-    telefono: '34696695747',
+    telefono: '34683184734',
     telefonoVisual: '+34 696 69 57 47',
     email: 'info@arbotal.com',
     nif: 'falsoNIF12345678',
@@ -22,7 +22,7 @@ export const CREADOR = {
     nombre: 'Juan Reche Aguilar',
     rol: 'Desarrollador',
     email: 'juanrechea@gmail.com',
-    portfolio: 'https://tuportfolio.com',
+    //portfolio: 'https://tuportfolio.com',
     github: 'https://github.com/Pandaa38',
     linkedin: 'https://www.linkedin.com/in/juan-reche-aguilar-6ba07239a'
 }

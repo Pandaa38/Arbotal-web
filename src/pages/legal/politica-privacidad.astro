@@ -1,0 +1,79 @@
+---
+// src/pages/legal/politica-privacidad.astro
+import Layout from '../../layouts/layout.astro';
+import { CLIENTE, CREADOR } from '../../config';
+import '../../styles/legal.css';
+---
+
+<Layout title={`Política de Privacidad - ${CLIENTE.nombre}`}>
+    <section class="legal-container">
+        <h1>Política de Privacidad</h1>
+
+        <div>
+            <h2>1. Responsable del Tratamiento</h2>
+            <p>
+                El responsable del tratamiento de los datos personales recogidos en este sitio web es:
+            </p>
+            <ul>
+                <li><strong>Identidad:</strong> {CLIENTE.nombreCompleto}</li>
+                <li><strong>NIF/CIF:</strong> {CLIENTE.nif}</li>
+                <li><strong>Dirección:</strong> {CLIENTE.direccion}</li>
+                <li><strong>Email:</strong> {CLIENTE.email}</li>
+            </ul>
+
+            <h2>2. Finalidad del Tratamiento de los Datos</h2>
+            <p>
+                En {CLIENTE.nombre} tratamos la información que nos facilitan las personas interesadas con las siguientes finalidades:
+            </p>
+            <ul>
+                <li><strong>Contacto vía Email:</strong> Gestionar las solicitudes de presupuesto o información. Para ello se recogen los siguientes datos: nombre, teléfono, email, texto explicativo del trabajo y, de forma opcional, fotografías del entorno para valorar el servicio de tala o poda.</li>
+                <li><strong>Contacto vía WhatsApp:</strong> Resolver dudas puntuales y mantener una vía de comunicación ágil y directa mientras dure la prestación del servicio o encargo.</li>
+            </ul>
+            <p>
+                <strong>Importante:</strong> {CLIENTE.nombre} NO elabora perfiles comerciales, NO utiliza los datos para enviar publicidad, promociones o newsletters, y NO introduce sus datos en bases de datos automatizadas con fines de marketing.
+            </p>
+
+            <h2>3. Legitimación</h2>
+            <p>
+                La base legal para el tratamiento de sus datos es el <strong>consentimiento expreso del interesado</strong>. Este consentimiento se otorga en el momento en el que el usuario contacta activamente con nosotros a través de correo electrónico o mediante el inicio de una conversación en WhatsApp.
+            </p>
+
+            <h2>4. Plazo de Conservación de los Datos</h2>
+            <p>
+                Los datos personales proporcionados se conservarán únicamente durante el tiempo estrictamente necesario:
+            </p>
+            <ul>
+                <li>Para consultas generales: hasta que la duda o solicitud de presupuesto haya sido resuelta.</li>
+                <li>Para clientes con encargos activos: mientras dure la prestación del servicio. Una vez finalizado el trabajo, <strong>los contactos y chats de WhatsApp serán eliminados</strong> de nuestros dispositivos.</li>
+                <li>Únicamente se conservarán bloqueados aquellos datos (como datos de facturación) durante los años necesarios para cumplir con las obligaciones legales y tributarias aplicables.</li>
+            </ul>
+
+            <h2>5. Destinatarios y Transferencias Internacionales</h2>
+            <p>
+                Los datos personales <strong>no se cederán a terceros</strong> salvo en los casos en que exista una obligación legal. 
+            </p>
+            <p>
+                Actualmente, este sitio web no utiliza herramientas de rastreo ni cookies analíticas avanzadas. En el futuro, si se implementa el uso de herramientas como Google Analytics para el análisis del tráfico web, esta política será actualizada para informar sobre la posible transferencia internacional de datos a EE.UU. y se solicitará el consentimiento expreso del usuario a través del aviso de cookies.
+            </p>
+
+            <h2>6. Derechos de los Usuarios</h2>
+            <p>
+                Cualquier persona tiene derecho a obtener confirmación sobre si en {CLIENTE.nombre} estamos tratando datos personales que les conciernan, o no. Las personas interesadas tienen derecho a:
+            </p>
+            <ul>
+                <li><strong>Acceso:</strong> Consultar sus datos personales incluidos en nuestros ficheros.</li>
+                <li><strong>Rectificación:</strong> Solicitar la modificación de sus datos si son inexactos.</li>
+                <li><strong>Supresión:</strong> Solicitar la eliminación de los datos cuando, entre otros motivos, ya no sean necesarios para los fines que fueron recogidos.</li>
+                <li><strong>Oposición y Limitación:</strong> Oponerse al tratamiento o solicitar la limitación del mismo en determinadas circunstancias legales.</li>
+            </ul>
+            <p>
+                Para ejercer estos derechos, el usuario puede enviar un correo electrónico a <strong>{CLIENTE.email}</strong>, adjuntando una copia de su DNI o documento equivalente para verificar su identidad. Asimismo, le informamos de que tiene derecho a presentar una reclamación ante la Agencia Española de Protección de Datos (AEPD) si considera que se ha cometido una infracción de la legislación en materia de protección de datos.
+            </p>
+
+            <hr>
+            <p class="legal-footer">
+                Sitio web desarrollado por <a href={CREADOR.linkedin} target="_blank" rel="noopener noreferrer">{CREADOR.nombre}</a>.
+            </p>
+        </div>
+    </section>
+</Layout>
