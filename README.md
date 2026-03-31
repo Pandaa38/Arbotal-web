@@ -2,6 +2,10 @@
 
 ### Pagina actual : https://arbotal.com/
 
+## datos wordpress
+correo = 
+contraseña = 
+
 ## place id
 ChIJbXqeHVkeDIcR7odUZKKxiOY
 

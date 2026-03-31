@@ -37,6 +37,12 @@ try {
 // 3. Fallback estático
 const reseñasPorDefecto = [
     {
+        author_name: "Lucia C.",
+        rating: 5,
+        text: "Muy rapidos y profesionales. Taloron un pino al lado de mi casa basatnte complicado, lo hicieron en una mañána y sin ninguna complicación.",
+        profile_photo_url: "https://ui-avatars.com/api/?name=Lucia+C&background=fee2e2&color=991b1b"
+    },
+    {
         author_name: "Carlos M.",
         rating: 5,
         text: "Rápidos, eficientes y muy limpios. Talaron tres pinos complicados sin dañar nada. Totalmente recomendables.",
@@ -153,7 +159,8 @@ const reseñasMostrar = reviews.length > 0 ? reviews : reseñasPorDefecto;
                         </div>
                         <div class="p-6 text-center flex-grow flex flex-col">
                             <h3 class="font-bold text-xl mb-2 hover:text-green-700 transition-colors cursor-pointer">Destoconado y Limpieza</h3>
-                            <p class="text-slate-600 mb-6 text-sm flex-grow">Eliminación de la raíz tras la tala para dejar el terreno limpio.</p>
+                            <p class="text-slate-600 text-sm flex-grow">Eliminación de la raíz tras la tala para dejar el terreno limpio.</p>
+                            {/* <p class="text-disclaimer font-size-0.875rem ">* La limpieza y el destoconado son servicios adionales (consultar en caso de necesidad)</p> */}
                         </div>
                     </div>
                 </div>
@@ -163,6 +170,7 @@ const reseñasMostrar = reviews.length > 0 ? reviews : reseñasPorDefecto;
                         Ver Todos los Servicios
                     </a>
                 </div>
+                <p class="text-disclaimer">* La limpieza y el destoconado son servicios adionales (consultar en caso de necesidad)</p>
             </div>
         </section>
 
@@ -181,7 +189,7 @@ const reseñasMostrar = reviews.length > 0 ? reviews : reseñasPorDefecto;
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
                     </button>
 
-                    <div id="reviews-slider" class="flex flex-nowrap overflow-x-auto gap-6 pb-8 pt-4 snap-x snap-mandatory scroll-smooth hide-scrollbar">
+                    <div id="reviews-slider" class="flex flex-nowrap overflow-x-auto gap-6 pb-8 pt-4 snap-x snap-mandatory scroll-smooth hide-scrollbar-md">
                         {reseñasMostrar.map((reseña: any) => (
                             <div class="card-testimonial w-[300px] md:w-[350px] shrink-0 snap-center">
                                 <div class="flex items-center mb-4 text-yellow-400 text-xl font-bold">
@@ -213,7 +221,7 @@ const reseñasMostrar = reviews.length > 0 ? reviews : reseñasPorDefecto;
             <div class="max-w-3xl mx-auto">
                 <h2 class="section-title text-green-900 mb-6">¿Hablamos sobre tus árboles?</h2>
                 <p class="text-xl mb-10 text-green-800/80">
-                    Envíanos un mensaje rápido por WhatsApp para resolver tus dudas, solicita un presupuesto, o envianos un email.
+                    Envíanos un mensaje rápido por WhatsApp para resolver tus dudas, solicita un presupuesto o envianos un email con el formulario de contactanos.
                 </p>
                 
                 <div class="flex flex-col sm:flex-row justify-center gap-4 flex-wrap">
@@ -301,6 +309,29 @@ const reseñasMostrar = reviews.length > 0 ? reviews : reseñasPorDefecto;
         50% {
             transform: translateY(0);
             animation-timing-function: cubic-bezier(0,0,0.2,1);
+        }
+    }
+
+    /* Mostrar barra de desplazamiento SOLO en móvil para los testimonios */
+    #reviews-slider::-webkit-scrollbar {
+        height: 6px;
+    }
+    #reviews-slider::-webkit-scrollbar-track {
+        background: #f1f5f9; /* Color de fondo muy suave */
+        border-radius: 4px;
+    }
+    #reviews-slider::-webkit-scrollbar-thumb {
+        background-color: #cbd5e1; /* Color gris de la barra */
+        border-radius: 4px;
+    }
+    
+    @media (min-width: 768px) {
+        .hide-scrollbar-md::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar-md {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
         }
     }
 </style>

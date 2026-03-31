@@ -3,6 +3,9 @@ import Layout from '../layouts/layout.astro';
 import WhatsAppIcon from '../components/icons/WhatsAppIcon.astro';
 import { CLIENTE } from '../config.ts';
 
+import InstagramIcon from '../components/icons/InstagramIcon.astro';
+import FacebookIcon from '../components/icons/FacebookIcon.astro';
+
 const web3formsKey = import.meta.env.WEB3FORMS_KEY;
 ---
 
@@ -24,7 +27,12 @@ const web3formsKey = import.meta.env.WEB3FORMS_KEY;
         
         <div class="info-card">
           <strong>Teléfono y WhatsApp</strong>
-          <p>{CLIENTE.telefonoVisual}</p> <a href={`https://wa.me/${CLIENTE.telefono}?text=${encodeURIComponent(CLIENTE.textoMensajeWhatsApp)}`} target="_blank" class="wa-btn">
+          <a href={`tel:${CLIENTE.telefono}`} class="text-blue-600 hover:underline flex items-center gap-2">
+            {CLIENTE.telefonoVisual}
+          </a>
+
+          {/* <p>{CLIENTE.telefonoVisual}</p>*/}
+          <a href={`https://wa.me/${CLIENTE.telefono}?text=${encodeURIComponent(CLIENTE.textoMensajeWhatsApp)}`} target="_blank" class="wa-btn">
             <WhatsAppIcon class="w-6 h-6" />
             Escríbenos por WhatsApp
           </a>
@@ -38,6 +46,24 @@ const web3formsKey = import.meta.env.WEB3FORMS_KEY;
           <strong>Horario de atención</strong>
           <p>{CLIENTE.horario}</p>
         </div>
+
+        {/*
+        <div class="info-card">
+          <strong>Estate atento a nuestras redes sociales</strong>
+            <a href={CLIENTE.redesSociales.instagram} target="_blank" class="text-rose-600 hover:underline flex items-center gap-2">
+              <InstagramIcon class="social-icon" />
+              Instagram
+            </a>
+            <a href ={CLIENTE.redesSociales.facebook} target="_blank" class="text-blue-600 hover:underline flex items-center gap-2">
+              <FacebookIcon class="social-icon" />
+              Facebook
+            </a>
+
+          <p>{CLIENTE.redesSociales.instagram}</p>
+          <p>{CLIENTE.redesSociales.facebook}</p>
+          
+        </div>
+        */}
       </div>
 
       <div class="form-container">
@@ -199,5 +225,11 @@ const web3formsKey = import.meta.env.WEB3FORMS_KEY;
     border-color: #A65B2F;
     transform: translateY(-2px);
     box-shadow: 0 4px 15px rgba(197, 108, 57, 0.4);
+  }
+
+  .social-icon {
+    width: 2rem; /* h-8 */
+    height: 2rem; /* h-8 */
+    padding-bottom: 0.25rem;
   }
 </style>
