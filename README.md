@@ -9,6 +9,11 @@ contraseña =
 ## place id
 ChIJbXqeHVkeDIcR7odUZKKxiOY
 
+## Deployment
+ - Vercel [vercel_url]
+ - Cloudfare pages [cp_url]
+ - Netify (peor opcion) [net_url]
+
 ## Añadir
  - Google analitics (posiblemente en siguiente version despues de deploy con dominio)
  - paginas de asuntos legales (privacidad)
@@ -71,3 +76,8 @@ ChIJbXqeHVkeDIcR7odUZKKxiOY
 [astro-badge]: https://img.shields.io/badge/Astro-fff?style=for-the-badge&logo=astro&logoColor=bd303a&color=352563
 [typescript-badge]: https://img.shields.io/badge/Typescript-007ACC?style=for-the-badge&logo=typescript&logoColor=white&color=blue
 [tailwind-badge]: https://img.shields.io/badge/Tailwind-ffffff?style=for-the-badge&logo=tailwindcss&logoColor=38bdf8
+
+
+[vercel_url]: https://vercel.com/
+[cp_url]: https://pages.cloudflare.com/
+[net_url]: https://www.netlify.com/

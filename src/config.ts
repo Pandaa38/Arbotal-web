@@ -3,11 +3,11 @@
 // Datos del cliente (Arbotal)
 export const CLIENTE = {
     nombre: 'Arbotal',
-    nombreCompleto: 'Podas y talas ARBOTAL',
+    nombreCompleto: 'Podas y Talas ARBOTAL',
     telefono: '34683184734',
     telefonoVisual: '+34 696 69 57 47',
-    email: 'info@arbotal.com',
-    nif: 'falsoNIF12345678',
+    email: 'podasarbotal@gmail.com',
+    nif: '06615584W',
     direccion: 'C. de la Madera, 18, Centro, 28004 Madrid',
     horario: 'Lunes a Viernes de 9:00 a 18:00',
     redesSociales: {

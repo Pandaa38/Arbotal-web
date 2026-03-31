@@ -73,17 +73,19 @@ const reseñasMostrar = reviews.length > 0 ? reviews : reseñasPorDefecto;
 
             <div class="hero-content flex flex-col items-center">
                 <h1 class="hero-title mb-6">
-                    Cuidamos de tus <span class="text-green-600">ÁRBOLES</span>
+                    <strong class="text-green-600">Podas</strong> y <strong class="text-green-600">Talas</strong>
+                     en Altura en Madrid y Alrededores
                 </h1>
                 
                 <p class="hero-subtitle mb-8 max-w-2xl mx-auto font-medium">
                     Especialistas en poda de altura y tala controlada. <br>
-                    Seguridad y profesionalidad garantizada.
+                    Seguridad y profesionalidad garantizada. <br>
+                    Centrados en la comunidad de Madrid y sus alrededores.
                 </p>
                 
                 <div class="flex justify-center gap-4 flex-wrap">
-                    <a href="/contacto" class="btn btn-primary">Pedir Presupuesto</a>
-                    <a href="/servicios" class="btn btn-secondary">Nuestros Servicios</a>
+                    <a href="/contacto" class="btn btn-primary">Pedir Presupuesto Gratuito</a>
+                    <a href="/servicios" class="btn btn-secondary">Nuestros Servicios y Tarifas</a>
                 </div>
             </div>
 
@@ -105,28 +107,35 @@ const reseñasMostrar = reviews.length > 0 ? reviews : reseñasPorDefecto;
                             <SecurityIcon class="w-16 h-16" />
                         </div>
                         <h3 class="font-bold text-xl mb-4">Máxima Seguridad</h3>
-                        <p class="text-slate-600">Trabajamos bajo estrictas normativas y contamos con seguro de responsabilidad civil para tu mayor tranquilidad.</p>
+                        <p class="text-slate-600">
+                            Trabajamos bajo estrictas normativas y contamos con 
+                            <strong>seguro de responsabilidad civil</strong> para tu mayor tranquilidad.
+                        </p>
                     </div>
                     <div class="card-feature">
                         <div class="flex justify-center mb-6 text-green-700">
                             <EcoIcon class="w-16 h-16" />
                         </div>
                         <h3 class="font-bold text-xl mb-4">Respeto por la Naturaleza</h3>
-                        <p class="text-slate-600">Priorizamos el cuidado del medio natural, garantizando intervenciones responsables y respetuosas con tu entorno verde.</p>
+                        <p class="text-slate-600">
+                            Priorizamos el cuidado del medio natural, garantizando <strong>intervenciones de
+                            responsables y respetuosas </strong> con tu entorno verde.
+                        </p>
                     </div>
                     <div class="card-feature">
                         <div class="flex justify-center mb-6 text-green-700">
                             <TimeIcon class="w-16 h-16" />
                         </div>
                         <h3 class="font-bold text-xl mb-4">Rapidez y Limpieza</h3>
-                        <p class="text-slate-600">Al terminar, recogemos todos los restos vegetales dejando tu parcela completamente limpia y lista para usar.</p>
+                        <p class="text-slate-600">Al terminar, <strong>recogemos todos los restos vegetales</strong> dejando tu parcela completamente limpia y lista para usar.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="servicios" class="section-wrapper bg-green-50 flex flex-col justify-center">
-            <div class="max-w-content w-full">
+        <section id="servicios" class="section-wrapper flex flex-col justify-center parallax-bg" style={`background-image: url('${proximamente.src}');`}>
+            <div class="max-w-content w-full glass-content">
+                
                 <h2 class="section-title text-center mb-6">Nuestros Servicios</h2>
                 <p class="text-body text-center mb-16 max-w-2xl mx-auto">
                     Especialistas en trabajos en altura garantizando la máxima seguridad para tu entorno.
@@ -139,7 +148,9 @@ const reseñasMostrar = reviews.length > 0 ? reviews : reseñasPorDefecto;
                         </div>
                         <div class="p-6 text-center flex-grow flex flex-col">
                             <h3 class="font-bold text-xl mb-2 hover:text-green-700 transition-colors cursor-pointer">Poda en Altura</h3>
-                            <p class="text-slate-600 mb-6 text-sm flex-grow">Saneamiento y reducción de copa mediante técnicas de trepa.</p>
+                            <p class="text-slate-600 mb-6 text-sm flex-grow">
+                                Saneamiento, reducción de copa y otras podas especializadas mediante técnicas de trepa.
+                            </p>
                         </div>
                     </div>
                     
@@ -149,7 +160,9 @@ const reseñasMostrar = reviews.length > 0 ? reviews : reseñasPorDefecto;
                         </div>
                         <div class="p-6 text-center flex-grow flex flex-col">
                             <h3 class="font-bold text-xl mb-2 hover:text-green-700 transition-colors cursor-pointer">Tala Controlada</h3>
-                            <p class="text-slate-600 mb-6 text-sm flex-grow">Apeo por secciones en zonas de difícil acceso o riesgo.</p>
+                            <p class="text-slate-600 mb-6 text-sm flex-grow">
+                                Apeo por secciones en zonas de difícil acceso o riesgo.
+                            </p>
                         </div>
                     </div>
                     
@@ -159,8 +172,9 @@ const reseñasMostrar = reviews.length > 0 ? reviews : reseñasPorDefecto;
                         </div>
                         <div class="p-6 text-center flex-grow flex flex-col">
                             <h3 class="font-bold text-xl mb-2 hover:text-green-700 transition-colors cursor-pointer">Destoconado y Limpieza</h3>
-                            <p class="text-slate-600 text-sm flex-grow">Eliminación de la raíz tras la tala para dejar el terreno limpio.</p>
-                            {/* <p class="text-disclaimer font-size-0.875rem ">* La limpieza y el destoconado son servicios adionales (consultar en caso de necesidad)</p> */}
+                            <p class="text-slate-600 mb-6 text-sm flex-grow">
+                                Eliminación de la raíz tras la tala para dejar el terreno limpio.
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -170,7 +184,6 @@ const reseñasMostrar = reviews.length > 0 ? reviews : reseñasPorDefecto;
                         Ver Todos los Servicios
                     </a>
                 </div>
-                <p class="text-disclaimer">* La limpieza y el destoconado son servicios adionales (consultar en caso de necesidad)</p>
             </div>
         </section>
 
@@ -221,7 +234,9 @@ const reseñasMostrar = reviews.length > 0 ? reviews : reseñasPorDefecto;
             <div class="max-w-3xl mx-auto">
                 <h2 class="section-title text-green-900 mb-6">¿Hablamos sobre tus árboles?</h2>
                 <p class="text-xl mb-10 text-green-800/80">
-                    Envíanos un mensaje rápido por WhatsApp para resolver tus dudas, solicita un presupuesto o envianos un email con el formulario de contactanos.
+                    Envíanos un mensaje rápido por WhatsApp para resolver tus dudas, 
+                    solicita un presupuesto gratuito y sin compromiso o envíanos un email con 
+                    el formulario del botón de contacto.
                 </p>
                 
                 <div class="flex flex-col sm:flex-row justify-center gap-4 flex-wrap">
@@ -334,6 +349,35 @@ const reseñasMostrar = reviews.length > 0 ? reviews : reseñasPorDefecto;
             scrollbar-width: none;  /* Firefox */
         }
     }
+
+    /* 
+        Intento de cosa rara en servicioos 
+        Puede que lo cambie de sitio o lo quite
+        Que bien pero no se si es el mejor sitio para ponerlo
+    */
+    .parallax-bg {
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed; /* El secreto del efecto de scroll */
+        position: relative;
+    }
+
+    .glass-content {
+        background-color: rgba(255, 255, 255, 0.75); /* Blanco al 75% para que los textos se lean bien */
+        backdrop-filter: blur(12px); /* Difumina la foto de detrás */
+        -webkit-backdrop-filter: blur(12px); /* Para que funcione en Safari/iPhone */
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        border-radius: 1.5rem;
+        padding: 3rem 1.5rem;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); /* Sombra elegante */
+    }
+
+    @media (min-width: 768px) {
+        .glass-content {
+            padding: 4rem; /* Más aire en pantallas de ordenador */
+        }
+    }
+
 </style>
 
 <script>
