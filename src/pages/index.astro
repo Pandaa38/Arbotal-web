@@ -3,8 +3,12 @@ import { Image } from 'astro:assets';
 
 import Layout from '../layouts/layout.astro';
 import { CLIENTE } from '../config.ts';
-import fondoInicio from '../assets/proximamente.webp';
+
+//import fondoInicio from '../assets/proximamente.webp';
+
 import WhatsAppIcon from '../components/icons/WhatsAppIcon.astro';
+
+const fondoInicio = '/video-broma.mp4';
 import SecurityIcon from '../components/icons/security.astro';
 import EcoIcon from '../components/icons/eco.astro';
 import TimeIcon from '../components/icons/time.astro';
@@ -68,7 +72,14 @@ const reseñasMostrar = reviews.length > 0 ? reviews : reseñasPorDefecto;
 
 <Layout title={`${CLIENTE.nombre} - Expertos en Poda en Madrid`}>
     <main>
+        {/*
         <section id="inicio" class="hero-section text-center px-4" style={`background-image: url('${fondoInicio.src}');`}>
+        */}
+        <section id="inicio" class="hero-section text-center px-4">
+            <video class="hero-video" autoplay loop muted playsinline>
+                <source src={fondoInicio} type="video/mp4" />
+            </video>
+
             <div class="hero-overlay"></div>
 
             <div class="hero-content flex flex-col items-center">
@@ -261,16 +272,28 @@ const reseñasMostrar = reviews.length > 0 ? reviews : reseñasPorDefecto;
         flex-direction: column;
         align-items: center;
         justify-content: center;
+        {/*
         background-size: cover;
         background-position: center;
         background-repeat: no-repeat;
+        */}
+        overflow: hidden;
+    }
+    .hero-video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0;
     }
 
     .hero-overlay {
         position: absolute;
         inset: 0;
-        background-color: rgba(255, 255, 255, 0.8);
-        z-index: 0;
+        background-color: rgba(255, 255, 255, 0.6);
+        z-index: 1;
     }
 
     .hero-content {
