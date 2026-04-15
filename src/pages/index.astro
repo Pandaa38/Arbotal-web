@@ -251,7 +251,8 @@ const reseñasMostrar = reviews.length > 0 ? reviews : reseñasPorDefecto;
                 </p>
                 
                 <div class="flex flex-col sm:flex-row justify-center gap-4 flex-wrap">
-                    <a href={`https://wa.me/${CLIENTE.telefono}?text=${encodeURIComponent(CLIENTE.textoMensajeWhatsApp)}`} target="_blank" class="btn-contacto bg-green-600 hover:bg-green-700">
+                    <a href={`https://wa.me/${CLIENTE.telefono}?text=${encodeURIComponent(CLIENTE.textoMensajeWhatsApp)}`} 
+                    target="_blank" class="btn-contacto bg-green-600 hover:bg-green-700">
                         <WhatsAppIcon class="w-5 h-5 mr-2" />
                         Escribir por WhatsApp
                     </a>
