@@ -14,12 +14,12 @@ import GoogleIcon from '../components/icons/GoogleIcon.astro';
 //FOTOS
 import proximamente from '../assets/proximamente.webp';
 
+import fondoInicio from '../assets/fondo-inicio.jpg';
 import fondoServicios from '../assets/fondo-servicios.jpg';
 import poda from '../assets/poda.jpg';
 import tala from '../assets/tala.jpg';
 import limpieza from '../assets/limpieza.jpg';
 
-const fondoInicio = '/video-broma.mp4';
 
 // Variables de entorno de Google
 const API_KEY = import.meta.env.GOOGLE_API_KEY;
@@ -77,13 +77,12 @@ const reseñasMostrar = reviews.length > 0 ? reviews : reseñasPorDefecto;
 
 <Layout title={`${CLIENTE.nombre} - Expertos en Poda en Madrid`}>
     <main>
-        {/*
         <section id="inicio" class="hero-section text-center px-4" style={`background-image: url('${fondoInicio.src}');`}>
-        */}
-        <section id="inicio" class="hero-section text-center px-4">
+            {/*
             <video class="hero-video" autoplay loop muted playsinline>
                 <source src={fondoInicio} type="video/mp4" />
             </video>
+            */}
 
             <div class="hero-overlay"></div>
 
@@ -278,13 +277,13 @@ const reseñasMostrar = reviews.length > 0 ? reviews : reseñasPorDefecto;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        {/*
         background-size: cover;
         background-position: center;
         background-repeat: no-repeat;
-        */}
         overflow: hidden;
     }
+    
+    /* 
     .hero-video {
         position: absolute;
         top: 0;
@@ -294,11 +293,12 @@ const reseñasMostrar = reviews.length > 0 ? reviews : reseñasPorDefecto;
         object-fit: cover;
         z-index: 0;
     }
+    */
 
     .hero-overlay {
         position: absolute;
         inset: 0;
-        background-color: rgba(255, 255, 255, 0.6);
+        background-color: rgba(255, 255, 255, 0.2);
         z-index: 1;
     }
 
@@ -393,8 +393,11 @@ const reseñasMostrar = reviews.length > 0 ? reviews : reseñasPorDefecto;
 
     .glass-content {
         background-color: rgba(255, 255, 255, 0.50); /* Blanco al 75% para que los textos se lean bien */
-        backdrop-filter: blur(8px); /* Difumina la foto de detrás */
+        
+        /*
+        backdrop-filter: blur(8px);
         -webkit-backdrop-filter: blur(8px); /* Para que funcione en Safari/iPhone */
+        
         border: 1px solid rgba(255, 255, 255, 0.6);
         border-radius: 1.5rem;
         padding: 3rem 1.5rem;

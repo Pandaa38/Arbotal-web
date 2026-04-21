@@ -1,11 +1,71 @@
 ---
 import Layout from '../layouts/layout.astro';
 import { CLIENTE } from '../config.ts';
+import GaleriaCard from '../components/GaleriaCard.astro';
+
+import imgPoda from '../assets/galeria-fotos/galeria-poda.jpg';
+import imgLimpieza from '../assets/galeria-fotos/galeria-limpieza-linea.jpg';
+import imgSierra from '../assets/galeria-fotos/galeria-sierra.jpg';
+import imgTocones from '../assets/galeria-fotos/galeria-tocones.jpg';
 ---
 
 <Layout title={`Galería - ${CLIENTE.nombre}`}>
   <main class="page-wrapper">
-    <h1>Galería</h1>
-    <p class="text-body mt-4">Página en construcción...</p>
+    <h1 class="text-4xl font-bold text-center mb-12">Galería de Trabajos</h1>
+    
+    <div class="galeria-container mt-12">
+      <GaleriaCard 
+        title="Podas en Residenciales"
+        description="En esta foto se muestra un trabajo de poda en 
+                    altura realizado en una zona residencial. 
+                    Nuestro equipo de arboristas expertos utiliza técnicas seguras para mantener 
+                    la salud del árbol mientras mejora su forma y seguridad."
+        image={imgPoda}
+        alt="Trabajos de poda en altura"
+        imagePosition="right"
+      />
+
+      <GaleriaCard 
+        title="Limpieza de Líneas"
+        description="Tala y limpieza de los arboles situados por debajo de líneas de media tension.
+                    Garantizamos un trabajo seguro y eficiente dentro de las normativas vigentes para
+                    estas situaciones, tanto de parte "
+        image={imgLimpieza}
+        alt="Limpieza de líneas"
+        imagePosition="left"
+      />
+
+      <GaleriaCard 
+        title="Tala Controlada"
+        description="Servicio de tala controlada utilizando motosierras especializadas 
+                    para árboles enfermos o mal situados. Nuestro equipo asegura la caída 
+                    guiada para proteger las estructuras adyacentes."
+        image={imgSierra}
+        alt="Tala con sierra mecánica"
+        imagePosition="right"
+      />
+
+      <GaleriaCard 
+        title="Eliminación de Tocones"
+        description="Destoconado rápido y seguro. Eliminamos el volumen radicular y la base del tronco de árboles talados, dejando el terreno nivelado y listo para cualquier nuevo proyecto."
+        image={imgTocones}
+        alt="Eliminación de tocones"
+        imagePosition="left"
+      />
+    </div>
   </main>
 </Layout>
+
+<style>
+  .galeria-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+  
+  h1 {
+    text-align: center;
+    color: #1e293b;
+    margin-top: 2rem;
+  }
+</style>

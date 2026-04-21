@@ -1,0 +1,74 @@
+---
+import { Image } from 'astro:assets';
+
+interface Props {
+  title?: string;
+  description: string;
+  image: ImageMetadata;
+  alt: string;
+  imagePosition?: 'left' | 'right';
+}
+
+const { title, description, image, alt, imagePosition = 'left' } = Astro.props;
+---
+
+<div class={`galeria-card ${imagePosition}`}>
+  <div class="galeria-image">
+    <Image src={image} alt={alt} />
+  </div>
+  <div class="galeria-content">
+    {title && <h3>{title}</h3>}
+    <p class = "text-xl">{description}</p>
+  </div>
+</div>
+
+<style>
+  .galeria-card {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-bottom: 4rem;
+    align-items: center;
+  }
+
+  @media (min-width: 768px) {
+    .galeria-card {
+      flex-direction: row;
+    }
+    .galeria-card.right {
+      flex-direction: row-reverse;
+    }
+  }
+
+  .galeria-image {
+    flex: 1;
+    width: 100%;
+  }
+  
+  .galeria-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    object-fit: cover;
+  }
+
+  .galeria-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  
+  .galeria-content h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: #1e293b;
+  }
+
+  .galeria-content p {
+    color: #475569;
+    line-height: 1.6;
+  }
+</style>

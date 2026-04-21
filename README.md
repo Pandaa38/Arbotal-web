@@ -20,6 +20,7 @@ ChIJbXqeHVkeDIcR7odUZKKxiOY
    - Aviso Legal (igual haga lo que haga)
    - Politica Privacidad (cambia un poco si analitics)
    - Politica cookies (cambia mucho si analitics)
+ - Subir los dos videos de antes y despues a yt y poner link con click y video dentro de la web
 
 ## Pedir a Gerad para config.ts y .env
  - Config.ts:
