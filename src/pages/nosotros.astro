@@ -3,7 +3,7 @@ import Layout from '../layouts/layout.astro';
 import { Image } from 'astro:assets';
 import { CLIENTE } from '../config.ts';
 
-import proximamente from '../assets/proximamente.webp';
+import gerad from '../assets/gerad.jpg';
 ---
 
 <Layout title={`Nosotros - ${CLIENTE.nombre}`}>
@@ -11,7 +11,7 @@ import proximamente from '../assets/proximamente.webp';
     <div class="nosotros-container">
       <div class="nosotros-image">
         <Image 
-          src={proximamente}
+          src={gerad}
           alt={`Equipo de ${CLIENTE.nombre}`} 
           width={500} 
           height={600} 
@@ -19,10 +19,12 @@ import proximamente from '../assets/proximamente.webp';
       </div>
       
       <div class="nosotros-text">
-        <h1 class="pb-4">Soy Gerard</h1>
+        <h1 class="pb-4">Gerard Estrader</h1>
         <p class="text-body">
-          Tras obtener mi titulo en el ciclo formativo de grado superior en gestion forestal y del medio natural junto a la tala en altura, decidi 
-          debido a la experiencia adquirida, emprender mi propio camino y fundar <strong>{CLIENTE.nombre}</strong>.
+          Soy Gerard Estrader, apasionado de la naturaleza y la arboricultura. 
+          Tras la obtención de mi título de grado superior en gestión forestal y 
+          del medio natural, decidí emprender este proyecto por continuar dedicándome a mi pasión, 
+          la que hoy es <strong>{CLIENTE.nombre}</strong>.
         </p>
         <h2>Nuestro equipo</h2>
         <p class="text-body">

@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets';
+
+interface Props {
+  title: string;
+  image: ImageMetadata;
+  alt: string;
+}
+
+const { title, image, alt } = Astro.props;
+---
+
+<div class="service-card">
+  <div class="service-card-header">
+    <p class="service-card-title">{title}</p>
+  </div>
+  <div class="service-card-body">
+    <Image src={image} alt={alt} class="service-img" />
+  </div>
+</div>
+
+<style>
+  .service-card {
+    background-color: white;
+    border-radius: 1rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    border: 1px solid #f1f5f9;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .service-card-header {
+    background-color: #f8fafc;
+    padding: 1rem;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  .service-card-title {
+    text-align: center;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin: 0;
+  }
+
+  .service-card-body {
+    padding: 0;
+    flex-grow: 1;
+  }
+
+  .service-img {
+    height: 100%;
+    width: 100%;
+    border-bottom-left-radius: 1rem;
+    border-bottom-right-radius: 1rem;
+    object-fit: cover;
+    background-color: #e2e8f0;
+    display: block;
+  }
+</style>

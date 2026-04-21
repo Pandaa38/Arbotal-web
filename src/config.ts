@@ -4,7 +4,7 @@
 export const CLIENTE = {
     nombre: 'Arbotal',
     nombreCompleto: 'Podas y Talas ARBOTAL',
-    telefono: '34683184734',
+    telefono: '34696695747',
     telefonoVisual: '+34 696 69 57 47',
     email: 'podasarbotal@gmail.com',
     nif: '06615584W',

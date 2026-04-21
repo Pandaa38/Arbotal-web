@@ -30,11 +30,11 @@ const currentPath = Astro.url.pathname;
   </button>
 
   <nav id="nav-menu" class="nav-menu">
-    <a href="/" class={`nav-link ${currentPath === '/' ? 'active' : ''}`}>Inicio</a>
-    <a href="/servicios" class={`nav-link ${currentPath.startsWith('/servicios') ? 'active' : ''}`}>Servicios</a>
-    <a href="/galeria" class={`nav-link ${currentPath.startsWith('/galeria') ? 'active' : ''}`}>Galería</a>
-    <a href="/nosotros" class={`nav-link ${currentPath.startsWith('/nosotros') ? 'active' : ''}`}>Sobre nosotros</a>
-    <a href="/contacto" class="btn-contacto">CONTÁCTANOS</a>
+    <a href="/" class={`nav-link text-xl md:text-lg ${currentPath === '/' ? 'active' : ''}`}>Inicio</a>
+    <a href="/servicios" class={`nav-link text-xl md:text-lg ${currentPath.startsWith('/servicios') ? 'active' : ''}`}>Servicios</a>
+    {/* <a href="/galeria" class={`nav-link text-xl md:text-lg ${currentPath.startsWith('/galeria') ? 'active' : ''}`}>Galería</a> */}
+    <a href="/nosotros" class={`nav-link text-xl md:text-lg ${currentPath.startsWith('/nosotros') ? 'active' : ''}`}>Sobre nosotros</a>
+    <a href="/contacto" class="btn-contacto text-xl md:text-lg">CONTÁCTANOS</a>
   </nav>
 
 </header>
@@ -56,7 +56,7 @@ const currentPath = Astro.url.pathname;
   }
 
   .logo {
-    font-size: 1.875rem; 
+    font-size: 1.875rem;
     font-weight: 800;    
     color: white;        
     letter-spacing: -0.025em; 
@@ -129,7 +129,7 @@ const currentPath = Astro.url.pathname;
     position: relative; 
     color: rgba(255, 255, 255, 0.9); 
     font-weight: 500;
-    font-size: 1.25rem; /* Letra un poco más grande en móvil */                
+    /*font-size: 1.25rem;*/ /* Letra un poco más grande en móvil */                
     text-decoration: none;
     padding-bottom: 0.35rem; 
     transition: color 0.3s ease;
@@ -165,7 +165,7 @@ const currentPath = Astro.url.pathname;
     text-decoration: none;
     border: 2px solid #C56C39; 
     padding: 0.75rem 2rem;
-    font-size: 1.1rem;
+    /*font-size: 1.1rem;*/
     margin-top: 1rem;
   }
 
@@ -203,12 +203,12 @@ const currentPath = Astro.url.pathname;
     }
 
     .nav-link {
-      font-size: 1rem; /* Tamaño normal en PC */
+      /*font-size: 1rem;*/ /* Tamaño normal en PC */
     }
 
     .btn-contacto {
       padding: 0.625rem 2rem;
-      font-size: 1rem;
+      {/*font-size: 1rem;*/}
       margin-top: 0;
       margin-left: 1rem;
     }

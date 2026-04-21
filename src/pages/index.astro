@@ -4,23 +4,28 @@ import { Image } from 'astro:assets';
 import Layout from '../layouts/layout.astro';
 import { CLIENTE } from '../config.ts';
 
-//import fondoInicio from '../assets/proximamente.webp';
-
+//ICONOS
 import WhatsAppIcon from '../components/icons/WhatsAppIcon.astro';
-
-const fondoInicio = '/video-broma.mp4';
 import SecurityIcon from '../components/icons/security.astro';
 import EcoIcon from '../components/icons/eco.astro';
 import TimeIcon from '../components/icons/time.astro';
 import GoogleIcon from '../components/icons/GoogleIcon.astro';
 
+//FOTOS
 import proximamente from '../assets/proximamente.webp';
 
-// 1. Variables de entorno de Google
-const API_KEY = import.meta.env.GOOGLE_API_KEY;
-const PLACE_ID = import.meta.env.MAPS_ID; // Usamos la variable que has creado
+import fondoServicios from '../assets/fondo-servicios.jpg';
+import poda from '../assets/poda.jpg';
+import tala from '../assets/tala.jpg';
+import limpieza from '../assets/limpieza.jpg';
 
-// 2. Fetch de reseñas de Google
+const fondoInicio = '/video-broma.mp4';
+
+// Variables de entorno de Google
+const API_KEY = import.meta.env.GOOGLE_API_KEY;
+const PLACE_ID = import.meta.env.MAPS_ID; 
+
+// Fetch de reseñas de Google
 let reviews = [];
 try {
     const url = `https://maps.googleapis.com/maps/api/place/details/json?place_id=${PLACE_ID}&fields=reviews&language=es&key=${API_KEY}`;
@@ -89,7 +94,7 @@ const reseñasMostrar = reviews.length > 0 ? reviews : reseñasPorDefecto;
                 </h1>
                 
                 <p class="hero-subtitle mb-8 max-w-2xl mx-auto font-medium">
-                    Especialistas en poda de altura y tala controlada. <br>
+                    Especialistas en poda de altura, tala controlada y gestión de arbolado. <br>
                     Seguridad y profesionalidad garantizada. <br>
                     Centrados en la comunidad de Madrid y sus alrededores.
                 </p>
@@ -144,7 +149,7 @@ const reseñasMostrar = reviews.length > 0 ? reviews : reseñasPorDefecto;
             </div>
         </section>
 
-        <section id="servicios" class="section-wrapper flex flex-col justify-center parallax-bg" style={`background-image: url('${proximamente.src}');`}>
+        <section id="servicios" class="section-wrapper flex flex-col justify-center parallax-bg" style={`background-image: url('${fondoServicios.src}');`}>
             <div class="max-w-content w-full glass-content">
                 
                 <h2 class="section-title text-center mb-6">Nuestros Servicios</h2>
@@ -155,7 +160,7 @@ const reseñasMostrar = reviews.length > 0 ? reviews : reseñasPorDefecto;
                 <div class="grid-3-cols mb-12">
                     <div class="card-service">
                         <div class="card-service-img-wrap">
-                            <Image src={proximamente} alt="Poda en Altura" class="card-service-img" />
+                            <Image src={poda} alt="Poda en Altura" class="card-service-img" />
                         </div>
                         <div class="p-6 text-center flex-grow flex flex-col">
                             <h3 class="font-bold text-xl mb-2 hover:text-green-700 transition-colors cursor-pointer">Poda en Altura</h3>
@@ -167,7 +172,7 @@ const reseñasMostrar = reviews.length > 0 ? reviews : reseñasPorDefecto;
                     
                     <div class="card-service">
                         <div class="card-service-img-wrap">
-                            <Image src={proximamente} alt="Tala Controlada" class="card-service-img" />
+                            <Image src={tala} alt="Tala Controlada" class="card-service-img" />
                         </div>
                         <div class="p-6 text-center flex-grow flex flex-col">
                             <h3 class="font-bold text-xl mb-2 hover:text-green-700 transition-colors cursor-pointer">Tala Controlada</h3>
@@ -179,10 +184,10 @@ const reseñasMostrar = reviews.length > 0 ? reviews : reseñasPorDefecto;
                     
                     <div class="card-service">
                         <div class="card-service-img-wrap flex items-center justify-center bg-white">
-                            <Image src={proximamente} alt="Destoconado y Limpieza" class="card-service-img" />
+                            <Image src={limpieza} alt="Destoconado y Gestión de Arbolado" class="card-service-img" />
                         </div>
                         <div class="p-6 text-center flex-grow flex flex-col">
-                            <h3 class="font-bold text-xl mb-2 hover:text-green-700 transition-colors cursor-pointer">Destoconado y Limpieza</h3>
+                            <h3 class="font-bold text-xl mb-2 hover:text-green-700 transition-colors cursor-pointer">Destoconado y Gestión de Arbolado</h3>
                             <p class="text-slate-600 mb-6 text-sm flex-grow">
                                 Eliminación de la raíz tras la tala para dejar el terreno limpio.
                             </p>
@@ -387,9 +392,9 @@ const reseñasMostrar = reviews.length > 0 ? reviews : reseñasPorDefecto;
     }
 
     .glass-content {
-        background-color: rgba(255, 255, 255, 0.75); /* Blanco al 75% para que los textos se lean bien */
-        backdrop-filter: blur(12px); /* Difumina la foto de detrás */
-        -webkit-backdrop-filter: blur(12px); /* Para que funcione en Safari/iPhone */
+        background-color: rgba(255, 255, 255, 0.50); /* Blanco al 75% para que los textos se lean bien */
+        backdrop-filter: blur(8px); /* Difumina la foto de detrás */
+        -webkit-backdrop-filter: blur(8px); /* Para que funcione en Safari/iPhone */
         border: 1px solid rgba(255, 255, 255, 0.6);
         border-radius: 1.5rem;
         padding: 3rem 1.5rem;

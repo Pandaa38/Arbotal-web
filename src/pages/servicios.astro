@@ -2,10 +2,12 @@
 import { Image } from 'astro:assets';
 
 import Layout from '../layouts/layout.astro';
+import ServiciosCard from '../components/ServiciosCard.astro';
 import { CLIENTE } from '../config.ts';
 import precioTala from '../assets/precios-tala.webp';
 import precioPoda from '../assets/precios-poda.webp';
-import proximamente from '../assets/proximamente.webp';
+import apeoControlado from '../assets/apeo-controlado.jpg';
+import apeoLibre from '../assets/apeo-libre.jpg';
 ---
 
 <Layout title={`Nuestros Servicios - ${CLIENTE.nombre}`}>
@@ -60,15 +62,9 @@ import proximamente from '../assets/proximamente.webp';
       para garantizar la seguridad y eficiencia en cada proyecto.
     </p>
 
-    <div class="grid-2-cols mt-6">
-      <div>
-        <Image src={proximamente} alt="Servicio de apeo controlado" class="service-img" />
-        <p class="service-title">Apeo controlado</p>
-      </div>
-      <div>
-        <Image src={proximamente} alt="Servicio de tala libre" class="service-img" />
-        <p class="service-title">Tala libre</p>
-      </div>
+    <div class="grid-2-cols mt-6" style="gap: 1.5rem">
+      <ServiciosCard title="Apeo controlado" image={apeoControlado} alt="Servicio de apeo controlado" />
+      <ServiciosCard title="Apeo libre" image={apeoLibre} alt="Servicio de apeo libre" />
     </div>
 
     <h2>¿Preguntas frecuentes?</h2>
@@ -113,7 +109,7 @@ import proximamente from '../assets/proximamente.webp';
     display: flex;
     flex-direction: column;
     gap: 2.5rem;
-    max-width: 900px;
+    max-width: 1200px;
     margin-left: auto;
     margin-right: auto;
   }
@@ -145,24 +141,6 @@ import proximamente from '../assets/proximamente.webp';
   .price-card-body {
     padding: 1.5rem;
     flex-grow: 1;
-  }
-
-  /* =========================================
-     TARJETAS DE SERVICIOS
-     ========================================= */
-  .service-img {
-    height: 16rem; /* h-64 */
-    width: 100%;
-    border-radius: 0.5rem; /* rounded-lg */
-    object-fit: cover;
-    background-color: #e2e8f0;
-  }
-
-  .service-title {
-    margin-top: 0.5rem; /* mt-2 */
-    font-size: 1rem;
-    color: #334155;
-    font-weight: 600;
   }
 
   /* =========================================
