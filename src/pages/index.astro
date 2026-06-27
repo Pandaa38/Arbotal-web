@@ -100,8 +100,8 @@ const reseñasMostrar = reviews.length > 0 ? reviews : reseñasPorDefecto;
                     </p>
                     
                     <div class="flex justify-center gap-4 flex-wrap">
-                        <a href="/contacto" class="btn btn-primary">Pedir Presupuesto Gratuito</a>
-                        <a href="/servicios" class="btn btn-secondary">Nuestros Servicios y Tarifas</a>
+                        <a id="btn-index-presupuesto" href="/contacto" class="btn btn-primary">Pedir Presupuesto Gratuito</a>
+                        <a id="btn-index-servicios" href="/servicios" class="btn btn-secondary">Nuestros Servicios y Tarifas</a>
                     </div>
                 </div>
             </div>
@@ -434,4 +434,24 @@ const reseñasMostrar = reviews.length > 0 ? reviews : reseñasPorDefecto;
             });
         }
     });
+</script>
+
+<script>
+  import { track } from '@vercel/analytics';
+
+  // Evento para "Pedir Presupuesto" en la Home
+  const btnIndexPresupuesto = document.getElementById('btn-index-presupuesto');
+  if (btnIndexPresupuesto) {
+    btnIndexPresupuesto.addEventListener('click', () => {
+      track('Home_Clic_PedirPresupuesto');
+    });
+  }
+
+  // Evento para "Servicios y Tarifas" en la Home
+  const btnIndexTarifas = document.getElementById('btn-index-tarifas');
+  if (btnIndexTarifas) {
+    btnIndexTarifas.addEventListener('click', () => {
+      track('Home_Clic_ServiciosTarifas');
+    });
+  }
 </script>

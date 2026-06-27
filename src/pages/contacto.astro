@@ -27,12 +27,12 @@ const web3formsKey = import.meta.env.WEB3FORMS_KEY;
         
         <div class="info-card">
           <strong>Teléfono y WhatsApp</strong>
-          <a href={`tel:${CLIENTE.telefono}`} class="text-blue-600 hover:underline flex items-center gap-2">
+          <a id="btn-llamar" href={`tel:${CLIENTE.telefono}`} class="text-blue-600 hover:underline flex items-center gap-2">
             {CLIENTE.telefonoVisual}
           </a>
 
           {/* <p>{CLIENTE.telefonoVisual}</p>*/}
-          <a href={`https://wa.me/${CLIENTE.telefono}?text=${encodeURIComponent(CLIENTE.textoMensajeWhatsApp)}`} target="_blank" class="wa-btn">
+          <a id="btn-whatsapp" href={`https://wa.me/${CLIENTE.telefono}?text=${encodeURIComponent(CLIENTE.textoMensajeWhatsApp)}`} target="_blank" class="wa-btn">
             <WhatsAppIcon class="w-6 h-6" />
             Escríbenos por WhatsApp
           </a>
@@ -69,7 +69,7 @@ const web3formsKey = import.meta.env.WEB3FORMS_KEY;
       <div class="form-container">
         <h2 class="!mt-0">Envíanos un mensaje</h2>
         
-        <form action="https://api.web3forms.com/submit" method="POST" enctype="multipart/form-data" class="contact-form">
+        <form id="form-contacto" action="https://api.web3forms.com/submit" method="POST" enctype="multipart/form-data" class="contact-form">
           
           <input type="hidden" name="access_key" value={web3formsKey}>
           <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
@@ -233,3 +233,31 @@ const web3formsKey = import.meta.env.WEB3FORMS_KEY;
     padding-bottom: 0.25rem;
   }
 </style>
+
+<script>
+  import { track } from '@vercel/analytics';
+
+  // Evento para cuando hacen clic en WhatsApp
+  const btnWhatsapp = document.getElementById('btn-whatsapp');
+  if (btnWhatsapp) {
+    btnWhatsapp.addEventListener('click', () => {
+      track('Contacto_WhatsApp_Clic');
+    });
+  }
+
+  // Evento para cuando hacen clic en Llamar
+  const btnLlamar = document.getElementById('btn-llamar');
+  if (btnLlamar) {
+    btnLlamar.addEventListener('click', () => {
+      track('Contacto_Telefono_Clic');
+    });
+  }
+
+  // Evento para cuando envían el formulario web
+  const formContacto = document.getElementById('form-contacto');
+  if (formContacto) {
+    formContacto.addEventListener('submit', () => {
+      track('Formulario_Presupuesto_Enviado');
+    });
+  }
+</script>

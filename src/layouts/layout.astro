@@ -2,6 +2,8 @@
 // src/layouts/Layout.astro
 import '../styles/global.css';
 
+import Analytics from '@vercel/analytics/astro';
+
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
@@ -30,5 +32,8 @@ const { title } = Astro.props;
         </main>
         
         <Footer />
+
+        <Analytics />
+        
     </body>
 </html>

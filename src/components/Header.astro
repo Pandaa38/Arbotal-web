@@ -31,10 +31,10 @@ const currentPath = Astro.url.pathname;
 
   <nav id="nav-menu" class="nav-menu">
     <a href="/" class={`nav-link text-xl md:text-lg ${currentPath === '/' ? 'active' : ''}`}>Inicio</a>
-    <a href="/servicios" class={`nav-link text-xl md:text-lg ${currentPath.startsWith('/servicios') ? 'active' : ''}`}>Servicios</a>
+    <a id="btn-nav-servicios" href="/servicios" class={`nav-link text-xl md:text-lg ${currentPath.startsWith('/servicios') ? 'active' : ''}`}>Servicios</a>
     <a href="/galeria" class={`nav-link text-xl md:text-lg ${currentPath.startsWith('/galeria') ? 'active' : ''}`}>Galería</a>
     <a href="/nosotros" class={`nav-link text-xl md:text-lg ${currentPath.startsWith('/nosotros') ? 'active' : ''}`}>Sobre nosotros</a>
-    <a href="/contacto" class="btn-contacto text-xl md:text-lg">CONTÁCTANOS</a>
+    <a id="btn-nav-contacto" href="/contacto" class="btn-contacto text-xl md:text-lg">CONTÁCTANOS</a>
   </nav>
 
 </header>
@@ -245,4 +245,24 @@ const currentPath = Astro.url.pathname;
   // Inicialización
   initMenu();
   document.addEventListener('astro:page-load', initMenu);
+</script>
+
+<script>
+  import { track } from '@vercel/analytics';
+
+  // Evento para "Servicios" en el Header
+  const btnNavServicios = document.getElementById('btn-nav-servicios');
+  if (btnNavServicios) {
+    btnNavServicios.addEventListener('click', () => {
+      track('Header_Clic_Servicios');
+    });
+  }
+
+  // Evento para "Contacto" en el Header
+  const btnNavContacto = document.getElementById('btn-nav-contacto');
+  if (btnNavContacto) {
+    btnNavContacto.addEventListener('click', () => {
+      track('Header_Clic_Contacto');
+    });
+  }
 </script>
