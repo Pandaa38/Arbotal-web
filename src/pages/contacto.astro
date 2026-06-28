@@ -10,7 +10,7 @@ const web3formsKey = import.meta.env.WEB3FORMS_KEY;
 ---
 
 <Layout
-  title={`Contacto - ${CLIENTE.nombre}`}
+  title={`Presupuesto de Poda y Tala en Madrid | ${CLIENTE.nombre}`}
   description="Pide presupuesto de poda o tala en Madrid por formulario, WhatsApp o teléfono. Respuesta rápida y sin compromiso."
 >
   <main class="page-wrapper">
@@ -35,7 +35,7 @@ const web3formsKey = import.meta.env.WEB3FORMS_KEY;
           </a>
 
           {/* <p>{CLIENTE.telefonoVisual}</p>*/}
-          <a id="btn-whatsapp" href={`https://wa.me/${CLIENTE.telefono}?text=${encodeURIComponent(CLIENTE.textoMensajeWhatsApp)}`} target="_blank" class="wa-btn">
+          <a id="btn-whatsapp" href={`https://wa.me/${CLIENTE.telefono}?text=${encodeURIComponent(CLIENTE.textoMensajeWhatsApp)}`} target="_blank" rel="noopener noreferrer" class="wa-btn">
             <WhatsAppIcon class="w-6 h-6" />
             Escríbenos por WhatsApp
           </a>

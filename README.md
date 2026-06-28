@@ -15,6 +15,13 @@ Pagina web para empresa Arbotal, ya en alojada en Vercel con dominio. Arbotal es
     - Google analitics
         - actualizar paginas legales
  - Pagina blogs
+ - Maqueta las tablas de precios usando HTML/CSS
+
+## Preguntas a Gerad:
+ - ficha de Google My Business sí muestra una dirección
+ - pedir "pureServiceAreaBusiness": true y no dir exacta (AltaPoda)
+ - http a https
+ - Cambiar nombre a Podas y Tlas Arbotal
 
 ## Fotos a pedir
 - Posibilidad de eliminar columna tipo caida (con los colores queda claro creo)

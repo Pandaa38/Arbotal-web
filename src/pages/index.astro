@@ -1,74 +1,79 @@
 ---
-import { Image } from 'astro:assets';
+import { Image } from "astro:assets";
 
-import Layout from '../layouts/layout.astro';
-import { CLIENTE } from '../config.ts';
+import Layout from "../layouts/layout.astro";
+import { CLIENTE } from "../config.ts";
 
 //ICONOS
-import WhatsAppIcon from '../components/icons/WhatsAppIcon.astro';
-import SecurityIcon from '../components/icons/security.astro';
-import EcoIcon from '../components/icons/eco.astro';
-import TimeIcon from '../components/icons/time.astro';
-import GoogleIcon from '../components/icons/GoogleIcon.astro';
+import WhatsAppIcon from "../components/icons/WhatsAppIcon.astro";
+import SecurityIcon from "../components/icons/security.astro";
+import EcoIcon from "../components/icons/eco.astro";
+import TimeIcon from "../components/icons/time.astro";
+import GoogleIcon from "../components/icons/GoogleIcon.astro";
 
 //FOTOS
-import proximamente from '../assets/proximamente.webp';
+import proximamente from "../assets/proximamente.webp";
 
-import fondoInicio from '../assets/fondo-inicio.jpg';
-import fondoServicios from '../assets/fondo-servicios.jpg';
-import poda from '../assets/poda.jpg';
-import tala from '../assets/tala.jpg';
-import limpieza from '../assets/limpieza.jpg';
-
+import fondoInicio from "../assets/fondo-inicio.jpg";
+import fondoServicios from "../assets/fondo-servicios.jpg";
+import poda from "../assets/poda.jpg";
+import tala from "../assets/tala.jpg";
+import limpieza from "../assets/limpieza.jpg";
 
 // Variables de entorno de Google
 const API_KEY = import.meta.env.GOOGLE_API_KEY;
-const PLACE_ID = import.meta.env.MAPS_ID; 
+const PLACE_ID = import.meta.env.MAPS_ID;
 
 // Fetch de reseñas de Google
 let reviews = [];
 try {
-    const url = `https://maps.googleapis.com/maps/api/place/details/json?place_id=${PLACE_ID}&fields=reviews&language=es&key=${API_KEY}`;
-    
-    if (API_KEY && PLACE_ID) {
-        const response = await fetch(url);
-        const data = await response.json();
+  const url = `https://maps.googleapis.com/maps/api/place/details/json?place_id=${PLACE_ID}&fields=reviews&language=es&key=${API_KEY}`;
 
-        if (data.result && data.result.reviews) {
-            // Cogemos las 3 mejores reseñas (de 4 o 5 estrellas)
-            reviews = data.result.reviews.filter((r: any) => r.rating >= 4).slice(0, 5);
-        }
+  if (API_KEY && PLACE_ID) {
+    const response = await fetch(url);
+    const data = await response.json();
+
+    if (data.result && data.result.reviews) {
+      // Cogemos las 3 mejores reseñas (de 4 o 5 estrellas)
+      reviews = data.result.reviews
+        .filter((r: any) => r.rating >= 4)
+        .slice(0, 5);
     }
+  }
 } catch (error) {
-    console.error("Error cargando reseñas de Google:", error);
+  console.error("Error cargando reseñas de Google:", error);
 }
 
 // 3. Fallback estático
 const reseñasPorDefecto = [
-    {
-        author_name: "Lucia C.",
-        rating: 5,
-        text: "Muy rapidos y profesionales. Taloron un pino al lado de mi casa basatnte complicado, lo hicieron en una mañána y sin ninguna complicación.",
-        profile_photo_url: "https://ui-avatars.com/api/?name=Lucia+C&background=fee2e2&color=991b1b"
-    },
-    {
-        author_name: "Carlos M.",
-        rating: 5,
-        text: "Rápidos, eficientes y muy limpios. Talaron tres pinos complicados sin dañar nada. Totalmente recomendables.",
-        profile_photo_url: "https://ui-avatars.com/api/?name=Carlos+M&background=dbeafe&color=1e40af"
-    },
-    {
-        author_name: "Laura G.",
-        rating: 5,
-        text: "Presupuesto muy competitivo. Podearon los árboles de mi comunidad y dejaron todo impecable. Ya tenemos jardineros de confianza.",
-        profile_photo_url: "https://ui-avatars.com/api/?name=Laura+G&background=dcfce7&color=166534"
-    },
-    {
-        author_name: "Antonio R.",
-        rating: 5,
-        text: "Especialistas de verdad. Se nota que saben lo que hacen. Muy seguros trabajando en altura y rápidos recogiendo.",
-        profile_photo_url: "https://ui-avatars.com/api/?name=Antonio+R&background=fee2e2&color=991b1b"
-    }
+  {
+    author_name: "Lucia C.",
+    rating: 5,
+    text: "Muy rápidos y profesionales. Talaron un pino al lado de mi casa, bastante complicado; lo hicieron en una mañana y sin ninguna complicación.",
+    profile_photo_url:
+      "https://ui-avatars.com/api/?name=Luc%C3%ADa+C&background=fee2e2&color=991b1b",
+  },
+  {
+    author_name: "Carlos M.",
+    rating: 5,
+    text: "Rápidos, eficientes y muy limpios. Talaron tres pinos complicados sin dañar nada. Totalmente recomendables.",
+    profile_photo_url:
+      "https://ui-avatars.com/api/?name=Carlos+M&background=dbeafe&color=1e40af",
+  },
+  {
+    author_name: "Laura G.",
+    rating: 5,
+    text: "Presupuesto muy competitivo. Podaron los árboles de mi comunidad y dejaron todo impecable. Ya tenemos jardineros de confianza.",
+    profile_photo_url:
+      "https://ui-avatars.com/api/?name=Laura+G&background=dcfce7&color=166534",
+  },
+  {
+    author_name: "Antonio R.",
+    rating: 5,
+    text: "Especialistas de verdad. Se nota que saben lo que hacen. Muy seguros trabajando en altura y rápidos al recoger.",
+    profile_photo_url:
+      "https://ui-avatars.com/api/?name=Antonio+R&background=fee2e2&color=991b1b",
+  },
 ];
 
 // Si Google falla o aún no detecta las variables, usa las de defecto
@@ -76,219 +81,342 @@ const reseñasMostrar = reviews.length > 0 ? reviews : reseñasPorDefecto;
 ---
 
 <Layout
-    title={`${CLIENTE.nombre} - Expertos en Poda en Madrid`}
-    description="Empresa de poda en altura, tala controlada y gestión de arbolado en Madrid y alrededores. Presupuesto gratuito y atención rápida."
+  title={`${CLIENTE.nombre} - Expertos en Poda en Madrid`}
+  description="Empresa de poda en altura, tala controlada y gestión de arbolado en Madrid y alrededores. Presupuesto gratuito y atención rápida."
 >
-    <main>
-        <section id="inicio" class="hero-section text-center px-4" style={`background-image: url('${fondoInicio.src}');`}>
-            {/*
-            <video class="hero-video" autoplay loop muted playsinline>
-                <source src={fondoInicio} type="video/mp4" />
-            </video>
-            */}
+  <main>
+    <section
+      id="inicio"
+      class="hero-section text-center px-4"
+      style={`background-image: url('${fondoInicio.src}');`}
+    >
+      <Image
+        src={fondoInicio}
+        alt="Trabajos de poda y tala en altura en Madrid"
+        class="absolute inset-0 w-full h-full object-cover z-0"
+        loading="eager"
+        fetchpriority="high"
+      />
 
-            <div class="hero-overlay"></div>
+      <div class="hero-overlay"></div>
 
-            <div class="hero-content flex flex-col items-center w-full px-4">
-                <h1 class="hero-title mb-8 text-center text-slate-800">
-                    <strong class="text-green-600">Podas</strong> y <strong class="text-green-600">Talas</strong>
-                     en Altura en Madrid y Alrededores
-                </h1>
-                
-                <div class="glass-content max-w-5xl w-full mx-auto flex flex-col items-center p-6 md:p-10">
-                    <p class="hero-subtitle mb-8 max-w-3xl mx-auto font-medium text-center">
-                        Especialistas en poda de altura, tala controlada y gestión de arbolado. <br>
-                        Seguridad y profesionalidad garantizada. <br>
-                        Centrados en la comunidad de Madrid y sus alrededores.
-                    </p>
-                    
-                    <div class="flex justify-center gap-4 flex-wrap">
-                        <a id="btn-index-presupuesto" href="/contacto" class="btn btn-primary">Pedir Presupuesto Gratuito</a>
-                        <a id="btn-index-servicios" href="/servicios" class="btn btn-secondary">Nuestros Servicios y Tarifas</a>
-                    </div>
-                </div>
+      <div class="hero-content flex flex-col items-center w-full px-4">
+        <h1 class="hero-title mb-8 text-center text-slate-800">
+          <strong class="text-green-600">Podas</strong> y <strong
+            class="text-green-600">Talas</strong
+          >
+          en Altura en Madrid y Alrededores
+        </h1>
+
+        <div
+          class="glass-content max-w-5xl w-full mx-auto flex flex-col items-center p-6 md:p-10"
+        >
+          <p
+            class="hero-subtitle mb-8 max-w-3xl mx-auto font-medium text-center"
+          >
+            Especialistas en poda de altura, tala controlada y gestión de
+            arbolado. <br />
+            Seguridad y profesionalidad garantizada. <br />
+            Centrados en la comunidad de Madrid y sus alrededores.
+          </p>
+
+          <div class="flex justify-center gap-4 flex-wrap">
+            <a
+              id="btn-index-presupuesto"
+              href="/contacto"
+              class="btn btn-primary">Pedir Presupuesto Gratuito</a
+            >
+            <a
+              id="btn-index-servicios"
+              href="/servicios"
+              class="btn btn-secondary">Nuestros Servicios y Tarifas</a
+            >
+          </div>
+        </div>
+      </div>
+
+      <a
+        href="#confianza"
+        class="scroll-down-btn flex flex-col items-center"
+        aria-label="Bajar a servicios"
+      >
+        <span class="text-sm font-semibold mb-2">Saber más</span>
+        <svg
+          class="w-8 h-8"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+        </svg>
+      </a>
+    </section>
+
+    <section
+      id="confianza"
+      class="section-wrapper bg-white flex flex-col justify-center border-b border-slate-100"
+    >
+      <div class="max-w-content text-center w-full">
+        <h2 class="section-title mb-16">
+          ¿Por qué confiar en {CLIENTE.nombre}?
+        </h2>
+
+        <div class="grid-3-cols">
+          <div class="card-feature">
+            <div class="flex justify-center mb-6 text-green-700">
+              <SecurityIcon class="w-16 h-16" />
             </div>
-
-            <a href="#confianza" class="scroll-down-btn flex flex-col items-center" aria-label="Bajar a servicios">
-                <span class="text-sm font-semibold mb-2">Saber más</span>
-                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-                </svg>
-            </a>
-        </section>
-
-        <section id="confianza" class="section-wrapper bg-white flex flex-col justify-center border-b border-slate-100">
-            <div class="max-w-content text-center w-full">
-                <h2 class="section-title mb-16">¿Por qué confiar en {CLIENTE.nombre}?</h2>
-                
-                <div class="grid-3-cols">
-                    <div class="card-feature">
-                        <div class="flex justify-center mb-6 text-green-700">
-                            <SecurityIcon class="w-16 h-16" />
-                        </div>
-                        <h3 class="font-bold text-xl mb-4">Máxima Seguridad</h3>
-                        <p class="text-slate-600">
-                            Trabajamos bajo estrictas normativas y contamos con 
-                            <strong>seguro de responsabilidad civil</strong> para tu mayor tranquilidad.
-                        </p>
-                    </div>
-                    <div class="card-feature">
-                        <div class="flex justify-center mb-6 text-green-700">
-                            <EcoIcon class="w-16 h-16" />
-                        </div>
-                        <h3 class="font-bold text-xl mb-4">Respeto por la Naturaleza</h3>
-                        <p class="text-slate-600">
-                            Priorizamos el cuidado del medio natural, garantizando <strong>intervenciones de
-                            responsables y respetuosas </strong> con tu entorno verde.
-                        </p>
-                    </div>
-                    <div class="card-feature">
-                        <div class="flex justify-center mb-6 text-green-700">
-                            <TimeIcon class="w-16 h-16" />
-                        </div>
-                        <h3 class="font-bold text-xl mb-4">Rapidez y Limpieza</h3>
-                        <p class="text-slate-600">Al terminar, <strong>recogemos todos los restos vegetales</strong> dejando tu parcela completamente limpia y lista para usar.</p>
-                    </div>
-                </div>
+            <h3 class="font-bold text-xl mb-4">Máxima Seguridad</h3>
+            <p class="text-slate-600">
+              Trabajamos bajo estrictas normativas y contamos con
+              <strong>seguro de responsabilidad civil</strong> para tu mayor tranquilidad.
+            </p>
+          </div>
+          <div class="card-feature">
+            <div class="flex justify-center mb-6 text-green-700">
+              <EcoIcon class="w-16 h-16" />
             </div>
-        </section>
-
-        <section id="servicios" class="section-wrapper flex flex-col justify-center parallax-bg" style={`background-image: url('${fondoServicios.src}');`}>
-            <div class="max-w-content w-full glass-content">
-                
-                <h2 class="section-title text-center mb-6">Nuestros Servicios</h2>
-                <p class="text-body text-center mb-16 max-w-2xl mx-auto">
-                    Especialistas en trabajos en altura garantizando la máxima seguridad para tu entorno.
-                </p>
-                
-                <div class="grid-3-cols mb-12">
-                    <div class="card-service">
-                        <div class="card-service-img-wrap">
-                            <Image src={poda} alt="Poda en Altura" class="card-service-img" />
-                        </div>
-                        <div class="p-6 text-center flex-grow flex flex-col">
-                            <h3 class="font-bold text-xl mb-2 hover:text-green-700 transition-colors cursor-pointer">Poda en Altura</h3>
-                            <p class="text-slate-600 mb-6 text-sm flex-grow">
-                                Saneamiento, reducción de copa y otras podas especializadas mediante técnicas de trepa.
-                            </p>
-                        </div>
-                    </div>
-                    
-                    <div class="card-service">
-                        <div class="card-service-img-wrap">
-                            <Image src={tala} alt="Tala Controlada" class="card-service-img" />
-                        </div>
-                        <div class="p-6 text-center flex-grow flex flex-col">
-                            <h3 class="font-bold text-xl mb-2 hover:text-green-700 transition-colors cursor-pointer">Tala Controlada</h3>
-                            <p class="text-slate-600 mb-6 text-sm flex-grow">
-                                Apeo por secciones en zonas de difícil acceso o riesgo.
-                            </p>
-                        </div>
-                    </div>
-                    
-                    <div class="card-service">
-                        <div class="card-service-img-wrap flex items-center justify-center bg-white">
-                            <Image src={limpieza} alt="Destoconado y Gestión de Arbolado" class="card-service-img" />
-                        </div>
-                        <div class="p-6 text-center flex-grow flex flex-col">
-                            <h3 class="font-bold text-xl mb-2 hover:text-green-700 transition-colors cursor-pointer">Destoconado y Gestión de Arbolado</h3>
-                            <p class="text-slate-600 mb-6 text-sm flex-grow">
-                                Eliminación de la raíz tras la tala para dejar el terreno limpio.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="text-center">
-                    <a href="/servicios" class="btn btn-primary btn-lg">
-                        Ver Todos los Servicios
-                    </a>
-                </div>
+            <h3 class="font-bold text-xl mb-4">Respeto por la Naturaleza</h3>
+            <p class="text-slate-600">
+              Priorizamos el cuidado del medio natural, garantizando <strong
+                >intervenciones de responsables y respetuosas
+              </strong> con tu entorno verde.
+            </p>
+          </div>
+          <div class="card-feature">
+            <div class="flex justify-center mb-6 text-green-700">
+              <TimeIcon class="w-16 h-16" />
             </div>
-        </section>
+            <h3 class="font-bold text-xl mb-4">Rapidez y Limpieza</h3>
+            <p class="text-slate-600">
+              Al terminar, <strong>recogemos todos los restos vegetales</strong> dejando
+              tu parcela completamente limpia y lista para usar.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <section id="testimonios" class="section-wrapper bg-white flex flex-col justify-center border-y border-slate-100">
-            <div class="max-w-content w-full text-center relative px-4">
-                
-                <div class="flex items-center justify-center gap-3 mb-6">
-                    <h2 class="section-title mb-0">Lo que dicen de nosotros</h2>
-                    <GoogleIcon class="w-8 h-8" />
-                </div>
-                <p class="text-body mb-12">Nuestros clientes avalan la calidad y limpieza de nuestros trabajos en Google.</p>
-                
-                <div class="relative group">
-                    
-                    <button id="btn-prev-review" class="absolute -left-4 md:-left-6 top-1/2 -translate-y-1/2 z-10 bg-white border border-slate-200 shadow-lg rounded-full p-3 text-slate-600 hover:text-green-600 hover:scale-110 transition-all opacity-0 group-hover:opacity-100 hidden md:flex cursor-pointer" aria-label="Anterior reseña">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
-                    </button>
+    <section
+      id="servicios"
+      class="section-wrapper flex flex-col justify-center parallax-bg"
+      style={`background-image: url('${fondoServicios.src}');`}
+    >
+      <div class="max-w-content w-full glass-content">
+        <h2 class="section-title text-center mb-6">Nuestros Servicios</h2>
+        <p class="text-body text-center mb-16 max-w-2xl mx-auto">
+          Especialistas en trabajos en altura garantizando la máxima seguridad
+          para tu entorno.
+        </p>
 
-                    <div id="reviews-slider" class="flex flex-nowrap overflow-x-auto gap-6 pb-8 pt-4 snap-x snap-mandatory scroll-smooth hide-scrollbar-md">
-                        {reseñasMostrar.map((reseña: any) => (
-                            <div class="card-testimonial w-[300px] md:w-[350px] shrink-0 snap-center">
-                                <div class="flex items-center mb-4 text-yellow-400 text-xl font-bold">
-                                    {'★'.repeat(reseña.rating)}{'☆'.repeat(5 - reseña.rating)}
-                                </div>
-                                <p class="text-slate-700 italic mb-6 line-clamp-4 overflow-hidden text-ellipsis">"{reseña.text}"</p>
-                                <p class="font-bold flex items-center gap-3">
-                                    <img 
-                                        src={reseña.profile_photo_url} 
-                                        alt={`Foto de ${reseña.author_name}`} 
-                                        class="w-10 h-10 rounded-full bg-slate-100" 
-                                        loading="lazy"
-                                        referrerpolicy="no-referrer"
-                                    />
-                                    {reseña.author_name}
-                                </p>
-                            </div>
-                        ))}
-                    </div>
-
-                    <button id="btn-next-review" class="absolute -right-4 md:-right-6 top-1/2 -translate-y-1/2 z-10 bg-white border border-slate-200 shadow-lg rounded-full p-3 text-slate-600 hover:text-green-600 hover:scale-110 transition-all opacity-0 group-hover:opacity-100 hidden md:flex cursor-pointer" aria-label="Siguiente reseña">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-                    </button>
-                </div>
+        <div class="grid-3-cols mb-12">
+          <div class="card-service">
+            <div class="card-service-img-wrap">
+              <Image src={poda} alt="Poda en Altura" class="card-service-img" />
             </div>
-        </section>
-
-        <section id="contacto" class="section-short bg-green-200 flex flex-col justify-center items-center text-center">
-            <div class="max-w-3xl mx-auto">
-                <h2 class="section-title text-green-900 mb-6">¿Hablamos sobre tus árboles?</h2>
-                <p class="text-xl mb-10 text-green-800/80">
-                    Envíanos un mensaje rápido por WhatsApp para resolver tus dudas, 
-                    solicita un presupuesto gratuito y sin compromiso o envíanos un email con 
-                    el formulario del botón de contacto.
-                </p>
-                
-                <div class="flex flex-col sm:flex-row justify-center gap-4 flex-wrap">
-                    <a href={`https://wa.me/${CLIENTE.telefono}?text=${encodeURIComponent(CLIENTE.textoMensajeWhatsApp)}`} 
-                    target="_blank" class="btn-contacto bg-green-600 hover:bg-green-700">
-                        <WhatsAppIcon class="w-5 h-5 mr-2" />
-                        Escribir por WhatsApp
-                    </a>
-                    <a href="/contacto" class="btn-contacto bg-[#C56C39] hover:bg-[#a0562e]">
-                        CONTÁCTANOS
-                    </a>
-                </div>
+            <div class="p-6 text-center flex-grow flex flex-col">
+              <h3
+                class="font-bold text-xl mb-2 hover:text-green-700 transition-colors cursor-pointer"
+              >
+                Poda en Altura
+              </h3>
+              <p class="text-slate-600 mb-6 text-sm flex-grow">
+                Saneamiento, reducción de copa y otras podas especializadas
+                mediante técnicas de trepa.
+              </p>
             </div>
-        </section>
-    </main>
+          </div>
+
+          <div class="card-service">
+            <div class="card-service-img-wrap">
+              <Image
+                src={tala}
+                alt="Tala Controlada"
+                class="card-service-img"
+              />
+            </div>
+            <div class="p-6 text-center flex-grow flex flex-col">
+              <h3
+                class="font-bold text-xl mb-2 hover:text-green-700 transition-colors cursor-pointer"
+              >
+                Tala Controlada
+              </h3>
+              <p class="text-slate-600 mb-6 text-sm flex-grow">
+                Apeo por secciones en zonas de difícil acceso o riesgo.
+              </p>
+            </div>
+          </div>
+
+          <div class="card-service">
+            <div
+              class="card-service-img-wrap flex items-center justify-center bg-white"
+            >
+              <Image
+                src={limpieza}
+                alt="Destoconado y Gestión de Arbolado"
+                class="card-service-img"
+              />
+            </div>
+            <div class="p-6 text-center flex-grow flex flex-col">
+              <h3
+                class="font-bold text-xl mb-2 hover:text-green-700 transition-colors cursor-pointer"
+              >
+                Destoconado y Gestión de Arbolado
+              </h3>
+              <p class="text-slate-600 mb-6 text-sm flex-grow">
+                Eliminación de la raíz tras la tala para dejar el terreno
+                limpio.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center">
+          <a href="/servicios" class="btn btn-primary btn-lg">
+            Ver Todos los Servicios
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="testimonios"
+      class="section-wrapper bg-white flex flex-col justify-center border-y border-slate-100"
+    >
+      <div class="max-w-content w-full text-center relative px-4">
+        <div class="flex items-center justify-center gap-3 mb-6">
+          <h2 class="section-title mb-0">Lo que dicen de nosotros</h2>
+          <GoogleIcon class="w-8 h-8" />
+        </div>
+        <p class="text-body mb-12">
+          Nuestros clientes avalan la calidad y limpieza de nuestros trabajos en
+          Google.
+        </p>
+
+        <div class="relative group">
+          <button
+            id="btn-prev-review"
+            class="absolute -left-4 md:-left-6 top-1/2 -translate-y-1/2 z-10 bg-white border border-slate-200 shadow-lg rounded-full p-3 text-slate-600 hover:text-green-600 hover:scale-110 transition-all opacity-0 group-hover:opacity-100 hidden md:flex cursor-pointer"
+            aria-label="Anterior reseña"
+          >
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              ><path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M15 19l-7-7 7-7"></path></svg
+            >
+          </button>
+
+          <div
+            id="reviews-slider"
+            class="flex flex-nowrap overflow-x-auto gap-6 pb-8 pt-4 snap-x snap-mandatory scroll-smooth hide-scrollbar-md"
+          >
+            {
+              reseñasMostrar.map((reseña: any) => (
+                <div class="card-testimonial w-[300px] md:w-[350px] shrink-0 snap-center">
+                  <div class="flex items-center mb-4 text-yellow-400 text-xl font-bold">
+                    {"★".repeat(reseña.rating)}
+                    {"☆".repeat(5 - reseña.rating)}
+                  </div>
+                  <p class="text-slate-700 italic mb-6 line-clamp-4 overflow-hidden text-ellipsis">
+                    "{reseña.text}"
+                  </p>
+                  <p class="font-bold flex items-center gap-3">
+                    <img
+                      src={reseña.profile_photo_url}
+                      alt={`Foto de ${reseña.author_name}`}
+                      class="w-10 h-10 rounded-full bg-slate-100"
+                      loading="lazy"
+                      referrerpolicy="no-referrer"
+                    />
+                    {reseña.author_name}
+                  </p>
+                </div>
+              ))
+            }
+          </div>
+
+          <button
+            id="btn-next-review"
+            class="absolute -right-4 md:-right-6 top-1/2 -translate-y-1/2 z-10 bg-white border border-slate-200 shadow-lg rounded-full p-3 text-slate-600 hover:text-green-600 hover:scale-110 transition-all opacity-0 group-hover:opacity-100 hidden md:flex cursor-pointer"
+            aria-label="Siguiente reseña"
+          >
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              ><path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 5l7 7-7 7"></path></svg
+            >
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="contacto"
+      class="section-short bg-green-200 flex flex-col justify-center items-center text-center"
+    >
+      <div class="max-w-3xl mx-auto">
+        <h2 class="section-title text-green-900 mb-6">
+          ¿Hablamos sobre tus árboles?
+        </h2>
+        <p class="text-xl mb-10 text-green-800/80">
+          Envíanos un mensaje rápido por WhatsApp para resolver tus dudas,
+          solicita un presupuesto gratuito y sin compromiso o envíanos un email
+          con el formulario del botón de contacto.
+        </p>
+
+        <div class="flex flex-col sm:flex-row justify-center gap-4 flex-wrap">
+          <a
+            href={`https://wa.me/${CLIENTE.telefono}?text=${encodeURIComponent(CLIENTE.textoMensajeWhatsApp)}`}
+            target="_blank"
+            class="btn-contacto bg-green-600 hover:bg-green-700"
+          >
+            <WhatsAppIcon class="w-5 h-5 mr-2" />
+            Escribir por WhatsApp
+          </a>
+          <a
+            href="/contacto"
+            class="btn-contacto bg-[#C56C39] hover:bg-[#a0562e]"
+          >
+            CONTÁCTANOS
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
 </Layout>
 
 <style>
-    .hero-section {
-        position: relative;
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
-        overflow: hidden;
-    }
-    
-    /* 
+  .hero-section {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+  }
+
+  /* 
     .hero-video {
         position: absolute;
         top: 0;
@@ -300,161 +428,166 @@ const reseñasMostrar = reviews.length > 0 ? reviews : reseñasPorDefecto;
     }
     */
 
-    .hero-overlay {
-        position: absolute;
-        inset: 0;
-        background-color: rgba(255, 255, 255, 0.2);
-        z-index: 1;
-    }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(255, 255, 255, 0.2);
+    z-index: 1;
+  }
 
-    .hero-content {
-        position: relative;
-        z-index: 10;
-    }
+  .hero-content {
+    position: relative;
+    z-index: 10;
+  }
 
+  .hero-title {
+    font-size: 2.25rem;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  @media (min-width: 768px) {
     .hero-title {
-        font-size: 2.25rem;
-        font-weight: 800; 
-        line-height: 1.2;
+      font-size: 3.75rem;
     }
+  }
 
-    @media (min-width: 768px) {
-        .hero-title {
-            font-size: 3.75rem; 
-        }
-    }
+  .hero-subtitle {
+    font-size: 1.125rem;
+    color: #1e293b;
+    padding: 0 1rem;
+    line-height: 1.5;
+  }
 
+  @media (min-width: 768px) {
     .hero-subtitle {
-        font-size: 1.125rem;
-        color: #1e293b; 
-        padding: 0 1rem;
-        line-height: 1.5;
+      font-size: 1.25rem;
     }
+  }
 
-    @media (min-width: 768px) {
-        .hero-subtitle {
-            font-size: 1.25rem; 
-        }
-    }
+  .scroll-down-btn {
+    position: absolute;
+    bottom: 2.5rem;
+    z-index: 10;
+    color: #1e293b;
+    transition: color 0.3s;
+    animation: bounce 1s infinite;
+  }
 
-    .scroll-down-btn {
-        position: absolute;
-        bottom: 2.5rem;
-        z-index: 10;
-        color: #1e293b;
-        transition: color 0.3s;
-        animation: bounce 1s infinite;
-    }
+  .scroll-down-btn:hover {
+    color: #16a34a;
+  }
 
-    .scroll-down-btn:hover {
-        color: #16a34a; 
+  @keyframes bounce {
+    0%,
+    100% {
+      transform: translateY(-25%);
+      animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
     }
+    50% {
+      transform: translateY(0);
+      animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+    }
+  }
 
-    @keyframes bounce {
-        0%, 100% {
-            transform: translateY(-25%);
-            animation-timing-function: cubic-bezier(0.8,0,1,1);
-        }
-        50% {
-            transform: translateY(0);
-            animation-timing-function: cubic-bezier(0,0,0.2,1);
-        }
-    }
+  /* Mostrar barra de desplazamiento SOLO en móvil para los testimonios */
+  #reviews-slider::-webkit-scrollbar {
+    height: 6px;
+  }
+  #reviews-slider::-webkit-scrollbar-track {
+    background: #f1f5f9; /* Color de fondo muy suave */
+    border-radius: 4px;
+  }
+  #reviews-slider::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1; /* Color gris de la barra */
+    border-radius: 4px;
+  }
 
-    /* Mostrar barra de desplazamiento SOLO en móvil para los testimonios */
-    #reviews-slider::-webkit-scrollbar {
-        height: 6px;
+  @media (min-width: 768px) {
+    .hide-scrollbar-md::-webkit-scrollbar {
+      display: none;
     }
-    #reviews-slider::-webkit-scrollbar-track {
-        background: #f1f5f9; /* Color de fondo muy suave */
-        border-radius: 4px;
+    .hide-scrollbar-md {
+      -ms-overflow-style: none; /* IE and Edge */
+      scrollbar-width: none; /* Firefox */
     }
-    #reviews-slider::-webkit-scrollbar-thumb {
-        background-color: #cbd5e1; /* Color gris de la barra */
-        border-radius: 4px;
-    }
-    
-    @media (min-width: 768px) {
-        .hide-scrollbar-md::-webkit-scrollbar {
-            display: none;
-        }
-        .hide-scrollbar-md {
-            -ms-overflow-style: none;  /* IE and Edge */
-            scrollbar-width: none;  /* Firefox */
-        }
-    }
+  }
 
-    /* 
+  /* 
         Intento de cosa rara en servicioos 
         Puede que lo cambie de sitio o lo quite
         Que bien pero no se si es el mejor sitio para ponerlo
     */
-    .parallax-bg {
-        background-size: cover;
-        background-position: center;
-        background-attachment: fixed; /* El secreto del efecto de scroll */
-        position: relative;
-    }
+  .parallax-bg {
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* El secreto del efecto de scroll */
+    position: relative;
+  }
 
-    .glass-content {
-        background-color: rgba(255, 255, 255, 0.50); /* Blanco al 75% para que los textos se lean bien */
-        
-        /*
+  .glass-content {
+    background-color: rgba(
+      255,
+      255,
+      255,
+      0.5
+    ); /* Blanco al 75% para que los textos se lean bien */
+
+    /*
         backdrop-filter: blur(8px);
         -webkit-backdrop-filter: blur(8px); /* Para que funcione en Safari/iPhone */
-        
-        border: 1px solid rgba(255, 255, 255, 0.6);
-        border-radius: 1.5rem;
-        padding: 3rem 1.5rem;
-        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); /* Sombra elegante */
-    }
 
-    @media (min-width: 768px) {
-        .glass-content {
-            padding: 4rem; /* Más aire en pantallas de ordenador */
-        }
-    }
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 1.5rem;
+    padding: 3rem 1.5rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); /* Sombra elegante */
+  }
 
+  @media (min-width: 768px) {
+    .glass-content {
+      padding: 4rem; /* Más aire en pantallas de ordenador */
+    }
+  }
 </style>
 
 <script>
-    // Lógica para que las flechas muevan el carrusel
-    document.addEventListener('DOMContentLoaded', () => {
-        const slider = document.getElementById('reviews-slider');
-        const btnPrev = document.getElementById('btn-prev-review');
-        const btnNext = document.getElementById('btn-next-review');
+  // Lógica para que las flechas muevan el carrusel
+  document.addEventListener("DOMContentLoaded", () => {
+    const slider = document.getElementById("reviews-slider");
+    const btnPrev = document.getElementById("btn-prev-review");
+    const btnNext = document.getElementById("btn-next-review");
 
-        if (slider && btnPrev && btnNext) {
-            // Se desplaza el ancho de una tarjeta (350px) + el gap (24px)
-            const scrollAmount = 374; 
+    if (slider && btnPrev && btnNext) {
+      // Se desplaza el ancho de una tarjeta (350px) + el gap (24px)
+      const scrollAmount = 374;
 
-            btnPrev.addEventListener('click', () => {
-                slider.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
-            });
+      btnPrev.addEventListener("click", () => {
+        slider.scrollBy({ left: -scrollAmount, behavior: "smooth" });
+      });
 
-            btnNext.addEventListener('click', () => {
-                slider.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-            });
-        }
-    });
+      btnNext.addEventListener("click", () => {
+        slider.scrollBy({ left: scrollAmount, behavior: "smooth" });
+      });
+    }
+  });
 </script>
 
 <script>
-  import { track } from '@vercel/analytics';
+  import { track } from "@vercel/analytics";
 
   // Evento para "Pedir Presupuesto" en la Home
-  const btnIndexPresupuesto = document.getElementById('btn-index-presupuesto');
+  const btnIndexPresupuesto = document.getElementById("btn-index-presupuesto");
   if (btnIndexPresupuesto) {
-    btnIndexPresupuesto.addEventListener('click', () => {
-      track('Home_Clic_PedirPresupuesto');
+    btnIndexPresupuesto.addEventListener("click", () => {
+      track("Home_Clic_PedirPresupuesto");
     });
   }
 
   // Evento para "Servicios y Tarifas" en la Home
-  const btnIndexTarifas = document.getElementById('btn-index-tarifas');
+  const btnIndexTarifas = document.getElementById("btn-index-tarifas");
   if (btnIndexTarifas) {
-    btnIndexTarifas.addEventListener('click', () => {
-      track('Home_Clic_ServiciosTarifas');
+    btnIndexTarifas.addEventListener("click", () => {
+      track("Home_Clic_ServiciosTarifas");
     });
   }
 </script>

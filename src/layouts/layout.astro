@@ -22,31 +22,46 @@ const { title, description = defaultDesc } = Astro.props;
 // Generamos la URL Canónica automáticamente leyendo el astro.config.mjs
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
-// Schema JSON-LD Avanzado para Service Area Business (Sin local físico abierto al público)
+// Schema JSON-LD para Negocio con Local Físico (Consistencia NAP para SEO Local)
 const schema = {
   "@context": "https://schema.org",
-  "@type": "HomeAndConstructionBusiness",
-  name: CLIENTE.nombreCompleto,
-  url: Astro.site,
-  logo: "https://arbotal.com/favicon.webp",
-  image: "https://arbotal.com/favicon.webp",
-  description: description,
-  telephone: CLIENTE.telefono,
-  email: CLIENTE.email,
-  priceRange: "$$",
-  areaServed: {
+  "@type": "HomeAndConstructionBusiness", // Categoría aceptada en Schema.org ideal para servicios de jardinería/tala
+  "name": CLIENTE.nombreCompleto,
+  "url": Astro.site,
+  "logo": "https://arbotal.com/favicon.webp",
+  "image": "https://arbotal.com/favicon.webp",
+  "description": description,
+  "telephone": CLIENTE.telefono,
+  "email": CLIENTE.email,
+  "priceRange": "$$",
+  
+  // Dirección estructurada extraída exactamente de la API de Google Maps
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "C. de la Madera, 18, 2ºD",
+    "addressLocality": "Madrid",
+    "addressRegion": "Comunidad de Madrid",
+    "postalCode": "28004",
+    "addressCountry": "ES"
+  },
+
+  // Área que cubren sus servicios a domicilio
+  "areaServed": {
     "@type": "State",
-    name: "Comunidad de Madrid",
+    "name": "Comunidad de Madrid"
   },
-  sameAs: [
-    "https://www.google.com/maps/place/ARBOTAL/@40.4234463,-3.7068845,17z/data=!3m1!4b1!4m6!3m5!1s0x870c1e591d9e7a6d:0xe688b1a2645487ee!8m2!3d40.4234463!4d-3.7043096!16s%2Fg%2F11n565slyv?entry=ttu&g_ep=EgoyMDI2MDYyNC4wIKXMDSoASAFQAw%3D%3D",
+
+  // URL canónica de la ficha de Google Maps extraída del JSON
+  "sameAs": [
+    "https://maps.google.com/?cid=16611722536582154222"
   ],
-  openingHoursSpecification: {
+
+  "openingHoursSpecification": {
     "@type": "OpeningHoursSpecification",
-    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-    opens: "08:00",
-    closes: "21:00",
-  },
+    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    "opens": "08:00",
+    "closes": "21:00"
+  }
 };
 ---
 
