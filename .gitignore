@@ -24,4 +24,4 @@ pnpm-debug.log*
 .idea/
 
 #useless-ai
-.AGENTS.md
+AGENTS.md

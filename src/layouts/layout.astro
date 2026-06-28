@@ -1,39 +1,98 @@
 ---
 // src/layouts/Layout.astro
-import '../styles/global.css';
+import "../styles/global.css";
 
-import Analytics from '@vercel/analytics/astro';
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { CLIENTE } from "../config.ts";
 
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+// @ts-ignore
+import Analytics from "@vercel/analytics/astro";
 
-// En Astro, así definimos los 'props' usando TypeScript
+// Añadimos 'description' a las propiedades
 interface Props {
-    title: string;
+  title: string;
+  description?: string;
 }
 
-const { title } = Astro.props;
+// Si no le pasamos descripción, usará esta por defecto
+const defaultDesc = "Especialistas en poda en altura, tala controlada y gestión de arbolado en Madrid y alrededores. Presupuesto gratuito y sin compromiso.";
+const { title, description = defaultDesc } = Astro.props;
+
+// Generamos la URL Canónica automáticamente leyendo el astro.config.mjs
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+
+// Schema JSON-LD Avanzado para Service Area Business (Sin local físico abierto al público)
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  name: CLIENTE.nombreCompleto,
+  url: Astro.site,
+  logo: "https://arbotal.com/favicon.webp",
+  image: "https://arbotal.com/favicon.webp",
+  description: description,
+  telephone: CLIENTE.telefono,
+  email: CLIENTE.email,
+  priceRange: "$$",
+  areaServed: {
+    "@type": "State",
+    name: "Comunidad de Madrid",
+  },
+  sameAs: [
+    "https://www.google.com/maps/place/ARBOTAL/@40.4234463,-3.7068845,17z/data=!3m1!4b1!4m6!3m5!1s0x870c1e591d9e7a6d:0xe688b1a2645487ee!8m2!3d40.4234463!4d-3.7043096!16s%2Fg%2F11n565slyv?entry=ttu&g_ep=EgoyMDI2MDYyNC4wIKXMDSoASAFQAw%3D%3D",
+  ],
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    opens: "08:00",
+    closes: "21:00",
+  },
+};
 ---
 
 <!doctype html>
 <html lang="es" class="scroll-smooth">
-    <head>
-        <meta charset="utf-8" />
-        <link rel="icon" type="image/webp" href="/favicon.webp" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="generator" content={Astro.generator} />
-        <title>{title}</title>
-    </head>
-    <body class="flex flex-col min-h-screen">
-        <Header />
-        
-        <main class="flex-grow">
-            <slot />
-        </main>
-        
-        <Footer />
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-        <Analytics />
+    <meta name="theme-color" content="#C56C39" />
 
-    </body>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={CLIENTE.nombre} />
+    <meta name="robots" content="index, follow" />
+
+    <link rel="canonical" href={canonicalURL} />
+
+    <link rel="icon" type="image/webp" href="/favicon.webp" />
+    <link rel="apple-touch-icon" href="/favicon.webp" />
+
+    <meta name="generator" content={Astro.generator} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="https://arbotal.com/favicon.webp" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:url" content={canonicalURL} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="https://arbotal.com/favicon.webp" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body class="flex flex-col min-h-screen">
+    <Header />
+
+    <main class="flex-grow">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <Analytics />
+  </body>
 </html>

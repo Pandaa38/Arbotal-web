@@ -1,52 +1,30 @@
 # Pagina Web de arbotal
 
 ### Pagina actual : https://arbotal.com/
+### place id : ChIJbXqeHVkeDIcR7odUZKKxiOY
 
-## datos wordpress
-correo = 
-contraseña = 
-
-## place id
-ChIJbXqeHVkeDIcR7odUZKKxiOY
-
-## Deployment
- - Vercel [vercel_url]
- - Cloudfare pages [cp_url]
- - Netify (peor opcion) [net_url]
+## Resumen pagina y objetivos
+Pagina web para empresa Arbotal, ya en alojada en Vercel con dominio. Arbotal es una empresa de tala y poda en altura que se especializa en madrid con la opcion de desplazamiento a otras partes de españa. La pagina web tiene una pagina de inicio index.astro y una pagina separada para cada aspecto, cuenta con un formulario de contacto asi como otros metodos ya sea por telefono o whatsapp, el objetivo actual es mejorar el SEO local en madrid (madrid al completo).
 
 ## Añadir
- - Google analitics (posiblemente en siguiente version despues de deploy con dominio)
- - paginas de asuntos legales (privacidad)
-   - Aviso Legal (igual haga lo que haga)
-   - Politica Privacidad (cambia un poco si analitics)
-   - Politica cookies (cambia mucho si analitics)
- - Subir los dos videos de antes y despues a yt y poner link con click y video dentro de la web
-
-## Pedir a Gerad para config.ts y .env
- - Config.ts:
-    - Nif empresa
-    - Telefono
-    - correo empresa o suyo
-    - horario atencion
- - .env:
-    - WEB3FORMS_KEY (cero que no necesario)
+ - Mejora de codigo (mejorar clean code)
+ - SEO local
+ - Optimización de fotos
+ - Analisis (ya en vercel basico sin eventos):
+    - Umami Analytics
+    - Google analitics
+        - actualizar paginas legales
+ - Pagina blogs
 
 ## Fotos a pedir
- - Video o foto entrada, a eleccion de gerad
- - foto tocon
- - foto tala
- - foto poda
- - Foto gerad ropa trabajo o equipo de trabajo (comapañeros)
- - NO SE SI ICONO SVG O FOTO
-    - Apeo controlado
-    - Libre
-- Posibilidad de eliminar columna tipo caida (con los colores queda claro <creo>)
+- Posibilidad de eliminar columna tipo caida (con los colores queda claro creo)
 - Fotos galeria (no se si añadirla)
 - Me gustan svg iconos confianza, añadir otra tarjeta (habrá 4) depende si encuentro svg bueno
 
 ## Necesidades
  - SEO
  - Calculador de tarifas
+ - Contatanos
  - Presentacion mediante fotos (comienzo de pagina)
  - Estructura mediante carpetas por barra superior
 

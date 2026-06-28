@@ -75,7 +75,10 @@ const reseñasPorDefecto = [
 const reseñasMostrar = reviews.length > 0 ? reviews : reseñasPorDefecto;
 ---
 
-<Layout title={`${CLIENTE.nombre} - Expertos en Poda en Madrid`}>
+<Layout
+    title={`${CLIENTE.nombre} - Expertos en Poda en Madrid`}
+    description="Empresa de poda en altura, tala controlada y gestión de arbolado en Madrid y alrededores. Presupuesto gratuito y atención rápida."
+>
     <main>
         <section id="inicio" class="hero-section text-center px-4" style={`background-image: url('${fondoInicio.src}');`}>
             {/*

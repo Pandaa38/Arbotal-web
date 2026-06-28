@@ -4,16 +4,16 @@
 export const CLIENTE = {
     nombre: 'Arbotal',
     nombreCompleto: 'Podas y Talas ARBOTAL',
-    telefono: '34696695747',
+    telefono: '+34696695747',
     telefonoVisual: '+34 696 69 57 47',
     email: 'podasarbotal@gmail.com',
     nif: '06615584W',
     direccion: 'C. de la Madera, 18, Centro, 28004 Madrid',
-    horario: 'Lunes a Viernes de 9:00 a 18:00',
-    redesSociales: {
-        instagram: 'https://instagram.com/arbotal',
-        facebook: 'https://facebook.com/arbotal',
-    },
+    horario: 'Lunes a Sabado de 8:00 a 21:00',
+    //redesSociales: {
+    //    instagram: 'https://instagram.com/arbotal',
+    //    facebook: 'https://facebook.com/arbotal',
+    //},
     textoMensajeWhatsApp: 'Hola Arbotal, me gustaría saber más sobre sus servicios. Gracias.'
 }
 
