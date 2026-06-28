@@ -21,7 +21,7 @@ Pagina web para empresa Arbotal, ya en alojada en Vercel con dominio. Arbotal es
  - ficha de Google My Business sí muestra una dirección
  - pedir "pureServiceAreaBusiness": true y no dir exacta (AltaPoda)
  - http a https
- - Cambiar nombre a Podas y Tlas Arbotal
+ - Cambiar nombre a Podas y Talas Arbotal
 
 ## Fotos a pedir
 - Posibilidad de eliminar columna tipo caida (con los colores queda claro creo)
