@@ -28,7 +28,12 @@ const PLACE_ID = import.meta.env.MAPS_ID;
 let reviews = [];
 try {
   const url = `https://maps.googleapis.com/maps/api/place/details/json?place_id=${PLACE_ID}&fields=reviews&language=es&key=${API_KEY}`;
-
+  console.log("URL de Google Places:", url);
+  // Diagnóstico temporal en el build
+  console.log("=== COMPROBACIÓN DE VARIABLES ===");
+  console.log("¿Existe GOOGLE_API_KEY?:", Boolean(API_KEY));
+  console.log("¿Existe MAPS_ID?:", Boolean(PLACE_ID));
+  console.log("=================================");
   if (API_KEY && PLACE_ID) {
     const response = await fetch(url);
     const data = await response.json();
