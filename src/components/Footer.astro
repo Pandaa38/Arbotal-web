@@ -1,10 +1,10 @@
 ---
-import GithubIcon from './icons/GithubIcon.astro';
-import LinkedinIcon from './icons/LinkedinIcon.astro';
-import GmailIcon from './icons/GmailIcon.astro';
-import LoveIcon from './icons/love.astro';
+import GithubIcon from "./icons/GithubIcon.astro";
+import LinkedinIcon from "./icons/LinkedinIcon.astro";
+import GmailIcon from "./icons/GmailIcon.astro";
+import LoveIcon from "./icons/love.astro";
 
-import { CREADOR, CLIENTE } from '../config';
+import { CREADOR, CLIENTE } from "../config";
 
 const currentYear = new Date().getFullYear();
 ---
@@ -12,9 +12,11 @@ const currentYear = new Date().getFullYear();
 <footer class="footer-bg">
   <div class="footer-container">
     <div class="footer-layout">
-      
       <div class="legal-section">
-        <p>&copy; {currentYear} {CLIENTE.nombre}. Todos los derechos reservados.</p>
+        <p>
+          &copy; {currentYear}
+          {CLIENTE.nombre}. Todos los derechos reservados.
+        </p>
         <div class="legal-links">
           <a href="/legal/aviso-legal">Aviso Legal</a>
           <a href="/legal/politica-privacidad">Política de Privacidad</a>
@@ -24,30 +26,42 @@ const currentYear = new Date().getFullYear();
 
       <div class="creator-section">
         <p class="creator-text">
-          Creado con <LoveIcon class="w-5 h-5 inline-block mx-1" /> por {CREADOR.nombre}
+          Creado con <LoveIcon class="w-5 h-5 inline-block mx-1" /> por {
+            CREADOR.nombre
+          }
         </p>
         <div class="social-links">
-          <a href={CREADOR.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <a
+            href={CREADOR.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+          >
             <GithubIcon class="social-icon" />
           </a>
-          <a href={CREADOR.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <a
+            href={CREADOR.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+          >
             <LinkedinIcon class="social-icon" />
           </a>
-          <a href={`mailto:${CREADOR.email}`} class="email-link" aria-label="Email">
+          <a
+            href={`mailto:${CREADOR.email}`}
+            class="email-link"
+            aria-label="Email"
+          >
             <GmailIcon class="social-icon" />
             {CREADOR.email}
           </a>
         </div>
       </div>
-
     </div>
   </div>
 </footer>
 
 <style>
-  /* =========================================
-     CONTENEDORES PRINCIPALES
-     ========================================= */
   .footer-bg {
     background-color: #111827; /* Tailwind gray-900 */
     color: #ffffff;
@@ -70,17 +84,21 @@ const currentYear = new Date().getFullYear();
     gap: 1.5rem;
   }
 
-  /* =========================================
-     SECCIONES Y ALINEACIÓN (Desktop md)
-     ========================================= */
   @media (min-width: 768px) {
-    .footer-container { padding: 0 2rem; }
-    .footer-layout { flex-direction: row; }
-    .legal-section { align-items: flex-start; }
-    .creator-section { align-items: flex-end; }
+    .footer-container {
+      padding: 0 2rem;
+    }
+    .footer-layout {
+      flex-direction: row;
+    }
+    .legal-section {
+      align-items: flex-start;
+    }
+    .creator-section {
+      align-items: flex-end;
+    }
   }
 
-  /* Sección Legal */
   .legal-section {
     display: flex;
     flex-direction: column;
@@ -118,14 +136,14 @@ const currentYear = new Date().getFullYear();
   /* =========================================
      ENLACES E ICONOS (DRY - No repetir código)
      ========================================= */
-  
+
   /* Todos los enlaces del footer comparten este estilo y animación */
   a {
     color: #9ca3af; /* gray-400 */
     transition: color 0.3s ease;
     text-decoration: none;
   }
-  
+
   a:hover {
     color: #ffffff;
   }

@@ -1,10 +1,10 @@
 ---
-import Layout from '../layouts/layout.astro';
-import WhatsAppIcon from '../components/icons/WhatsAppIcon.astro';
-import { CLIENTE } from '../config.ts';
+import Layout from "../layouts/layout.astro";
+import WhatsAppIcon from "../components/icons/WhatsAppIcon.astro";
+import { CLIENTE } from "../config.ts";
 
-import InstagramIcon from '../components/icons/InstagramIcon.astro';
-import FacebookIcon from '../components/icons/FacebookIcon.astro';
+import InstagramIcon from "../components/icons/InstagramIcon.astro";
+import FacebookIcon from "../components/icons/FacebookIcon.astro";
 
 const web3formsKey = import.meta.env.WEB3FORMS_KEY;
 ---
@@ -14,28 +14,37 @@ const web3formsKey = import.meta.env.WEB3FORMS_KEY;
   description="Pide presupuesto de poda o tala en Madrid por formulario, WhatsApp o teléfono. Respuesta rápida y sin compromiso."
 >
   <main class="page-wrapper">
-    
     <h1>Hablemos de tus árboles</h1>
     <p class="text-body mt-4 max-w-2xl">
-      ¿Necesitas un presupuesto para poda o tala en la 
-      <strong>Comunidad de Madrid</strong> o en tu <strong>municipio</strong>? <br>
-      Rellena el formulario, escríbenos por WhatsApp o llámanos directamente. 
-      Te responderemos lo antes posible.
+      ¿Necesitas un presupuesto para poda o tala en la
+      <strong>Comunidad de Madrid</strong> o en tu <strong>municipio</strong>? <br
+      />
+      Rellena el formulario, escríbenos por WhatsApp o llámanos directamente. Te responderemos
+      lo antes posible.
     </p>
 
     <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20">
-      
       <div class="contact-info">
         <h2>Información directa</h2>
-        
+
         <div class="info-card">
           <strong>Teléfono y WhatsApp</strong>
-          <a id="btn-llamar" href={`tel:${CLIENTE.telefono}`} class="text-blue-600 hover:underline flex items-center gap-2">
+          <a
+            id="btn-llamar"
+            href={`tel:${CLIENTE.telefono}`}
+            class="text-blue-600 hover:underline flex items-center gap-2"
+          >
             {CLIENTE.telefonoVisual}
           </a>
 
           {/* <p>{CLIENTE.telefonoVisual}</p>*/}
-          <a id="btn-whatsapp" href={`https://wa.me/${CLIENTE.telefono}?text=${encodeURIComponent(CLIENTE.textoMensajeWhatsApp)}`} target="_blank" rel="noopener noreferrer" class="wa-btn">
+          <a
+            id="btn-whatsapp"
+            href={`https://wa.me/${CLIENTE.telefono}?text=${encodeURIComponent(CLIENTE.textoMensajeWhatsApp)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="wa-btn"
+          >
             <WhatsAppIcon class="w-6 h-6" />
             Escríbenos por WhatsApp
           </a>
@@ -43,14 +52,16 @@ const web3formsKey = import.meta.env.WEB3FORMS_KEY;
 
         <div class="info-card">
           <strong>Correo Electrónico</strong>
-          <p>{CLIENTE.email}</p> </div>
+          <p>{CLIENTE.email}</p>
+        </div>
 
         <div class="info-card">
           <strong>Horario de atención</strong>
           <p>{CLIENTE.horario}</p>
         </div>
 
-        {/*
+        {
+          /*
         <div class="info-card">
           <strong>Estate atento a nuestras redes sociales</strong>
             <a href={CLIENTE.redesSociales.instagram} target="_blank" class="text-rose-600 hover:underline flex items-center gap-2">
@@ -66,41 +77,93 @@ const web3formsKey = import.meta.env.WEB3FORMS_KEY;
           <p>{CLIENTE.redesSociales.facebook}</p>
           
         </div>
-        */}
+        */
+        }
       </div>
 
       <div class="form-container">
         <h2 class="!mt-0">Envíanos un mensaje</h2>
-        
-        <form id="form-contacto" action="https://api.web3forms.com/submit" method="POST" enctype="multipart/form-data" class="contact-form">
-          
-          <input type="hidden" name="access_key" value={web3formsKey}>
-          <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+
+        <form
+          id="form-contacto"
+          action="https://api.web3forms.com/submit"
+          method="POST"
+          enctype="multipart/form-data"
+          class="contact-form"
+        >
+          <input type="hidden" name="access_key" value={web3formsKey} />
+          <input
+            type="checkbox"
+            name="botcheck"
+            class="hidden"
+            style="display: none;"
+          />
 
           <div class="form-group">
             <label for="nombre" class="form-label">Nombre completo *</label>
-            <input type="text" id="nombre" name="nombre" class="form-input" required placeholder="Ej: Juan Pérez">
+            <input
+              type="text"
+              id="nombre"
+              name="nombre"
+              class="form-input"
+              required
+              placeholder="Ej: Juan Pérez"
+            />
           </div>
 
           <div class="form-group">
             <label for="telefono" class="form-label">Teléfono móvil *</label>
-            <input type="tel" id="telefono" name="telefono" class="form-input" required placeholder="Ej: 600 000 000">
+            <input
+              type="tel"
+              id="telefono"
+              name="telefono"
+              class="form-input"
+              required
+              placeholder="Ej: 600 000 000"
+            />
           </div>
 
           <div class="form-group">
             <label for="email" class="form-label">Correo electrónico *</label>
-            <input type="email" id="email" name="email" class="form-input" required placeholder="Ej: juan@correo.com">
+            <input
+              type="email"
+              id="email"
+              name="email"
+              class="form-input"
+              required
+              placeholder="Ej: juan@correo.com"
+            />
           </div>
 
           <div class="form-group">
-            <label for="mensaje" class="form-label">¿En qué podemos ayudarte? *</label>
-            <textarea id="mensaje" name="mensaje" rows="4" class="form-input" required placeholder="Describe el trabajo (ej. Poda de un pino de 15m...)"></textarea>
+            <label for="mensaje" class="form-label"
+              >¿En qué podemos ayudarte? *</label
+            >
+            <textarea
+              id="mensaje"
+              name="mensaje"
+              rows="4"
+              class="form-input"
+              required
+              placeholder="Describe el trabajo (ej. Poda de un pino de 15m...)"
+            ></textarea>
           </div>
 
           <div class="form-group">
-            <label for="adjunto" class="form-label">Adjuntar foto del árbol (Opcional)</label>
-            <input type="file" id="adjunto" name="adjunto" accept="image/png, image/jpeg, image/webp" class="form-file">
-            <p class="text-xs text-slate-500 mt-1">Sube una foto clara del árbol para agilizar el presupuesto (Máx. 5MB).</p>
+            <label for="adjunto" class="form-label"
+              >Adjuntar foto del árbol (Opcional)</label
+            >
+            <input
+              type="file"
+              id="adjunto"
+              name="adjunto"
+              accept="image/png, image/jpeg, image/webp"
+              class="form-file"
+            />
+            <p class="text-xs text-slate-500 mt-1">
+              Sube una foto clara del árbol para agilizar el presupuesto (Máx.
+              5MB).
+            </p>
           </div>
 
           <button type="submit" class="submit-btn">
@@ -108,15 +171,11 @@ const web3formsKey = import.meta.env.WEB3FORMS_KEY;
           </button>
         </form>
       </div>
-
     </div>
   </main>
 </Layout>
 
 <style>
-  /* =========================================
-     TARJETAS DE INFORMACIÓN (Izquierda)
-     ========================================= */
   .info-card {
     background-color: white;
     padding: 1.5rem;
@@ -126,7 +185,6 @@ const web3formsKey = import.meta.env.WEB3FORMS_KEY;
     margin-top: 1.5rem;
   }
 
-  
   .info-card strong {
     display: block;
     color: #0f172a;
@@ -135,22 +193,23 @@ const web3formsKey = import.meta.env.WEB3FORMS_KEY;
   }
 
   .info-card p {
-    color: #475569; /* text-slate-600 */
+    color: #475569;
     font-size: 1rem;
   }
 
-  /* El botón de WhatsApp usa su color de marca oficial */
   .wa-btn {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    background-color: #25D366; 
+    background-color: #25d366;
     color: white;
     font-weight: 700;
     padding: 0.75rem 1.5rem;
     border-radius: 9999px;
     text-decoration: none;
-    transition: background-color 0.3s ease, transform 0.3s ease;
+    transition:
+      background-color 0.3s ease,
+      transform 0.3s ease;
     margin-top: 1rem;
   }
 
@@ -159,9 +218,6 @@ const web3formsKey = import.meta.env.WEB3FORMS_KEY;
     transform: translateY(-2px);
   }
 
-  /* =========================================
-     FORMULARIO (Derecha)
-     ========================================= */
   .form-container {
     background-color: white;
     padding: 2.5rem 2rem;
@@ -173,7 +229,7 @@ const web3formsKey = import.meta.env.WEB3FORMS_KEY;
   .contact-form {
     display: flex;
     flex-direction: column;
-    gap: 1.25rem; /* Espacio entre campos */
+    gap: 1.25rem;
     margin-top: 1.5rem;
   }
 
@@ -200,22 +256,20 @@ const web3formsKey = import.meta.env.WEB3FORMS_KEY;
     transition: all 0.3s ease;
   }
 
-  /* Cuando el usuario hace clic en el input para escribir */
   .form-input:focus {
     outline: none;
-    border-color: #C56C39; /* Tu naranja Arbotal */
+    border-color: #c56c39;
     background-color: white;
-    box-shadow: 0 0 0 4px rgba(197, 108, 57, 0.15); /* Resplandor naranja */
+    box-shadow: 0 0 0 4px rgba(197, 108, 57, 0.15);
   }
 
-  /* Botón de envío alineado con el diseño premium de tu Header */
   .submit-btn {
-    background-color: #C56C39;
+    background-color: #c56c39;
     color: white;
     padding: 1rem 2rem;
     border-radius: 9999px;
     font-weight: bold;
-    border: 2px solid #C56C39;
+    border: 2px solid #c56c39;
     cursor: pointer;
     margin-top: 0.5rem;
     transition: all 0.3s ease;
@@ -224,43 +278,40 @@ const web3formsKey = import.meta.env.WEB3FORMS_KEY;
   }
 
   .submit-btn:hover {
-    background-color: #A65B2F;
-    border-color: #A65B2F;
+    background-color: #a65b2f;
+    border-color: #a65b2f;
     transform: translateY(-2px);
     box-shadow: 0 4px 15px rgba(197, 108, 57, 0.4);
   }
 
   .social-icon {
-    width: 2rem; /* h-8 */
-    height: 2rem; /* h-8 */
+    width: 2rem;
+    height: 2rem;
     padding-bottom: 0.25rem;
   }
 </style>
 
 <script>
-  import { track } from '@vercel/analytics';
+  import { track } from "@vercel/analytics";
 
-  // Evento para cuando hacen clic en WhatsApp
-  const btnWhatsapp = document.getElementById('btn-whatsapp');
+  const btnWhatsapp = document.getElementById("btn-whatsapp");
   if (btnWhatsapp) {
-    btnWhatsapp.addEventListener('click', () => {
-      track('Contacto_WhatsApp_Clic');
+    btnWhatsapp.addEventListener("click", () => {
+      track("Contacto_WhatsApp_Clic");
     });
   }
 
-  // Evento para cuando hacen clic en Llamar
-  const btnLlamar = document.getElementById('btn-llamar');
+  const btnLlamar = document.getElementById("btn-llamar");
   if (btnLlamar) {
-    btnLlamar.addEventListener('click', () => {
-      track('Contacto_Telefono_Clic');
+    btnLlamar.addEventListener("click", () => {
+      track("Contacto_Telefono_Clic");
     });
   }
 
-  // Evento para cuando envían el formulario web
-  const formContacto = document.getElementById('form-contacto');
+  const formContacto = document.getElementById("form-contacto");
   if (formContacto) {
-    formContacto.addEventListener('submit', () => {
-      track('Formulario_Presupuesto_Enviado');
+    formContacto.addEventListener("submit", () => {
+      track("Formulario_Presupuesto_Enviado");
     });
   }
 </script>

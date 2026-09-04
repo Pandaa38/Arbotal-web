@@ -34,7 +34,6 @@ try {
     const data = await response.json();
 
     if (data.result && data.result.reviews) {
-      // Cogemos las 3 mejores reseñas (de 4 o 5 estrellas)
       reviews = data.result.reviews
         .filter((r: any) => r.rating >= 4)
         .slice(0, 5);
@@ -44,7 +43,6 @@ try {
   console.error("Error cargando reseñas de Google:", error);
 }
 
-// 3. Fallback estático
 const reseñasPorDefecto = [
   {
     author_name: "Lucia C.",
@@ -76,7 +74,6 @@ const reseñasPorDefecto = [
   },
 ];
 
-// Si Google falla o aún no detecta las variables, usa las de defecto
 const reseñasMostrar = reviews.length > 0 ? reviews : reseñasPorDefecto;
 ---
 
@@ -490,16 +487,15 @@ const reseñasMostrar = reviews.length > 0 ? reviews : reseñasPorDefecto;
     }
   }
 
-  /* Mostrar barra de desplazamiento SOLO en móvil para los testimonios */
   #reviews-slider::-webkit-scrollbar {
     height: 6px;
   }
   #reviews-slider::-webkit-scrollbar-track {
-    background: #f1f5f9; /* Color de fondo muy suave */
+    background: #f1f5f9;
     border-radius: 4px;
   }
   #reviews-slider::-webkit-scrollbar-thumb {
-    background-color: #cbd5e1; /* Color gris de la barra */
+    background-color: #cbd5e1;
     border-radius: 4px;
   }
 
@@ -508,57 +504,44 @@ const reseñasMostrar = reviews.length > 0 ? reviews : reseñasPorDefecto;
       display: none;
     }
     .hide-scrollbar-md {
-      -ms-overflow-style: none; /* IE and Edge */
-      scrollbar-width: none; /* Firefox */
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
   }
 
-  /* 
-        Intento de cosa rara en servicioos 
-        Puede que lo cambie de sitio o lo quite
-        Que bien pero no se si es el mejor sitio para ponerlo
-    */
   .parallax-bg {
     background-size: cover;
     background-position: center;
-    background-attachment: fixed; /* El secreto del efecto de scroll */
+    background-attachment: fixed;
     position: relative;
   }
 
   .glass-content {
-    background-color: rgba(
-      255,
-      255,
-      255,
-      0.5
-    ); /* Blanco al 75% para que los textos se lean bien */
+    background-color: rgba(255, 255, 255, 0.5);
 
-    /*
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px); /* Para que funcione en Safari/iPhone */
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
 
     border: 1px solid rgba(255, 255, 255, 0.6);
     border-radius: 1.5rem;
     padding: 3rem 1.5rem;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); /* Sombra elegante */
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
   }
 
   @media (min-width: 768px) {
     .glass-content {
-      padding: 4rem; /* Más aire en pantallas de ordenador */
+      padding: 4rem;
     }
   }
 </style>
 
 <script>
-  // Lógica para que las flechas muevan el carrusel
   document.addEventListener("DOMContentLoaded", () => {
     const slider = document.getElementById("reviews-slider");
     const btnPrev = document.getElementById("btn-prev-review");
     const btnNext = document.getElementById("btn-next-review");
 
     if (slider && btnPrev && btnNext) {
-      // Se desplaza el ancho de una tarjeta (350px) + el gap (24px)
       const scrollAmount = 374;
 
       btnPrev.addEventListener("click", () => {
@@ -575,7 +558,6 @@ const reseñasMostrar = reviews.length > 0 ? reviews : reseñasPorDefecto;
 <script>
   import { track } from "@vercel/analytics";
 
-  // Evento para "Pedir Presupuesto" en la Home
   const btnIndexPresupuesto = document.getElementById("btn-index-presupuesto");
   if (btnIndexPresupuesto) {
     btnIndexPresupuesto.addEventListener("click", () => {
@@ -583,7 +565,6 @@ const reseñasMostrar = reviews.length > 0 ? reviews : reseñasPorDefecto;
     });
   }
 
-  // Evento para "Servicios y Tarifas" en la Home
   const btnIndexTarifas = document.getElementById("btn-index-tarifas");
   if (btnIndexTarifas) {
     btnIndexTarifas.addEventListener("click", () => {

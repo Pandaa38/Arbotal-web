@@ -7,42 +7,75 @@ const currentPath = Astro.url.pathname;
 ---
 
 <header class="header-container">
-  
   <a href="/" class="logo">
-    <Image 
+    <Image
       src={logo}
-      alt={`Logo de ${CLIENTE.nombre}`} 
-      width={40} 
-      height={40} 
+      alt={`Logo de ${CLIENTE.nombre}`}
+      width={40}
+      height={40}
       class="inline-block mr-2"
     />
     {CLIENTE.nombre}
   </a>
 
-  <!-- Botón de Hamburguesa -->
   <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menú">
-    <svg class="hamburger-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+    <svg
+      class="hamburger-icon"
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 24 24"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M4 6h16M4 12h16M4 18h16"></path>
     </svg>
-    <svg class="close-icon is-hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+    <svg
+      class="close-icon is-hidden"
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 24 24"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M6 18L18 6M6 6l12 12"></path>
     </svg>
   </button>
 
   <nav id="nav-menu" class="nav-menu">
-    <a href="/" class={`nav-link text-xl md:text-lg ${currentPath === '/' ? 'active' : ''}`}>Inicio</a>
-    <a id="btn-nav-servicios" href="/servicios" class={`nav-link text-xl md:text-lg ${currentPath.startsWith('/servicios') ? 'active' : ''}`}>Servicios</a>
-    <a href="/galeria" class={`nav-link text-xl md:text-lg ${currentPath.startsWith('/galeria') ? 'active' : ''}`}>Galería</a>
-    <a href="/nosotros" class={`nav-link text-xl md:text-lg ${currentPath.startsWith('/nosotros') ? 'active' : ''}`}>Sobre nosotros</a>
-    <a id="btn-nav-contacto" href="/contacto" class="btn-contacto text-xl md:text-lg">CONTÁCTANOS</a>
+    <a
+      href="/"
+      class={`nav-link text-xl md:text-lg ${currentPath === "/" ? "active" : ""}`}
+      >Inicio</a
+    >
+    <a
+      id="btn-nav-servicios"
+      href="/servicios"
+      class={`nav-link text-xl md:text-lg ${currentPath.startsWith("/servicios") ? "active" : ""}`}
+      >Servicios</a
+    >
+    <a
+      href="/galeria"
+      class={`nav-link text-xl md:text-lg ${currentPath.startsWith("/galeria") ? "active" : ""}`}
+      >Galería</a
+    >
+    <a
+      href="/nosotros"
+      class={`nav-link text-xl md:text-lg ${currentPath.startsWith("/nosotros") ? "active" : ""}`}
+      >Sobre nosotros</a
+    >
+    <a
+      id="btn-nav-contacto"
+      href="/contacto"
+      class="btn-contacto text-xl md:text-lg">CONTÁCTANOS</a
+    >
   </nav>
-
 </header>
 
 <style>
-  /* =========================================
-     ESTRUCTURA BASE 
-     ========================================= */
   .header-container {
     position: absolute;
     top: 0;
@@ -57,19 +90,16 @@ const currentPath = Astro.url.pathname;
 
   .logo {
     font-size: 1.875rem;
-    font-weight: 800;    
-    color: white;        
-    letter-spacing: -0.025em; 
+    font-weight: 800;
+    color: white;
+    letter-spacing: -0.025em;
     text-decoration: none;
     text-transform: uppercase;
     display: flex;
     align-items: center;
-    z-index: 60; /* Para que quede por encima del menú móvil */
+    z-index: 60;
   }
 
-  /* =========================================
-     BOTÓN HAMBURGUESA (Solo Móvil)
-     ========================================= */
   .menu-toggle {
     display: flex;
     align-items: center;
@@ -80,8 +110,8 @@ const currentPath = Astro.url.pathname;
     border: none;
     color: white;
     cursor: pointer;
-    z-index: 60; /* Por encima del menú abierto */
-    position: relative; /* ensure it stays clickable */
+    z-index: 60;
+    position: relative;
     width: 40px;
     height: 40px;
     padding: 0;
@@ -90,7 +120,7 @@ const currentPath = Astro.url.pathname;
   .menu-toggle svg {
     width: 2rem;
     height: 2rem;
-    stroke: white; /* Color blanco forzado e independiente del contexto */
+    stroke: white;
     display: block;
   }
 
@@ -98,11 +128,7 @@ const currentPath = Astro.url.pathname;
     display: none !important;
   }
 
-  /* =========================================
-     MENÚ DE NAVEGACIÓN
-     ========================================= */
   .nav-menu {
-    /* Diseño móvil (oculto por defecto o fuera de pantalla) */
     position: fixed;
     top: 0;
     left: 0;
@@ -114,24 +140,22 @@ const currentPath = Astro.url.pathname;
     justify-content: center;
     align-items: center;
     gap: 2rem;
-    transform: translateY(-100%); /* Oculto arriba */
+    transform: translateY(-100%);
     transition: transform 0.3s ease-in-out;
     z-index: 55;
   }
 
-  /* Clase que añade JS para mostrar el menú en móvil */
   .nav-menu.open {
     transform: translateY(0);
   }
 
   .nav-link {
     display: inline-block;
-    position: relative; 
-    color: rgba(255, 255, 255, 0.9); 
+    position: relative;
+    color: rgba(255, 255, 255, 0.9);
     font-weight: 500;
-    /*font-size: 1.25rem;*/ /* Letra un poco más grande en móvil */                
     text-decoration: none;
-    padding-bottom: 0.35rem; 
+    padding-bottom: 0.35rem;
     transition: color 0.3s ease;
   }
 
@@ -141,14 +165,14 @@ const currentPath = Astro.url.pathname;
   }
 
   .nav-link::after {
-    content: '';
+    content: "";
     position: absolute;
     bottom: 0;
     left: 0;
     width: 0%;
     height: 2px;
-    background-color: #C56C39; 
-    transition: width 0.3s ease-in-out; 
+    background-color: #c56c39;
+    transition: width 0.3s ease-in-out;
   }
 
   .nav-link:hover::after,
@@ -157,58 +181,51 @@ const currentPath = Astro.url.pathname;
   }
 
   .btn-contacto {
-    background-color: #C56C39; 
+    background-color: #c56c39;
     color: white;
-    border-radius: 9999px; 
+    border-radius: 9999px;
     font-weight: bold;
     transition: all 0.3s ease;
     text-decoration: none;
-    border: 2px solid #C56C39; 
+    border: 2px solid #c56c39;
     padding: 0.75rem 2rem;
-    /*font-size: 1.1rem;*/
     margin-top: 1rem;
   }
 
   .btn-contacto:hover {
-    background-color: #A65B2F; 
-    border-color: #A65B2F;
-    transform: translateY(-2px); 
-    box-shadow: 0 4px 15px rgba(197, 108, 57, 0.4); 
+    background-color: #a65b2f;
+    border-color: #a65b2f;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(197, 108, 57, 0.4);
   }
 
-  /* =========================================
-     ADAPTACIÓN DE ESCRITORIO (PC)
-     ========================================= */
   @media (min-width: 768px) {
     .header-container {
-      padding: 1.5rem 4rem; 
+      padding: 1.5rem 4rem;
     }
 
     .menu-toggle {
-      display: none; /* Ocultamos la hamburguesa en PC */
+      display: none;
     }
     .menu-toggle {
-      outline: 2px solid red; /* Solo para pruebas, bórralo luego */
+      outline: 2px solid red;
     }
 
     .nav-menu {
-      /* Restauramos el estilo original en PC */
       position: static;
       height: auto;
       width: auto;
       background-color: transparent;
       flex-direction: row;
-      transform: none; /* Quitamos el efecto de ocultar */
-      gap: 2.5rem; 
+      transform: none;
+      gap: 2.5rem;
     }
 
     .nav-link {
-      /*font-size: 1rem;*/ /* Tamaño normal en PC */
     }
 
     .btn-contacto {
       padding: 0.625rem 2rem;
-      {/*font-size: 1rem;*/}
       margin-top: 0;
       margin-left: 1rem;
     }
@@ -217,52 +234,45 @@ const currentPath = Astro.url.pathname;
 
 <script>
   function initMenu() {
-    const menuToggle = document.getElementById('menu-toggle');
-    const navMenu = document.getElementById('nav-menu');
+    const menuToggle = document.getElementById("menu-toggle");
+    const navMenu = document.getElementById("nav-menu");
 
-    // 1. Verificamos que ambos existan y que menuToggle tenga un padre
     if (!menuToggle || !navMenu || !menuToggle.parentNode) return;
 
-    // 2. Clonamos y forzamos el tipo a HTMLElement para usar querySelector
     const newMenuToggle = menuToggle.cloneNode(true) as HTMLElement;
-    
-    // Reemplazamos en el DOM
+
     menuToggle.parentNode.replaceChild(newMenuToggle, menuToggle);
 
-    // 3. Ahora podemos buscar los iconos sin errores
-    const hamburgerIcon = newMenuToggle.querySelector('.hamburger-icon');
-    const closeIcon = newMenuToggle.querySelector('.close-icon');
+    const hamburgerIcon = newMenuToggle.querySelector(".hamburger-icon");
+    const closeIcon = newMenuToggle.querySelector(".close-icon");
 
-    newMenuToggle.addEventListener('click', () => {
-      navMenu.classList.toggle('open');
-      
-      // Usamos el encadenamiento opcional (?) por si acaso
-      hamburgerIcon?.classList.toggle('is-hidden');
-      closeIcon?.classList.toggle('is-hidden');
+    newMenuToggle.addEventListener("click", () => {
+      navMenu.classList.toggle("open");
+
+      hamburgerIcon?.classList.toggle("is-hidden");
+      closeIcon?.classList.toggle("is-hidden");
     });
   }
 
-  // Inicialización
   initMenu();
-  document.addEventListener('astro:page-load', initMenu);
+  document.addEventListener("astro:page-load", initMenu);
 </script>
 
 <script>
-  import { track } from '@vercel/analytics';
+  // DA LO MISMO HAY QUE PAGAR PA ESTO (CAMBIAR EN EL FUTURO A GOOGLE ANALYTICS)
+  import { track } from "@vercel/analytics";
 
-  // Evento para "Servicios" en el Header
-  const btnNavServicios = document.getElementById('btn-nav-servicios');
+  const btnNavServicios = document.getElementById("btn-nav-servicios");
   if (btnNavServicios) {
-    btnNavServicios.addEventListener('click', () => {
-      track('Header_Clic_Servicios');
+    btnNavServicios.addEventListener("click", () => {
+      track("Header_Clic_Servicios");
     });
   }
 
-  // Evento para "Contacto" en el Header
-  const btnNavContacto = document.getElementById('btn-nav-contacto');
+  const btnNavContacto = document.getElementById("btn-nav-contacto");
   if (btnNavContacto) {
-    btnNavContacto.addEventListener('click', () => {
-      track('Header_Clic_Contacto');
+    btnNavContacto.addEventListener("click", () => {
+      track("Header_Clic_Contacto");
     });
   }
 </script>

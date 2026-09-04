@@ -1,9 +1,8 @@
-/* src/styles/legal.css */
 .legal-container {
-    max-width: 56rem; /* 896px */
+    max-width: 56rem;
     margin: 0 auto;
-    padding: 8rem 1rem 4rem; /* Aumentado el padding superior (8rem) para evitar el header */
-    color: #374151; /* gray-700 */
+    padding: 8rem 1rem 4rem;
+    color: #374151;
     line-height: 1.75;
 }
 
@@ -11,7 +10,7 @@
     font-size: 2.25rem;
     font-weight: 700;
     margin-bottom: 2rem;
-    color: #166534; /* green-800 */
+    color: #166534;
 }
 
 .legal-container h2 {
@@ -19,7 +18,7 @@
     font-weight: 600;
     margin-top: 2.5rem;
     margin-bottom: 1rem;
-    color: #15803d; /* green-700 */
+    color: #15803d;
 }
 
 .legal-container p {
@@ -39,17 +38,17 @@
 .legal-container hr {
     margin: 3rem 0;
     border: none;
-    border-top: 1px solid #d1d5db; /* gray-300 */
+    border-top: 1px solid #d1d5db;
 }
 
 .legal-footer {
     text-align: center;
-    font-size: 0.875rem; /* 14px */
-    color: #6b7280; /* gray-500 */
+    font-size: 0.875rem;
+    color: #6b7280;
 }
 
 .legal-container a {
-    color: #16a34a; /* green-600 */
+    color: #16a34a;
     text-decoration: none;
     transition: all 0.2s ease;
 }

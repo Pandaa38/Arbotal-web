@@ -1,41 +1,33 @@
 @import "tailwindcss";
 
-/* =========================================
-   VARIABLES Y ESTILOS BASE
-   ========================================= */
-
 body {
-  background-color: #f8fafc; /* bg-slate-50 */
-  color: #0f172a; /* text-slate-900 */
+  background-color: #f8fafc;
+  color: #0f172a;
   font-family: system-ui, -apple-system, sans-serif;
   overflow-x: hidden; 
   width: 100%;
 }
 
 h1 {
-  font-size: 2.25rem; /* text-4xl */
-  font-weight: 700;    /* font-bold */
-  color: #0f172a;     /* text-slate-900 */
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #0f172a;
   line-height: 1.2;
 }
 
 @media (min-width: 768px) {
   h1 {
-    font-size: 3rem; /* text-5xl md */
+    font-size: 3rem;
   }
 }
 
 h2 {
-  font-size: 1.5rem;   /* text-2xl */
-  font-weight: 600;    /* font-semibold */
-  color: #0f172a;     /* text-slate-900 */
-  margin-top: 2rem;    /* mt-8 */
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #0f172a;
+  margin-top: 2rem;
   margin-bottom: 1rem;
 }
-
-/* =========================================
-   CONTENEDORES Y LAYOUTS COMUNES
-   ========================================= */
 
 .page-wrapper {
   min-height: 100vh;
@@ -56,7 +48,7 @@ h2 {
 
 .section-wrapper {
   min-height: 100vh;
-  padding: 5rem 1.25rem; /* py-20 px-5 */
+  padding: 5rem 1.25rem;
 }
 
 .section-short {
@@ -65,11 +57,10 @@ h2 {
 }
 
 .max-w-content {
-  max-width: 1200px; /* max-w-7xl approx */
+  max-width: 1200px;
   margin: 0 auto;
 }
 
-/* Grids */
 .grid-2-cols {
   display: grid;
   grid-template-columns: 1fr;
@@ -85,7 +76,7 @@ h2 {
 .grid-3-cols {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2rem; /* gap-8 */
+  gap: 2rem;
 }
 
 @media (min-width: 768px) {
@@ -94,65 +85,55 @@ h2 {
   }
 }
 
-/* =========================================
-   TIPOGRAFÍA ESTRUCTURAL
-   ========================================= */
-
 .section-title {
-  font-size: 2.25rem; /* text-4xl */
-  font-weight: 700;   /* font-bold */
-  margin-bottom: 1.5rem; /* mb-6 */
+  font-size: 2.25rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
   color: #0f172a;
 }
 
 .text-body {
-  font-size: 1.125rem; /* text-lg */
-  color: #334155;      /* text-slate-700 */
+  font-size: 1.125rem;
+  color: #334155;
   line-height: 1.75;
 }
 
 .text-disclaimer {
-  font-size: 0.875rem; /* text-sm */
-  color: #64748b;      /* text-slate-500 */
+  font-size: 0.875rem;
+  color: #64748b;
   font-style: italic;
   margin-top: 2rem;
 }
 
-/* =========================================
-   TARJETAS (CARDS)
-   ========================================= */
-
-/* Tarjetas de Por qué Confiar */
 .card-feature {
   padding: 2rem;
-  border: 1px solid #f1f5f9; /* border-slate-100 */
-  border-radius: 1rem; /* rounded-2xl */
-  background-color: rgba(248, 250, 252, 0.5); /* bg-slate-50/50 */
-  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); /* shadow-sm */
+  border: 1px solid #f1f5f9;
+  border-radius: 1rem;
+  background-color: rgba(248, 250, 252, 0.5);
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   transition: all 0.3s ease;
 }
 .card-feature:hover {
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); /* shadow-lg */
-  transform: translateY(-0.25rem); /* -translate-y-1 */
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  transform: translateY(-0.25rem);
 }
 
-/* Tarjetas de Servicios */
 .card-service {
   background-color: white;
   border-radius: 1rem;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); /* shadow-md */
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
   overflow: hidden;
   transition: all 0.3s ease;
   display: flex;
   flex-direction: column;
 }
 .card-service:hover {
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); /* shadow-xl */
-  transform: translateY(-0.5rem); /* -translate-y-2 */
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  transform: translateY(-0.5rem);
 }
 .card-service-img-wrap {
   overflow: hidden;
-  height: 14rem; /* h-56 */
+  height: 14rem;
   width: 100%;
 }
 .card-service-img {
@@ -165,7 +146,6 @@ h2 {
   transform: scale(1.05);
 }
 
-/* Tarjetas de Testimonios */
 .card-testimonial {
   background-color: #f8fafc;
   padding: 2rem;
@@ -178,10 +158,6 @@ h2 {
   transform: translateY(-0.25rem);
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); 
 }
-
-/* =========================================
-   BOTONES
-   ========================================= */
 
 .btn {
   display: inline-flex;
@@ -203,23 +179,23 @@ h2 {
 }
 
 .btn-primary {
-  background-color: #16a34a; /* green-600 */
+  background-color: #16a34a;
   color: white;
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
 }
 .btn-primary:hover {
-  background-color: #15803d; /* green-700 */
+  background-color: #15803d;
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
 }
 
 .btn-secondary {
   background-color: white;
-  color: #15803d; /* text-green-700 */
+  color: #15803d;
   border: 2px solid #16a34a;
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
 }
 .btn-secondary:hover {
-  background-color: #f8fafc; /* bg-slate-50 */
+  background-color: #f8fafc;
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
 }
 

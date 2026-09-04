@@ -1,31 +1,25 @@
 ---
-// src/layouts/Layout.astro
 import "../styles/global.css";
 
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { CLIENTE } from "../config.ts";
 
-// @ts-ignore
 import Analytics from "@vercel/analytics/astro";
 
-// Añadimos 'description' a las propiedades
 interface Props {
   title: string;
   description?: string;
 }
 
-// Si no le pasamos descripción, usará esta por defecto
 const defaultDesc = "Especialistas en poda en altura, tala controlada y gestión de arbolado en Madrid y alrededores. Presupuesto gratuito y sin compromiso.";
 const { title, description = defaultDesc } = Astro.props;
 
-// Generamos la URL Canónica automáticamente leyendo el astro.config.mjs
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
-// Schema JSON-LD para Negocio con Local Físico (Consistencia NAP para SEO Local)
 const schema = {
   "@context": "https://schema.org",
-  "@type": "HomeAndConstructionBusiness", // Categoría aceptada en Schema.org ideal para servicios de jardinería/tala
+  "@type": "HomeAndConstructionBusiness",
   "name": CLIENTE.nombre,
   "url": Astro.site,
   "logo": "https://arbotal.com/favicon.webp",
@@ -35,7 +29,6 @@ const schema = {
   "email": CLIENTE.email,
   "priceRange": "$$",
   
-  // Dirección estructurada extraída exactamente de la API de Google Maps
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "C. de la Madera, 18, 2ºD",
@@ -45,13 +38,11 @@ const schema = {
     "addressCountry": "ES"
   },
 
-  // Área que cubren sus servicios a domicilio
   "areaServed": {
     "@type": "State",
     "name": "Comunidad de Madrid"
   },
 
-  // URL canónica de la ficha de Google Maps extraída del JSON
   "sameAs": [
     "https://maps.google.com/?cid=16611722536582154222"
   ],

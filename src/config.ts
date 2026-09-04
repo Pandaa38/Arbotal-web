@@ -1,6 +1,3 @@
-// src/config.ts
-
-// Datos del cliente (Arbotal)
 export const CLIENTE = {
     nombre: 'Arbotal',
     nombreCompleto: 'Podas y Talas ARBOTAL',
@@ -17,12 +14,10 @@ export const CLIENTE = {
     textoMensajeWhatsApp: 'Hola Arbotal, me gustaría saber más sobre sus servicios. Gracias.'
 }
 
-// Tus datos como desarrollador
 export const CREADOR = {
     nombre: 'Juan Reche Aguilar',
     rol: 'Desarrollador',
     email: 'juanrechea@gmail.com',
-    //portfolio: 'https://tuportfolio.com',
     github: 'https://github.com/Pandaa38',
     linkedin: 'https://www.linkedin.com/in/juan-reche-aguilar-6ba07239a'
 }
