@@ -6,7 +6,7 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://arbotal.com',
+  site: 'https://www.arbotal.com',
 
   vite: {
     plugins: [tailwindcss()]
