@@ -12,5 +12,8 @@ export default defineConfig({
     plugins: [tailwindcss()]
   },
 
-  integrations: [sitemap()]
+  integrations: [sitemap()],
+  redirects: {
+    '/terminos-y-condiciones': '/legal/aviso-legal',
+  },
 });
